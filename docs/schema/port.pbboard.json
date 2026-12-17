@@ -1,0 +1,305 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.pbboard",
+ "description": "Output of `invest --json playbook board` (shape only; inferred from real output).",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "properties": {
+   "name": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "sleeve": {
+    "type": "string"
+   },
+   "theses": {
+    "type": "integer"
+   },
+   "active": {
+    "type": "integer"
+   },
+   "traded": {
+    "type": "integer"
+   },
+   "closed": {
+    "type": "integer"
+   },
+   "hit": {
+    "type": "null"
+   },
+   "mean_excess": {
+    "type": "null"
+   },
+   "t": {
+    "type": "null"
+   },
+   "open_excess": {
+    "type": "array",
+    "items": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "anyOf": [
+                                {
+                                 "anyOf": [
+                                  {
+                                   "anyOf": [
+                                    {
+                                     "anyOf": [
+                                      {
+                                       "anyOf": [
+                                        {
+                                         "anyOf": [
+                                          {
+                                           "anyOf": [
+                                            {
+                                             "anyOf": [
+                                              {
+                                               "anyOf": [
+                                                {
+                                                 "anyOf": [
+                                                  {
+                                                   "anyOf": [
+                                                    {
+                                                     "anyOf": [
+                                                      {
+                                                       "anyOf": [
+                                                        {
+                                                         "anyOf": [
+                                                          {
+                                                           "anyOf": [
+                                                            {
+                                                             "anyOf": [
+                                                              {
+                                                               "anyOf": [
+                                                                {
+                                                                 "anyOf": [
+                                                                  {
+                                                                   "anyOf": [
+                                                                    {
+                                                                     "anyOf": [
+                                                                      {
+                                                                       "anyOf": [
+                                                                        {
+                                                                         "anyOf": [
+                                                                          {
+                                                                           "anyOf": [
+                                                                            {
+                                                                             "anyOf": [
+                                                                              {
+                                                                               "anyOf": [
+                                                                                {
+                                                                                 "anyOf": [
+                                                                                  {
+                                                                                   "anyOf": [
+                                                                                    {
+                                                                                     "anyOf": [
+                                                                                      {
+                                                                                       "anyOf": [
+                                                                                        {
+                                                                                         "anyOf": [
+                                                                                          {
+                                                                                           "anyOf": [
+                                                                                            {
+                                                                                             "anyOf": [
+                                                                                              {
+                                                                                               "anyOf": [
+                                                                                                {
+                                                                                                 "anyOf": [
+                                                                                                  {
+                                                                                                   "anyOf": [
+                                                                                                    {
+                                                                                                     "anyOf": [
+                                                                                                      {
+                                                                                                       "anyOf": [
+                                                                                                        {
+                                                                                                         "anyOf": [
+                                                                                                          {
+                                                                                                           "type": "number"
+                                                                                                          },
+                                                                                                          {}
+                                                                                                         ]
+                                                                                                        },
+                                                                                                        {}
+                                                                                                       ]
+                                                                                                      },
+                                                                                                      {}
+                                                                                                     ]
+                                                                                                    },
+                                                                                                    {}
+                                                                                                   ]
+                                                                                                  },
+                                                                                                  {}
+                                                                                                 ]
+                                                                                                },
+                                                                                                {}
+                                                                                               ]
+                                                                                              },
+                                                                                              {}
+                                                                                             ]
+                                                                                            },
+                                                                                            {}
+                                                                                           ]
+                                                                                          },
+                                                                                          {}
+                                                                                         ]
+                                                                                        },
+                                                                                        {}
+                                                                                       ]
+                                                                                      },
+                                                                                      {}
+                                                                                     ]
+                                                                                    },
+                                                                                    {}
+                                                                                   ]
+                                                                                  },
+                                                                                  {}
+                                                                                 ]
+                                                                                },
+                                                                                {}
+                                                                               ]
+                                                                              },
+                                                                              {}
+                                                                             ]
+                                                                            },
+                                                                            {}
+                                                                           ]
+                                                                          },
+                                                                          {}
+                                                                         ]
+                                                                        },
+                                                                        {}
+                                                                       ]
+                                                                      },
+                                                                      {}
+                                                                     ]
+                                                                    },
+                                                                    {}
+                                                                   ]
+                                                                  },
+                                                                  {}
+                                                                 ]
+                                                                },
+                                                                {}
+                                                               ]
+                                                              },
+                                                              {}
+                                                             ]
+                                                            },
+                                                            {}
+                                                           ]
+                                                          },
+                                                          {}
+                                                         ]
+                                                        },
+                                                        {}
+                                                       ]
+                                                      },
+                                                      {}
+                                                     ]
+                                                    },
+                                                    {}
+                                                   ]
+                                                  },
+                                                  {}
+                                                 ]
+                                                },
+                                                {}
+                                               ]
+                                              },
+                                              {}
+                                             ]
+                                            },
+                                            {}
+                                           ]
+                                          },
+                                          {}
+                                         ]
+                                        },
+                                        {}
+                                       ]
+                                      },
+                                      {}
+                                     ]
+                                    },
+                                    {}
+                                   ]
+                                  },
+                                  {}
+                                 ]
+                                },
+                                {}
+                               ]
+                              },
+                              {}
+                             ]
+                            },
+                            {}
+                           ]
+                          },
+                          {}
+                         ]
+                        },
+                        {}
+                       ]
+                      },
+                      {}
+                     ]
+                    },
+                    {}
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {}
+               ]
+              },
+              {}
+             ]
+            },
+            {}
+           ]
+          },
+          {}
+         ]
+        },
+        {}
+       ]
+      },
+      {}
+     ]
+    }
+   },
+   "verdict": {
+    "type": "string"
+   }
+  }
+ }
+}

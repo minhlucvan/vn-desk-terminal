@@ -1,0 +1,18 @@
+# Macro area (MAC OVR, HOUSE, REG, SBV, FX, WORLD, TRADE). Every source was checked read-only in the desk's code
+# (2026-12-15): it reads caches, the ledger or journals only; no write, record or web fetch when caches exist.
+# Not declared: `invest house show` (macro_matrix.build_plan() calls save_matrix(), which rewrites
+# state/equity/cache/research/macro_matrix.parquet); the house view is read from the last recorded plan instead.
+area: mac
+sources:
+  # monthly.jsonl, last row: the recorded plan (house view, posture, projection, sectors, trade, policy, regime).
+  mac.plan:    {args: monthly show, ttl: 1800}
+  # journal/equity/allocation.jsonl, last row (ledger opened read-mostly, same as `invest book`).
+  mac.alloc:   {args: alloc show, ttl: 1800}
+  # macro_regimes.regimes() + sector_returns(): cached Yahoo series (^IRX, ^TNX, VND=X) and the long HOSE cache.
+  mac.regime:  {args: regimes now, ttl: 3600, timeout: 300}
+  # policy_game.board(): state panel from cached VNINDEX, USDVND=X, VN_CPI, GDP; targets json; bank proxies.
+  mac.policy:  {args: policy board, ttl: 3600, timeout: 300}
+  # sbvindex.build() + now(): the same panel and bank fundamentals cache; `record` is not used.
+  mac.sbv:     {args: sbv show, ttl: 3600, timeout: 300}
+  # world_trade.board(): reads cache/research/macro_matrix.parquet and cached FRED/OECD series.
+  mac.world:   {args: world board, ttl: 3600, timeout: 300}

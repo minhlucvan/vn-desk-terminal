@@ -1,0 +1,227 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mkt.market",
+ "description": "Output of `invest --json market` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "vn": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "vnindex": {
+     "type": "number"
+    },
+    "chg_1w": {
+     "type": "number"
+    },
+    "chg_1m": {
+     "type": "number"
+    },
+    "chg_3m": {
+     "type": "number"
+    },
+    "chg_1y": {
+     "type": "number"
+    },
+    "above_ma50": {
+     "type": "boolean"
+    },
+    "above_ma200": {
+     "type": "boolean"
+    },
+    "ma50_slope_1m": {
+     "type": "number"
+    },
+    "drawdown": {
+     "type": "number"
+    },
+    "vol_20d": {
+     "type": "number"
+    },
+    "vol_1y": {
+     "type": "number"
+    },
+    "breadth_n": {
+     "type": "integer"
+    },
+    "pct_above_ma50": {
+     "type": "number"
+    },
+    "pct_above_ma200": {
+     "type": "number"
+    },
+    "near_52w_high": {
+     "type": "integer"
+    },
+    "near_52w_low": {
+     "type": "integer"
+    },
+    "turnover_20d_bn": {
+     "type": "number"
+    },
+    "turnover_ratio_20_120": {
+     "type": "number"
+    }
+   }
+  },
+  "global": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "last": {
+      "type": "number"
+     },
+     "date": {
+      "type": "string"
+     },
+     "chg_1w": {
+      "type": "number"
+     },
+     "chg_1m": {
+      "type": "number"
+     },
+     "chg_3m": {
+      "type": "number"
+     },
+     "above_ma200": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "cross_asset": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "corr": {
+      "type": "number"
+     },
+     "n": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "regime": {
+   "type": "object",
+   "properties": {
+    "score": {
+     "type": "integer"
+    },
+    "parts": {
+     "type": "object",
+     "properties": {
+      "trend": {
+       "type": "integer"
+      },
+      "breadth": {
+       "type": "integer"
+      },
+      "liquidity": {
+       "type": "integer"
+      },
+      "global": {
+       "type": "integer"
+      }
+     }
+    },
+    "model_exposure": {
+     "type": "number"
+    }
+   }
+  },
+  "vnindex_base_rate_63d": {
+   "type": "object",
+   "properties": {
+    "bench": {
+     "type": "string"
+    },
+    "horizon_days": {
+     "type": "integer"
+    },
+    "now": {
+     "type": "object",
+     "properties": {
+      "above_ma200": {
+       "type": "boolean"
+      },
+      "drawdown": {
+       "type": "number"
+      },
+      "bucket": {
+       "type": "string"
+      }
+     }
+    },
+    "unconditional": {
+     "type": "object",
+     "properties": {
+      "n": {
+       "type": "integer"
+      },
+      "n_eff": {
+       "type": "integer"
+      },
+      "mean": {
+       "type": "number"
+      },
+      "median": {
+       "type": "number"
+      },
+      "hit": {
+       "type": "number"
+      },
+      "p10": {
+       "type": "number"
+      },
+      "p90": {
+       "type": "number"
+      },
+      "t_eff": {
+       "type": "number"
+      }
+     }
+    },
+    "similar_state": {
+     "type": "object",
+     "properties": {
+      "n": {
+       "type": "integer"
+      },
+      "n_eff": {
+       "type": "integer"
+      },
+      "mean": {
+       "type": "number"
+      },
+      "median": {
+       "type": "number"
+      },
+      "hit": {
+       "type": "number"
+      },
+      "p10": {
+       "type": "number"
+      },
+      "p90": {
+       "type": "number"
+      },
+      "t_eff": {
+       "type": "number"
+      }
+     }
+    },
+    "caveats": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

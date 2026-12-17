@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.outbox",
+ "description": "Output of `invest --json outbox list` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "from": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string"
+   },
+   "detail": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": {}
+   },
+   "recommend": {
+    "type": "string"
+   },
+   "refs": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "due": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "ts": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "answer": {
+    "type": "string"
+   },
+   "decided": {
+    "type": "string"
+   },
+   "decided_by": {
+    "type": "string"
+   }
+  }
+ }
+}

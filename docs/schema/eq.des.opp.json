@@ -1,0 +1,390 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.des.opp",
+ "description": "Output of `invest --json stock {symbol} --opps` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "symbol": {
+   "type": "string"
+  },
+  "sector": {
+   "type": "string"
+  },
+  "subsector": {
+   "type": "string"
+  },
+  "bank": {
+   "type": "boolean"
+  },
+  "close": {
+   "type": "number"
+  },
+  "metrics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "metric": {
+      "type": "string"
+     },
+     "dim": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "xs_pct": {
+      "type": "number"
+     },
+     "own_pct": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "flag": {
+      "type": "string"
+     },
+     "turning": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "dims": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "number"
+    },
+    "quality": {
+     "type": "number"
+    },
+    "growth": {
+     "type": "number"
+    },
+    "momentum": {
+     "type": "number"
+    },
+    "expectations": {
+     "type": "number"
+    },
+    "flow": {
+     "type": "number"
+    }
+   }
+  },
+  "score": {
+   "type": "number"
+  },
+  "good": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "turning": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {}
+        ]
+       },
+       {}
+      ]
+     },
+     {
+      "type": "string"
+     }
+    ]
+   }
+  },
+  "setup": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "type": "string"
+    },
+    "dd12": {
+     "type": "number"
+    },
+    "excess63": {
+     "type": "number"
+    },
+    "excess21": {
+     "type": "number"
+    },
+    "above_ma50": {
+     "type": "boolean"
+    }
+   }
+  },
+  "setup_action": {
+   "type": "string"
+  },
+  "tilt": {
+   "type": "string"
+  },
+  "topdown": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "anyOf": [
+               {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {}
+                ]
+               },
+               {}
+              ]
+             },
+             {
+              "type": "string"
+             }
+            ]
+           },
+           {}
+          ]
+         },
+         {
+          "type": "string"
+         }
+        ]
+       },
+       {}
+      ]
+     },
+     {
+      "type": "string"
+     }
+    ]
+   }
+  },
+  "implied_growth": {
+   "type": "number"
+  },
+  "catalysts": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "anyOf": [
+               {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {}
+                ]
+               },
+               {
+                "type": "string"
+               }
+              ]
+             },
+             {}
+            ]
+           },
+           {
+            "type": "string"
+           }
+          ]
+         },
+         {
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     {}
+    ]
+   }
+  },
+  "thesis": {
+   "anyOf": [
+    {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "string"
+                  },
+                  "playbook": {
+                   "type": "string"
+                  },
+                  "ev": {
+                   "type": "number"
+                  },
+                  "excess": {
+                   "type": "number"
+                  },
+                  "p_loss": {
+                   "type": "number"
+                  },
+                  "verdict": {
+                   "type": "string"
+                  }
+                 }
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "playbook": {
+                 "type": "string"
+                },
+                "ev": {
+                 "type": "number"
+                },
+                "excess": {
+                 "type": "number"
+                },
+                "p_loss": {
+                 "type": "number"
+                },
+                "verdict": {
+                 "type": "string"
+                }
+               }
+              }
+             ]
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "playbook": {
+             "type": "string"
+            },
+            "ev": {
+             "type": "number"
+            },
+            "excess": {
+             "type": "number"
+            },
+            "p_loss": {
+             "type": "number"
+            },
+            "verdict": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "playbook": {
+           "type": "string"
+          },
+          "ev": {
+           "type": "number"
+          },
+          "excess": {
+           "type": "number"
+          },
+          "p_loss": {
+           "type": "number"
+          },
+          "verdict": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "playbook": {
+         "type": "string"
+        },
+        "ev": {
+         "type": "number"
+        },
+        "excess": {
+         "type": "number"
+        },
+        "p_loss": {
+         "type": "number"
+        },
+        "verdict": {
+         "type": "string"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ }
+}

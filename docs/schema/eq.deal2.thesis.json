@@ -1,0 +1,1033 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.deal2.thesis",
+ "description": "Output of `invest --json thesis show {id}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "symbol": {
+   "type": "string"
+  },
+  "tier": {
+   "type": "string"
+  },
+  "horizon_years": {
+   "type": "number"
+  },
+  "hurdle": {
+   "type": "number"
+  },
+  "cash_rate": {
+   "type": "number"
+  },
+  "scenarios": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "p": {
+      "type": "number"
+     },
+     "price": {
+      "type": "integer"
+     },
+     "dps": {
+      "type": "integer"
+     },
+     "note": {
+      "type": "string"
+     },
+     "eps": {
+      "type": "integer"
+     },
+     "pe": {
+      "type": [
+       "number"
+      ]
+     }
+    }
+   }
+  },
+  "playbook": {
+   "type": "string"
+  },
+  "narrative": {
+   "type": "string"
+  },
+  "crowd": {
+   "type": "string"
+  },
+  "catalysts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "entry": {
+   "type": "object",
+   "properties": {
+    "zone": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "plan": {
+     "type": "string"
+    }
+   }
+  },
+  "exit": {
+   "type": "object",
+   "properties": {
+    "trim_at": {
+     "type": "integer"
+    },
+    "fair_value": {
+     "type": "integer"
+    },
+    "plan": {
+     "type": "string"
+    }
+   }
+  },
+  "review_line": {
+   "type": "integer"
+  },
+  "kill": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "review_by": {
+   "type": "string"
+  },
+  "odds_basis": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "status": {
+   "type": "string"
+  },
+  "opened": {
+   "type": "string"
+  },
+  "written_at": {
+   "type": "string"
+  },
+  "at_open": {
+   "type": "object",
+   "properties": {
+    "price": {
+     "type": "number"
+    },
+    "ev": {
+     "type": "object",
+     "properties": {
+      "price": {
+       "type": "number"
+      },
+      "horizon_years": {
+       "type": "number"
+      },
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "p": {
+          "type": "number"
+         },
+         "target": {
+          "type": "number"
+         },
+         "return": {
+          "type": "number"
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "ev_return": {
+       "type": "number"
+      },
+      "ev_annual": {
+       "type": "number"
+      },
+      "excess_vs_cash": {
+       "type": "number"
+      },
+      "p_loss": {
+       "type": "number"
+      },
+      "downside": {
+       "type": "number"
+      },
+      "upside": {
+       "type": "number"
+      },
+      "stdev": {
+       "type": "number"
+      },
+      "reward_risk": {
+       "type": "number"
+      },
+      "kelly": {
+       "type": "number"
+      },
+      "verdict": {
+       "type": "string"
+      }
+     }
+    },
+    "market_implied": {
+     "type": "object",
+     "properties": {
+      "eps_ttm": {
+       "type": "number"
+      },
+      "pe_now": {
+       "type": "number"
+      },
+      "exit_pe_5y_median": {
+       "type": "number"
+      },
+      "implied_eps_cagr_3y": {
+       "type": "number"
+      },
+      "trailing_np_growth": {
+       "type": "number"
+      },
+      "broker_target": {
+       "type": "number"
+      }
+     }
+    },
+    "last_report": {
+     "type": "string"
+    },
+    "base_rate": {
+     "type": "object",
+     "properties": {
+      "symbol": {
+       "type": "string"
+      },
+      "horizon_days": {
+       "type": "integer"
+      },
+      "caveats": {
+       "type": "string"
+      },
+      "unconditional": {
+       "type": "object",
+       "properties": {
+        "n": {
+         "type": "integer"
+        },
+        "n_eff": {
+         "type": "integer"
+        },
+        "mean": {
+         "type": "number"
+        },
+        "median": {
+         "type": "number"
+        },
+        "hit": {
+         "type": "number"
+        },
+        "p10": {
+         "type": "number"
+        },
+        "p90": {
+         "type": "number"
+        },
+        "t_eff": {
+         "type": "number"
+        }
+       }
+      },
+      "now": {
+       "type": "object",
+       "properties": {
+        "pe": {
+         "type": "number"
+        },
+        "pe_pctile_5y": {
+         "type": "number"
+        },
+        "dist_ma200": {
+         "type": "number"
+        }
+       }
+      },
+      "similar_state": {
+       "type": "object",
+       "properties": {
+        "n": {
+         "type": "integer"
+        },
+        "n_eff": {
+         "type": "integer"
+        },
+        "mean": {
+         "type": "number"
+        },
+        "median": {
+         "type": "number"
+        },
+        "hit": {
+         "type": "number"
+        },
+        "p10": {
+         "type": "number"
+        },
+        "p90": {
+         "type": "number"
+        },
+        "t_eff": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "odds_anchor": {
+     "type": "object",
+     "properties": {
+      "p_up_thesis": {
+       "type": "number"
+      },
+      "templated": {
+       "type": "boolean"
+      },
+      "base_hit": {
+       "type": "number"
+      },
+      "base_n_eff": {
+       "type": "integer"
+      },
+      "base_kind": {
+       "type": "string"
+      },
+      "gap": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "amend_reason": {
+   "type": "string"
+  },
+  "at_amend": {
+   "type": "object",
+   "properties": {
+    "price": {
+     "type": "number"
+    },
+    "ev": {
+     "type": "object",
+     "properties": {
+      "price": {
+       "type": "number"
+      },
+      "horizon_years": {
+       "type": "number"
+      },
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "p": {
+          "type": "number"
+         },
+         "target": {
+          "type": "number"
+         },
+         "return": {
+          "type": "number"
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "ev_return": {
+       "type": "number"
+      },
+      "ev_annual": {
+       "type": "number"
+      },
+      "excess_vs_cash": {
+       "type": "number"
+      },
+      "p_loss": {
+       "type": "number"
+      },
+      "downside": {
+       "type": "number"
+      },
+      "upside": {
+       "type": "number"
+      },
+      "stdev": {
+       "type": "number"
+      },
+      "reward_risk": {
+       "type": "number"
+      },
+      "kelly": {
+       "type": "number"
+      },
+      "verdict": {
+       "type": "string"
+      }
+     }
+    },
+    "market_implied": {
+     "type": "object",
+     "properties": {
+      "eps_ttm": {
+       "type": "number"
+      },
+      "pe_now": {
+       "type": "number"
+      },
+      "exit_pe_5y_median": {
+       "type": "number"
+      },
+      "implied_eps_cagr_3y": {
+       "type": "number"
+      },
+      "trailing_np_growth": {
+       "type": "number"
+      },
+      "broker_target": {
+       "type": "number"
+      }
+     }
+    },
+    "last_report": {
+     "type": "string"
+    },
+    "return_split": {
+     "type": "object",
+     "properties": {
+      "yield": {
+       "type": "number"
+      },
+      "growth": {
+       "type": [
+        "null",
+        "number"
+       ]
+      },
+      "rerating": {
+       "type": [
+        "null",
+        "number"
+       ]
+      },
+      "price_move": {
+       "type": "number"
+      },
+      "total": {
+       "type": "number"
+      },
+      "driver": {
+       "type": "string"
+      },
+      "eps_now": {
+       "type": "number"
+      },
+      "by_scenario": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "p": {
+          "type": "number"
+         },
+         "yield": {
+          "type": "number"
+         },
+         "price_move": {
+          "type": "number"
+         },
+         "growth": {
+          "type": [
+           "null",
+           "number"
+          ]
+         },
+         "rerating": {
+          "type": [
+           "null",
+           "number"
+          ]
+         },
+         "total": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "context": {
+   "type": "object",
+   "properties": {
+    "stamped": {
+     "type": "string"
+    },
+    "plan_month": {
+     "type": "string"
+    },
+    "regime": {
+     "type": "object",
+     "properties": {
+      "vn": {
+       "type": "string"
+      },
+      "trend": {
+       "type": "string"
+      },
+      "us": {
+       "type": "string"
+      }
+     }
+    },
+    "house_bucket": {
+     "type": "string"
+    },
+    "posture_stocks": {
+     "type": "number"
+    },
+    "sector": {
+     "type": "string"
+    },
+    "sector_tilt": {
+     "type": "string"
+    },
+    "vnindex_trend": {
+     "type": "string"
+    },
+    "playbook_status": {
+     "type": "string"
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "anyOf": [
+               {
+                "anyOf": [
+                 {
+                  "anyOf": [
+                   {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {}
+                    ]
+                   },
+                   {
+                    "type": "string"
+                   }
+                  ]
+                 },
+                 {}
+                ]
+               },
+               {}
+              ]
+             },
+             {}
+            ]
+           },
+           {}
+          ]
+         },
+         {}
+        ]
+       },
+       {}
+      ]
+     }
+    }
+   }
+  },
+  "case": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string"
+    },
+    "mispricing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "answers": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "blue": {
+        "type": "string"
+       },
+       "red": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "type": "string"
+                              },
+                              {}
+                             ]
+                            },
+                            {}
+                           ]
+                          },
+                          {}
+                         ]
+                        },
+                        {}
+                       ]
+                      },
+                      {}
+                     ]
+                    },
+                    {}
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {}
+               ]
+              },
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "type": "string"
+                              },
+                              {}
+                             ]
+                            },
+                            {
+                             "type": "string"
+                            }
+                           ]
+                          },
+                          {
+                           "type": "string"
+                          }
+                         ]
+                        },
+                        {
+                         "type": "string"
+                        }
+                       ]
+                      },
+                      {
+                       "type": "string"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "type": "string"
+                            },
+                            {}
+                           ]
+                          },
+                          {
+                           "type": "string"
+                          }
+                         ]
+                        },
+                        {
+                         "type": "string"
+                        }
+                       ]
+                      },
+                      {
+                       "type": "string"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {
+               "type": "string"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "type": "string"
+                          },
+                          {}
+                         ]
+                        },
+                        {}
+                       ]
+                      },
+                      {}
+                     ]
+                    },
+                    {}
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {}
+               ]
+              },
+              {}
+             ]
+            },
+            {}
+           ]
+          }
+         ]
+        }
+       },
+       "facts": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "claim": {
+           "type": "string"
+          },
+          "source": {
+           "type": "string"
+          },
+          "date": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "objections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       },
+       "claim": {
+        "type": "string"
+       },
+       "evidence": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "answer": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "variant": {
+   "type": "string"
+  },
+  "pillars": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "kpi": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "string"
+     },
+     "kill": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "status_note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "pillars_checked_report": {
+   "type": "string"
+  },
+  "catalyst_map": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "pillar": {
+      "type": "string"
+     },
+     "basis": {
+      "type": "string"
+     },
+     "basis_ref": {
+      "type": "string"
+     },
+     "confirms": {
+      "type": "string"
+     },
+     "kills": {
+      "type": "string"
+     },
+     "impact": {
+      "type": "number"
+     },
+     "p": {
+      "type": "number"
+     },
+     "playbook": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "visibility_months": {
+   "type": "integer"
+  },
+  "visibility_basis": {
+   "type": "string"
+  },
+  "long_view": {
+   "type": "object",
+   "properties": {
+    "years": {
+     "type": "integer"
+    },
+    "value": {
+     "type": "integer"
+    },
+    "low": {
+     "type": "integer"
+    },
+    "high": {
+     "type": "integer"
+    },
+    "basis": {
+     "type": "string"
+    },
+    "conditions": {
+     "type": "string"
+    }
+   }
+  },
+  "red_team": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "objections": {
+     "type": "integer"
+    },
+    "changed": {
+     "type": "string"
+    },
+    "verdict": {
+     "type": "string"
+    }
+   }
+  },
+  "drivers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "low": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "high": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "unit": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

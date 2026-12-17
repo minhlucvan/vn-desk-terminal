@@ -1,0 +1,272 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.grade",
+ "description": "Output of `invest --json grade` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "n": {
+   "type": "integer"
+  },
+  "matured": {
+   "type": "integer"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     },
+     "matured": {
+      "type": "boolean"
+     },
+     "days": {
+      "type": "integer"
+     },
+     "p_up": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "ev": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "ret": {
+      "type": "number"
+     },
+     "excess": {
+      "type": "number"
+     },
+     "up": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "all_marked": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer"
+    },
+    "brier": {
+     "type": "number"
+    },
+    "brier_coinflip": {
+     "type": "number"
+    },
+    "mean_p_up": {
+     "type": "number"
+    },
+    "hit_rate": {
+     "type": "number"
+    },
+    "long_mean_ev": {
+     "type": "number"
+    },
+    "long_mean_realised": {
+     "type": "number"
+    },
+    "long_bias": {
+     "type": "number"
+    },
+    "exits_mean_after_ret": {
+     "type": "number"
+    },
+    "exits_mean_after_excess": {
+     "type": "number"
+    }
+   }
+  },
+  "scorecard": {
+   "type": "object",
+   "properties": {
+    "desk": {
+     "type": "object",
+     "properties": {
+      "ret": {
+       "type": "number"
+      },
+      "vol": {
+       "type": "number"
+      },
+      "max_dd": {
+       "type": "number"
+      },
+      "days": {
+       "type": "integer"
+      }
+     }
+    },
+    "bench": {
+     "type": "object",
+     "properties": {
+      "ret": {
+       "type": "number"
+      }
+     }
+    },
+    "model": {
+     "type": "object",
+     "properties": {
+      "ret": {
+       "type": "number"
+      },
+      "max_dd": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "benchmarks": {
+   "type": "object",
+   "additionalProperties": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "anyOf": [
+               {
+                "anyOf": [
+                 {
+                  "type": [
+                   "integer",
+                   "string"
+                  ]
+                 },
+                 {
+                  "type": "object",
+                  "properties": {
+                   "ret": {
+                    "type": "number"
+                   },
+                   "max_dd": {
+                    "type": "number"
+                   }
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "ret": {
+                  "type": "number"
+                 },
+                 "max_dd": {
+                  "type": "number"
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "type": "object",
+              "properties": {
+               "ret": {
+                "type": "number"
+               },
+               "max_dd": {
+                "type": "number"
+               }
+              }
+             }
+            ]
+           },
+           {
+            "type": "number"
+           }
+          ]
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "end_2027": {
+        "type": "object",
+        "properties": {
+         "due": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string"
+         },
+         "n": {
+          "type": "integer"
+         },
+         "calibration_gap": {
+          "type": "number"
+         },
+         "calibration_ok": {
+          "type": "boolean"
+         },
+         "brier": {
+          "type": "number"
+         },
+         "brier_ok": {
+          "type": "boolean"
+         },
+         "max_dd": {
+          "type": "number"
+         },
+         "dd_ok": {
+          "type": "boolean"
+         },
+         "on_track": {
+          "type": "boolean"
+         },
+         "status": {
+          "type": "string"
+         }
+        }
+       },
+       "end_2028": {
+        "type": "object",
+        "additionalProperties": {
+         "type": [
+          "boolean",
+          "number",
+          "string"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "benchmarks_text": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+# RES: the research area (PIPE, THS, PB, STUDY, HYP, FACT, CASE, INBOX).
+# Each command was checked read-only on 2026-12-15: its code path in desk/equity/cli.py and the module, then run
+# once under an audit hook that refuses any file write, sqlite INSERT/UPDATE/DELETE and network call (all clean).
+# The outbox is shown read-only: approve, deny and answer are the operator's own, in a terminal.
+area: res
+sources:
+  res.pipeline:   {args: pipeline board, ttl: 600, note: "pipeline.board(): items by stage from the pipeline log"}
+  res.pipereview: {args: pipeline review, ttl: 900, note: "pipeline.review(): funnel, days in stage, by source, drop reasons"}
+  res.theses:     {args: thesis list, ttl: 600, note: "thesis.latest(): id, status, tier, review date, entry zone, review line"}
+  res.kb:
+    args: "kb list {kind}"
+    params: {kind: [study, hypothesis, fact, lesson, insight, review, playbook, event]}
+    defaults: {kind: study}
+    ttl: 900
+    note: "kb.screen(kind): front matter of knowledge/<kind>s notes"
+  res.inbox:      {args: inbox list, ttl: 300, note: "inbox.open_items(): journal/equity/inbox.jsonl"}
+  res.human:      {args: human list, ttl: 600, note: "human.all_(): journal/equity/human.jsonl"}
+  res.outbox:     {args: outbox list, ttl: 300, note: "outbox.open_items() + ready(): requests waiting or decided, not closed"}
+  res.outboxall:  {args: outbox list --all, ttl: 600, note: "outbox.all_(): every request with its decision"}

@@ -1,0 +1,37 @@
+# CAL area (DESIGN_DASHBOARD_UI.md §4.2). Read-only check (2026-12-15):
+# - `policy register|list|show|dates` (cli.py `a.cmd == "policy"`): policyreg.register() folds
+#   journal/equity/policies.jsonl; listing/shift/dated/board_text only compute. NOT declared: `policy next` (it is
+#   set_next, an append), `policy shift` (read, but its name is a registry forbidden word; `register` carries the shift).
+# NOT declared: `holders etf` (etf_holdings -> index_weights -> data.fetch_group("VN30") fetches Vietcap over the web);
+#   CAL IDX reads the vault note knowledge/holders/_Holders.md (its "ETFs (estimated baskets)" section) instead.
+# - `treasury list`: treasury.value() -> open_reserves() (a select; _ensure is create-table-if-not-exists).
+# - `invest calendar` is core's `calendar` source (catalysts.build, read-only).
+# NOT declared: `fut plan` (futures.mark -> futures.daily(live=True) fetches DNSE 1m bars from the web).
+area: cal
+sources:
+  cal.policies:
+    args: "policy register --months {months}"
+    params: {months: int}
+    defaults: {months: 6}
+    ttl: 900
+    note: every policy in the register plus the direction shift by domain
+  cal.policy:
+    args: "policy show {id}"
+    params: {id: id}
+    ttl: 900
+  cal.policy_dates:
+    args: "policy dates --days {days}"
+    params: {days: int}
+    defaults: {days: 120}
+    ttl: 900
+  cal.events:
+    args: "calendar --days {days}"
+    params: {days: int}
+    defaults: {days: 120}
+    ttl: 1800
+    timeout: 300
+    note: same command as core calendar, a longer window
+  cal.treasury:
+    args: "treasury list"
+    ttl: 900
+    note: open treasury reserves and their maturities

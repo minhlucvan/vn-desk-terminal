@@ -1,0 +1,480 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.creditmix",
+ "description": "Output of `invest --json creditmix show` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "banks": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "ts": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "period": {
+      "type": "string"
+     },
+     "filing": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "re_reported": {
+      "type": "boolean"
+     },
+     "consolidated": {
+      "type": "boolean"
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "bucket": {
+         "type": "string"
+        },
+        "cur": {
+         "type": "number"
+        },
+        "prev": {
+         "type": "number"
+        },
+        "pct_cur": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "total_cur": {
+      "type": "number"
+     },
+     "total_prev": {
+      "type": "number"
+     },
+     "repaired": {
+      "type": "integer"
+     },
+     "has_pct": {
+      "type": "boolean"
+     },
+     "buckets": {
+      "type": "object",
+      "properties": {
+       "trade": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "manufacturing": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "construction": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "services": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "real_estate": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "transport": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "hospitality": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "agriculture": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "finance": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "other": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "energy": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       },
+       "households": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "number"
+         },
+         "ytd": {
+          "type": "number"
+         },
+         "cur": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     },
+     "asset_share": {
+      "type": "number"
+     },
+     "productive_share": {
+      "type": "number"
+     },
+     "asset_ytd": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "productive_ytd": {
+      "type": "number"
+     },
+     "total_ytd": {
+      "type": "number"
+     },
+     "merged_reads": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "pooled": {
+   "type": "object",
+   "properties": {
+    "banks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "coarse": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "periods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "buckets": {
+     "type": "object",
+     "properties": {
+      "trade": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "manufacturing": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "construction": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "services": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "real_estate": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "transport": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "hospitality": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "agriculture": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "finance": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "other": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "energy": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      },
+      "households": {
+       "type": "object",
+       "properties": {
+        "share": {
+         "type": "number"
+        },
+        "ytd": {
+         "type": "number"
+        },
+        "cur": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "asset_share": {
+     "type": "number"
+    },
+    "productive_share": {
+     "type": "number"
+    },
+    "asset_ytd": {
+     "type": "number"
+    },
+    "productive_ytd": {
+     "type": "number"
+    },
+    "total_ytd": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}

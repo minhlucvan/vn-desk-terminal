@@ -1,0 +1,158 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.rel.cascade",
+ "description": "Output of `invest --json links cascade {symbol}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "symbol": {
+   "type": "string"
+  },
+  "events": {
+   "type": "integer"
+  },
+  "event_source": {
+   "type": "string"
+  },
+  "direction": {
+   "type": "string"
+  },
+  "shock": {
+   "type": "null"
+  },
+  "years": {
+   "type": "number"
+  },
+  "direct": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "d0_mean": {
+      "type": "number"
+     },
+     "d0_t": {
+      "type": "number"
+     },
+     "d0_hit": {
+      "type": "number"
+     },
+     "d0_beta": {
+      "type": "number"
+     },
+     "d0_n": {
+      "type": "integer"
+     },
+     "d1_5_mean": {
+      "type": "number"
+     },
+     "d1_5_t": {
+      "type": "number"
+     },
+     "d1_5_hit": {
+      "type": "number"
+     },
+     "d1_5_beta": {
+      "type": "number"
+     },
+     "d1_5_n": {
+      "type": "integer"
+     },
+     "d1_20_mean": {
+      "type": "number"
+     },
+     "d1_20_t": {
+      "type": "number"
+     },
+     "d1_20_hit": {
+      "type": "number"
+     },
+     "d1_20_beta": {
+      "type": "number"
+     },
+     "d1_20_n": {
+      "type": "integer"
+     },
+     "link": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "implied": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "symbol": {
+          "type": "string"
+         },
+         "via": {
+          "type": "string"
+         },
+         "link": {
+          "type": "string"
+         },
+         "beta_via": {
+          "type": "number"
+         },
+         "beta_2": {
+          "type": "number"
+         },
+         "implied_beta": {
+          "type": "number"
+         },
+         "n2": {
+          "type": "integer"
+         },
+         "exp": {
+          "type": "null"
+         }
+        }
+       },
+       {}
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "symbol": {
+        "type": "string"
+       },
+       "via": {
+        "type": "string"
+       },
+       "link": {
+        "type": "string"
+       },
+       "beta_via": {
+        "type": "number"
+       },
+       "beta_2": {
+        "type": "number"
+       },
+       "implied_beta": {
+        "type": "number"
+       },
+       "n2": {
+        "type": "integer"
+       },
+       "exp": {
+        "type": "null"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

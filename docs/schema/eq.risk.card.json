@@ -1,0 +1,198 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.risk.card",
+ "description": "Output of `invest --json risk stocks --sym {symbol}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "symbol": {
+   "type": "string"
+  },
+  "sector": {
+   "type": "string"
+  },
+  "bank": {
+   "type": "boolean"
+  },
+  "metrics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "metric": {
+      "type": "string"
+     },
+     "dim": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "xs_pct": {
+      "type": "number"
+     },
+     "own_pct": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "own_pct_3m_ago": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "flag": {
+      "type": "string"
+     },
+     "moving": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "dims": {
+   "type": "object",
+   "properties": {
+    "financial": {
+     "type": "number"
+    },
+    "earnings": {
+     "type": "number"
+    },
+    "liquidity": {
+     "type": "number"
+    },
+    "holders": {
+     "type": "number"
+    },
+    "foreign": {
+     "type": "number"
+    },
+    "market": {
+     "type": "number"
+    },
+    "governance": {
+     "type": "number"
+    },
+    "legal": {
+     "type": "number"
+    },
+    "policy": {
+     "type": "number"
+    },
+    "state": {
+     "type": "number"
+    },
+    "valuation": {
+     "type": "number"
+    },
+    "macro": {
+     "type": "number"
+    },
+    "radar": {
+     "type": "number"
+    }
+   }
+  },
+  "score": {
+   "type": "number"
+  },
+  "red": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {}
+      ]
+     },
+     {}
+    ]
+   }
+  },
+  "amber": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "moving": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {}
+        ]
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     {}
+    ]
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {}
+        ]
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "type": "string"
+     }
+    ]
+   }
+  },
+  "radar": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {}
+        ]
+       },
+       {}
+      ]
+     },
+     {
+      "type": "string"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "agenda",
+ "description": "Output of `invest --json agenda --loop {loop}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "tasks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "p": {
+      "type": "integer"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "cmd": {
+      "type": "string"
+     },
+     "owner": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "research_queue": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "score": {
+      "type": "number"
+     },
+     "completeness": {
+      "type": "number"
+     },
+     "missing": {
+      "type": "array",
+      "items": {}
+     },
+     "last_log": {
+      "type": "string"
+     },
+     "verdict": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "why": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "questions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "scout": {
+   "type": "object",
+   "properties": {
+    "as_of": {
+     "type": "string"
+    },
+    "triggers": {
+     "type": "array",
+     "items": {}
+    },
+    "active_incidents": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         },
+         "severity": {
+          "type": "string"
+         }
+        }
+       },
+       {}
+      ]
+     }
+    }
+   }
+  }
+ }
+}

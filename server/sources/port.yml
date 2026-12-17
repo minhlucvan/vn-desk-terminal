@@ -1,0 +1,22 @@
+# PORT: the portfolio area (BOOK, DEALS, RISK, DEC, PB, TSY, FUT, SCORE).
+# Each command was checked read-only on 2026-12-15: its code path in desk/equity/cli.py and the module, then run
+# once under an audit hook that refuses any file write, sqlite INSERT/UPDATE/DELETE and network call.
+# "marks the book" = ledger/futures mark: reads the DNSE 1-minute VN30F bars (the same read as core `book`, `health`).
+# Left out: `risk board` (holders.index_weights calls data.fetch_group: a Vietcap web fetch on every run),
+# `learn cred` (grade_calls rewrites journal/equity/cred calls log when a call matures).
+area: port
+sources:
+  port.alloc:      {args: alloc show, ttl: 900, note: "allocation.recorded(): reads journal/equity/allocation.jsonl"}
+  port.budget:     {args: risk budget, ttl: 600, note: "riskbudget.status(): band, exposure, VaR; marks the book"}
+  port.tails:      {args: tails board, ttl: 1800, timeout: 300, note: "tails.board(): results.json + gauge.vnindex + events.book"}
+  port.choices:    {args: choice review, ttl: 1800, note: "choice.review(): records marked to the price cache"}
+  port.choice:     {args: choice show, ttl: 900, note: "choice.all_()[-1]: the last recorded choice set"}
+  port.pbexposure: {args: playbook exposure, ttl: 600, note: "playbooks.exposure(): weights vs caps; marks the book"}
+  port.pbboard:    {args: playbook board, ttl: 1800, note: "playbooks.scoreboard(); marks the book"}
+  port.pblist:     {args: playbook list, ttl: 3600, note: "playbooks.registry(): playbooks.yml"}
+  port.learn:      {args: learn board, ttl: 1800, timeout: 300, note: "adaptive.board(): posterior edge per playbook; marks the book"}
+  port.treasury:   {args: treasury plan, ttl: 900, note: "treasury.plan(): advice, ladder, dry powder; marks the book"}
+  port.reserves:   {args: treasury list, ttl: 900, note: "treasury.value(): booked reserves"}
+  port.fut:        {args: fut plan, ttl: 600, note: "futplays.plan(): each book's rule and target; marks the futures book"}
+  port.grade:      {args: grade, ttl: 1800, note: "decisions.grade() + scorecard + benchmarks.report(); TOP_LEVEL_READ"}
+  port.futstatus:  {args: fut status, ttl: 600, note: "ledger.mark + futures.pending: futures books, margin, free cash; marks the book"}

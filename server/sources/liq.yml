@@ -1,0 +1,42 @@
+# Liquidity area (LIQ MAP, WORLD, SBV, BANK, MRGN, FLOW, FUND). Each source checked read-only in the desk's code
+# (2026-12-15). Not declared: `invest liquidity ... --note` (writes the vault note) and `invest holders etf|stress`
+# (holders.index_weights() calls data.fetch_group("VN30"), a web request, on every run).
+area: liq
+sources:
+  # liquidity.build(): cached macro series, macro_matrix.parquet, bank and broker fundamentals, foreign flows.
+  # With --json the layer argument only changes the text, so one source serves every layer screen.
+  liq.map:       {args: liquidity map, ttl: 1800, timeout: 300}
+  # creditmix.latest() + aggregate(): reads journal/equity/credit_mix records only (`build` is not used).
+  liq.creditmix: {args: creditmix show, ttl: 3600}
+  # creditmix.corp_panel(): the fundamentals cache; --record is never passed.
+  liq.corp:      {args: creditmix corp, ttl: 3600, timeout: 300}
+  # creditgap.now(): bank fundamentals cache + cached VN_CPI / GDP + vn_policy_targets.json.
+  liq.credit:    {args: credit show, ttl: 3600}
+  # structural.board(): macro_matrix.parquet, house_legs (cache only), gauge, radar, events.book (ledger read).
+  liq.structural: {args: risk structural, ttl: 1800, timeout: 300}
+  # holders.manager_table(): research/equity/holders/registry.parquet.
+  liq.funds:     {args: holders funds, ttl: 3600}
+  # cli `data flows` WITHOUT --symbols (the registry cannot pass it): flows.summary reads foreign_market.parquet and
+  # foreign/*.parquet only; flows.sync (the fetch) runs only when --symbols is given.
+  liq.flows:
+    args: "data flows --days {days}"
+    params: {days: int}
+    defaults: {days: 60}
+    ttl: 1800
+  # channels.board() / history(): inputs() reads the long-history caches, cross_asset_raw CSVs, channel_points.jsonl,
+  # macro_matrix.parquet, the Yahoo caches (views.world fetches only when its cache file is missing: GC=F and VND=X are
+  # cached) and the bank fundamentals cache. Not declared: `study` (writes results.json), `record`, `add`, `grade`.
+  liq.channels:  {args: channels board, ttl: 1800, timeout: 180}
+  liq.where:     {args: channels where, ttl: 1800, timeout: 180}
+  liq.chanhist:
+    args: "channels history --years {years}"
+    params: {years: int}
+    defaults: {years: 6}
+    ttl: 3600
+    timeout: 180
+  # fxflow.board(): flows.market() (foreign/*.parquet cache), the VNINDEX long cache, the Yahoo VND=X cache, sbvindex.build()
+  # (caches) and flows_raw/*.csv. Not declared: --study (writes results.json), --record, --grade.
+  liq.fxflow:    {args: liquidity foreign, ttl: 1800, timeout: 180}
+  # sysliq.board(): flows_raw/*.csv (IMF BOP, reserves, trade, FX, IFS money), creditgap.quarterly() and
+  # channels.bank_deposits() (fundamentals cache), the VNINDEX long cache, flows.market(). Not declared: --study, --record, --grade.
+  liq.system:    {args: liquidity system, ttl: 3600, timeout: 180}

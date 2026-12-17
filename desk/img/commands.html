@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;background:#0b0e14;color:#d7dae0;font:15px/1.4 -apple-system,"SF Pro Text",Inter,sans-serif;padding:40px 48px}
+h1{font-size:30px;font-weight:700;color:#fff}h1 b{color:#f5a623}
+.sub{color:#8b93a1;font-size:16px;margin-top:6px}
+.k{font:600 11px/1 "SF Mono",Menlo,monospace;color:#f5a623;letter-spacing:1px;text-transform:uppercase}
+.box{border:1px solid #2a3140;background:#121722;border-radius:10px;padding:14px 16px}
+.c{border-color:#d97757;background:linear-gradient(180deg,#1f1611,#141016)}.c .k{color:#e8916f}
+.h{border-color:#3b82f6;background:#0f1729}.h .k{color:#60a5fa}
+.g{border-color:#2fb391;background:#0d1a17}.g .k{color:#34d399}
+.t{font-size:17px;font-weight:650;color:#fff;margin:6px 0 4px}
+.m{color:#9aa3b2;font-size:13.5px}
+code,.mono{font-family:"SF Mono",Menlo,monospace}
+.cmd{font:12.5px "SF Mono",Menlo,monospace;color:#f5a623}
+.foot{color:#6b7383;font:12px "SF Mono",Menlo,monospace;margin-top:18px}
+.up{color:#34d399}.dn{color:#f87171}.amb{color:#f5a623}
+.term{border:1px solid #2a3140;border-radius:10px;background:#0f131c;overflow:hidden}
+.term .bar{background:#161b26;padding:8px 14px;color:#6b7383;font:12px "SF Mono",Menlo,monospace;display:flex;gap:8px;align-items:center}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term pre{padding:14px 18px;font:13px/1.5 "SF Mono",Menlo,monospace;color:#c9ced8;white-space:pre-wrap}
+.term pre .p{color:#34d399}
+</style></head><body>
+<h1>Ask the desk anything, get a number with its source: <b>the <code>invest</code> CLI</b></h1>
+<div class=sub>80 commands. Real output from 2026-12-16/17, trimmed. Every line says what it measured, against which history, and how many cases.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px">
+<div class=term><div class=bar><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp;where is the money going?</div><pre><span class=p>$</span> invest channels where
+Where the money is going, 2026-12
+
+Money is going to Deposit 12m (rising fast), SJC gold (rising), USD (rising fast); leaving Stocks (steady).
+
+  channel       flow 3m ago  direction         raw  why (attract / value / pull)
+  Deposit 12m   0.87   0.36  rising fast    +15.8%  0.46 / 0.46 /   -
+  SJC gold      0.76   0.55  rising         +16.2%  0.15 / 0.24 / 0.06
+  USD           0.50   0.09  rising fast     +0.3%  0.52 / 0.91 / 0.14
+  Stocks        0.07   0.03  steady         -49.4%  0.57 / 0.95 / 0.19
+
+Does attractiveness come before money? (rank corr with the flow change over the next 6 months)
+  gold      corr +0.39  t +3.3  n 169
+  usd       corr -0.24  t -2.4  n 200</pre></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class=term><div class=bar><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp;how should we decide today?</div><pre><span class=p>$</span> invest risk gauge
+Emergency gauge 2026-12-16: EDGE (down side)  → decide by scenario (p10 / p90 / worst analogue), not the mean
+  readings: volatility pct 0.59, from 12m high -14.0%, vs 200-day -6.4%, VIX 24.4, foreign 20d pct 0.10, breadth 0.17
+  VNINDEX after days in each state (since 2007): mean | p10 | median | p90 | worst | best
+    normal    60s: +1.5% | -9.9%  | +1.3% | +13.8% | -31.4% | +33.3%
+    edge      60s: +0.2% | -15.0% | +0.4% | +15.1% | -46.6% | +41.8%
+    emergency 60s: +4.7% | -29.3% | +4.7% | +32.6% | -45.6% | +104.2%
+  Advisory: the mode chooses how to decide (statistics vs scenarios); limits stay in the gates.</pre></div><div class=term><div class=bar><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp;what must the SBV do next?</div><pre><span class=p>$</span> invest policy board
+## Policy game board (what the authorities must do next)
+**Regime: on target** (1 months). The policy rate stays put; credit room and directives do the fine tuning.
+| Objective                         | Now          | Breached |
+| CPI y/y above the 4.5% cap        | 3.14%        | no       |
+| USDVND up &gt; 1.5% in 3 months      | +0.3%        | no       |
+| GDP &gt; 0.5pp under the 10% target  | 9.9%         | no       |
+| VNINDEX 20% under its 12m high    | -11.7%       | no       |</pre></div></div>
+</div>
+<div style="margin-top:16px"><div class=term><div class=bar><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp;how deep can this fall go?</div><pre><span class=p>$</span> invest tails
+Tail-risk board 2026-12-16: phase PAUSE  (VNINDEX -14.0% from the 12-month high, 14 sessions since the low)
+  prepared action: hold the plan, prepare the buy list and the entry zones, keep dry powder
+  falls that reached -14.0% (VN, n 18): went to -20% 61%, -30% 39%, -40% 17%; final depth median -23.3%
+  falls that reached -14.0% (VN + 9 Asian + S&amp;P 500, n 127): went to -20% 67%, -30% 42%; median -25.6%
+  buying after the first crossing (VN, 12 months on): -30% median +10.9%, hit 71% (n 7)</pre></div></div>
+</body></html>

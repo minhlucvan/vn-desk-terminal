@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.fxflow",
+ "description": "Output of `invest --json liquidity foreign` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "names": {
+   "type": "integer"
+  },
+  "pace": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "stage": {
+   "type": "string"
+  },
+  "stage_path": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "intensity_pct": {
+   "type": "number"
+  },
+  "depth_250s_bn": {
+   "type": "number"
+  },
+  "depth_pct": {
+   "type": "number"
+  },
+  "deal_20s_bn": {
+   "type": "number"
+  },
+  "deal_60s_bn": {
+   "type": "number"
+  },
+  "wave": {
+   "type": "null"
+  },
+  "impact_pct_per_tn": {
+   "type": "number"
+  },
+  "impact_pctile": {
+   "type": "number"
+  },
+  "absorb_pct": {
+   "type": "number"
+  },
+  "liq_20_120": {
+   "type": "number"
+  },
+  "by_year_bn": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "stress": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "as_of": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "money": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "series": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "as_of": {
+      "type": "string"
+     },
+     "yoy_pct": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "chg_3m": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "unit": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "read": {
+   "type": "string"
+  }
+ }
+}

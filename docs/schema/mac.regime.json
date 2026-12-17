@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mac.regime",
+ "description": "Output of `invest --json regimes now` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "us": {
+   "type": "string"
+  },
+  "us_curve": {
+   "type": "string"
+  },
+  "vn": {
+   "type": "string"
+  },
+  "trend": {
+   "type": "string"
+  },
+  "fx": {
+   "type": "string"
+  },
+  "combo": {
+   "type": "string"
+  },
+  "history_in_this_regime": {
+   "type": "object",
+   "properties": {
+    "months": {
+     "type": "integer"
+    },
+    "vnindex_pm": {
+     "type": "number"
+    },
+    "sectors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "excess_pm": {
+        "type": "number"
+       },
+       "nw_t": {
+        "type": "number"
+       },
+       "hit": {
+        "type": "number"
+       },
+       "n": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

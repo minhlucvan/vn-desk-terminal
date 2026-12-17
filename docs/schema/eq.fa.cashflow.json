@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.fa.cashflow",
+ "description": "Output of `invest --json cashflow {symbol}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "structure": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "quarters": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    },
+    "ttm": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "projection": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "months": {
+     "type": "integer"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "assumptions": {
+     "type": "object",
+     "properties": {
+      "growth": {
+       "type": "number"
+      },
+      "growth_source": {
+       "type": "string"
+      },
+      "capex_scale": {
+       "type": "number"
+      },
+      "payout": {
+       "type": "number"
+      }
+     }
+    },
+    "now": {
+     "type": "object",
+     "properties": {
+      "cash": {
+       "type": "number"
+      },
+      "debt": {
+       "type": "number"
+      },
+      "cfo_ttm": {
+       "type": "number"
+      },
+      "capex_ttm": {
+       "type": "number"
+      },
+      "np_ttm": {
+       "type": "number"
+      }
+     }
+    },
+    "next": {
+     "type": "object",
+     "properties": {
+      "np": {
+       "type": "number"
+      },
+      "cfo": {
+       "type": "number"
+      },
+      "capex": {
+       "type": "number"
+      },
+      "dividends": {
+       "type": "number"
+      },
+      "fcf": {
+       "type": "number"
+      },
+      "cash_end": {
+       "type": "number"
+      },
+      "fcf_yield_on_mcap": {
+       "type": "number"
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

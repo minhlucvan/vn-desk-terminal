@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "cal.treasury",
+ "description": "Output of `invest --json treasury list` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "value": {
+   "type": "number"
+  },
+  "liquid": {
+   "type": "number"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "tier": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "rate": {
+      "type": "number"
+     },
+     "matures": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "value": {
+      "type": "integer"
+     },
+     "break_cost": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "calendar",
+ "description": "Output of `invest --json calendar --days {days}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "from": {
+   "type": "string"
+  },
+  "to": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "undated": {
+      "type": "boolean"
+     },
+     "watch": {
+      "type": "boolean"
+     },
+     "recheck": {
+      "type": "string"
+     },
+     "tag": {
+      "type": "string"
+     },
+     "play": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

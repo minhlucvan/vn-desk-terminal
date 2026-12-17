@@ -1,0 +1,181 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.learn",
+ "description": "Output of `invest --json learn board` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "cell": {
+   "type": "string"
+  },
+  "playbooks": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "playbook": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "sleeve": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "n_eff": {
+      "type": [
+       "number"
+      ]
+     },
+     "by_source": {
+      "type": "object",
+      "properties": {
+       "deal": {
+        "type": "integer"
+       },
+       "forward": {
+        "type": "integer"
+       },
+       "futures": {
+        "type": "integer"
+       }
+      }
+     },
+     "prior": {
+      "type": "object",
+      "properties": {
+       "m0": {
+        "type": "number"
+       },
+       "t0": {
+        "type": "number"
+       },
+       "backtest": {
+        "type": "boolean"
+       }
+      }
+     },
+     "m": {
+      "type": "number"
+     },
+     "tau": {
+      "type": "number"
+     },
+     "p_pos": {
+      "type": "number"
+     },
+     "p_hurdle": {
+      "type": "number"
+     },
+     "g": {
+      "type": "number"
+     },
+     "g_gate": {
+      "type": "number"
+     },
+     "cap": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "effective_cap": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "sprt": {
+      "type": "object",
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "array",
+           "items": {}
+          }
+         ]
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     },
+     "cusum": {
+      "type": "object",
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "array",
+           "items": {}
+          }
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "alarm": {
+      "type": "boolean"
+     },
+     "regime": {
+      "type": "object",
+      "properties": {
+       "cell": {
+        "type": "string"
+       },
+       "n_eff": {
+        "type": "number"
+       },
+       "m": {
+        "type": "number"
+       },
+       "shrink": {
+        "type": "number"
+       }
+      }
+     },
+     "voi": {
+      "type": "number"
+     },
+     "events_per_month": {
+      "type": "number"
+     },
+     "proposal": {
+      "type": "null"
+     },
+     "last_event": {
+      "type": [
+       "null",
+       "string"
+      ]
+     }
+    }
+   }
+  },
+  "unmapped_events": {
+   "type": "object",
+   "properties": {}
+  }
+ }
+}

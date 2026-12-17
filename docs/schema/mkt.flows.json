@@ -1,0 +1,88 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mkt.flows",
+ "description": "Output of `invest --json data flows --days {days}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "names": {
+   "type": "integer"
+  },
+  "days": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "f_net_bn": {
+      "type": "number"
+     },
+     "f_net_deal_bn": {
+      "type": "number"
+     },
+     "deal_value_bn": {
+      "type": "number"
+     },
+     "value_bn": {
+      "type": "number"
+     },
+     "n": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "f_net_5d_bn": {
+   "type": "number"
+  },
+  "f_net_20d_bn": {
+   "type": "number"
+  },
+  "top_foreign_buy": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "bn": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "top_foreign_sell": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "bn": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "top_put_through": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "bn": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

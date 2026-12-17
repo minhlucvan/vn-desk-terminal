@@ -1,0 +1,12 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.rel.graph",
+ "description": "Output of `invest --json links graph` (shape only; inferred from real output).",
+ "type": "object",
+ "additionalProperties": {
+  "type": "array",
+  "items": {
+   "type": "string"
+  }
+ }
+}

@@ -1,0 +1,764 @@
+[
+ {
+  "source": "agenda",
+  "area": "core",
+  "command": "invest --json agenda --loop {loop}",
+  "params": {
+   "loop": [
+    "ops",
+    "research"
+   ]
+  },
+  "schema": "agenda.json"
+ },
+ {
+  "source": "book",
+  "area": "core",
+  "command": "invest --json book",
+  "params": {},
+  "schema": "book.json"
+ },
+ {
+  "source": "cal.events",
+  "area": "cal",
+  "command": "invest --json calendar --days {days}",
+  "params": {
+   "days": "int"
+  },
+  "schema": "cal.events.json"
+ },
+ {
+  "source": "cal.policies",
+  "area": "cal",
+  "command": "invest --json policy register --months {months}",
+  "params": {
+   "months": "int"
+  },
+  "schema": "cal.policies.json"
+ },
+ {
+  "source": "cal.policy",
+  "area": "cal",
+  "command": "invest --json policy show {id}",
+  "params": {
+   "id": "id"
+  },
+  "schema": "cal.policy.json"
+ },
+ {
+  "source": "cal.policy_dates",
+  "area": "cal",
+  "command": "invest --json policy dates --days {days}",
+  "params": {
+   "days": "int"
+  },
+  "schema": "cal.policy_dates.json"
+ },
+ {
+  "source": "cal.treasury",
+  "area": "cal",
+  "command": "invest --json treasury list",
+  "params": {},
+  "schema": "cal.treasury.json"
+ },
+ {
+  "source": "calendar",
+  "area": "core",
+  "command": "invest --json calendar --days {days}",
+  "params": {
+   "days": "int"
+  },
+  "schema": "calendar.json"
+ },
+ {
+  "source": "deals",
+  "area": "core",
+  "command": "invest --json deals watch",
+  "params": {},
+  "schema": "deals.json"
+ },
+ {
+  "source": "eq.chn.watch",
+  "area": "eq2",
+  "command": "invest --json chain watch --no-news --json",
+  "params": {},
+  "schema": "eq.chn.watch.json"
+ },
+ {
+  "source": "eq.deal2.card",
+  "area": "eq2",
+  "command": "invest --json deals card {id}",
+  "params": {
+   "id": "id"
+  },
+  "schema": "eq.deal2.card.json"
+ },
+ {
+  "source": "eq.deal2.thesis",
+  "area": "eq2",
+  "command": "invest --json thesis show {id}",
+  "params": {
+   "id": "id"
+  },
+  "schema": "eq.deal2.thesis.json"
+ },
+ {
+  "source": "eq.des.company",
+  "area": "eq1",
+  "command": "invest --json company {symbol}",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.des.company.json"
+ },
+ {
+  "source": "eq.des.opp",
+  "area": "eq1",
+  "command": "invest --json stock {symbol} --opps",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.des.opp.json"
+ },
+ {
+  "source": "eq.des.theses",
+  "area": "eq1",
+  "command": "invest --json thesis list",
+  "params": {},
+  "schema": "eq.des.theses.json"
+ },
+ {
+  "source": "eq.fa.cashflow",
+  "area": "eq1",
+  "command": "invest --json cashflow {symbol}",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.fa.cashflow.json"
+ },
+ {
+  "source": "eq.fil.list",
+  "area": "eq1",
+  "command": "invest --json disclosures list --sym={symbol} --all --top 60",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.fil.list.json"
+ },
+ {
+  "source": "eq.fil.rank",
+  "area": "eq1",
+  "command": "invest --json disclosures rank --sym={symbol} --top 20",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.fil.rank.json"
+ },
+ {
+  "source": "eq.rel.cascade",
+  "area": "eq2",
+  "command": "invest --json links cascade {symbol}",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.rel.cascade.json"
+ },
+ {
+  "source": "eq.rel.graph",
+  "area": "eq2",
+  "command": "invest --json links graph",
+  "params": {},
+  "schema": "eq.rel.graph.json"
+ },
+ {
+  "source": "eq.rel.show",
+  "area": "eq2",
+  "command": "invest --json links show {symbol}",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.rel.show.json"
+ },
+ {
+  "source": "eq.risk.card",
+  "area": "eq2",
+  "command": "invest --json risk stocks --sym {symbol}",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.risk.card.json"
+ },
+ {
+  "source": "eq.val.implied",
+  "area": "eq1",
+  "command": "invest --json implied {symbol}",
+  "params": {
+   "symbol": "symbol"
+  },
+  "schema": "eq.val.implied.json"
+ },
+ {
+  "source": "eq.val.peers",
+  "area": "eq1",
+  "command": "invest --json screen --sector={sector} --top 15",
+  "params": {
+   "sector": "id"
+  },
+  "schema": "eq.val.peers.json"
+ },
+ {
+  "source": "eq.val.thesis",
+  "area": "eq1",
+  "command": "invest --json thesis eval {id}",
+  "params": {
+   "id": "id"
+  },
+  "schema": "eq.val.thesis.json"
+ },
+ {
+  "source": "gauge",
+  "area": "core",
+  "command": "invest --json risk gauge",
+  "params": {},
+  "schema": "gauge.json"
+ },
+ {
+  "source": "health",
+  "area": "core",
+  "command": "invest --json health",
+  "params": {},
+  "schema": "health.json"
+ },
+ {
+  "source": "liq.chanhist",
+  "area": "liq",
+  "command": "invest --json channels history --years {years}",
+  "params": {
+   "years": "int"
+  },
+  "schema": "liq.chanhist.json"
+ },
+ {
+  "source": "liq.channels",
+  "area": "liq",
+  "command": "invest --json channels board",
+  "params": {},
+  "schema": "liq.channels.json"
+ },
+ {
+  "source": "liq.corp",
+  "area": "liq",
+  "command": "invest --json creditmix corp",
+  "params": {},
+  "schema": "liq.corp.json"
+ },
+ {
+  "source": "liq.credit",
+  "area": "liq",
+  "command": "invest --json credit show",
+  "params": {},
+  "schema": "liq.credit.json"
+ },
+ {
+  "source": "liq.creditmix",
+  "area": "liq",
+  "command": "invest --json creditmix show",
+  "params": {},
+  "schema": "liq.creditmix.json"
+ },
+ {
+  "source": "liq.flows",
+  "area": "liq",
+  "command": "invest --json data flows --days {days}",
+  "params": {
+   "days": "int"
+  },
+  "schema": "liq.flows.json"
+ },
+ {
+  "source": "liq.funds",
+  "area": "liq",
+  "command": "invest --json holders funds",
+  "params": {},
+  "schema": "liq.funds.json"
+ },
+ {
+  "source": "liq.fxflow",
+  "area": "liq",
+  "command": "invest --json liquidity foreign",
+  "params": {},
+  "schema": "liq.fxflow.json"
+ },
+ {
+  "source": "liq.map",
+  "area": "liq",
+  "command": "invest --json liquidity map",
+  "params": {},
+  "schema": "liq.map.json"
+ },
+ {
+  "source": "liq.structural",
+  "area": "liq",
+  "command": "invest --json risk structural",
+  "params": {},
+  "schema": "liq.structural.json"
+ },
+ {
+  "source": "liq.system",
+  "area": "liq",
+  "command": "invest --json liquidity system",
+  "params": {},
+  "schema": "liq.system.json"
+ },
+ {
+  "source": "liq.where",
+  "area": "liq",
+  "command": "invest --json channels where",
+  "params": {},
+  "schema": "liq.where.json"
+ },
+ {
+  "source": "mac.alloc",
+  "area": "mac",
+  "command": "invest --json alloc show",
+  "params": {},
+  "schema": "mac.alloc.json"
+ },
+ {
+  "source": "mac.plan",
+  "area": "mac",
+  "command": "invest --json monthly show",
+  "params": {},
+  "schema": "mac.plan.json"
+ },
+ {
+  "source": "mac.policy",
+  "area": "mac",
+  "command": "invest --json policy board",
+  "params": {},
+  "schema": "mac.policy.json"
+ },
+ {
+  "source": "mac.regime",
+  "area": "mac",
+  "command": "invest --json regimes now",
+  "params": {},
+  "schema": "mac.regime.json"
+ },
+ {
+  "source": "mac.sbv",
+  "area": "mac",
+  "command": "invest --json sbv show",
+  "params": {},
+  "schema": "mac.sbv.json"
+ },
+ {
+  "source": "mac.world",
+  "area": "mac",
+  "command": "invest --json world board",
+  "params": {},
+  "schema": "mac.world.json"
+ },
+ {
+  "source": "mkt.flows",
+  "area": "mkt",
+  "command": "invest --json data flows --days {days}",
+  "params": {
+   "days": "int"
+  },
+  "schema": "mkt.flows.json"
+ },
+ {
+  "source": "mkt.market",
+  "area": "mkt",
+  "command": "invest --json market",
+  "params": {},
+  "schema": "mkt.market.json"
+ },
+ {
+  "source": "mkt.monthly",
+  "area": "mkt",
+  "command": "invest --json monthly show",
+  "params": {},
+  "schema": "mkt.monthly.json"
+ },
+ {
+  "source": "mkt.playbooks",
+  "area": "mkt",
+  "command": "invest --json playbook list",
+  "params": {},
+  "schema": "mkt.playbooks.json"
+ },
+ {
+  "source": "mkt.screen",
+  "area": "mkt",
+  "command": "invest --json screen --top {top} --sector={sector} --subsector={subsector} --min-adv={min_adv}",
+  "params": {
+   "top": "int",
+   "sector": [
+    "Oil & Gas",
+    "Chemicals",
+    "Basic Resources",
+    "Construction & Materials",
+    "Industrial Goods & Services",
+    "Automobiles & Parts",
+    "Food & Beverage",
+    "Personal & Household Goods",
+    "Health Care",
+    "Retail",
+    "Media",
+    "Travel & Leisure",
+    "Telecommunications",
+    "Utilities",
+    "Banks",
+    "Insurance",
+    "Real Estate",
+    "Financial Services",
+    "Technology"
+   ],
+   "subsector": [
+    "Exploration & Production",
+    "Oil Equipment & Services",
+    "Pipelines",
+    "Commodity Chemicals",
+    "Specialty Chemicals",
+    "Forestry",
+    "Paper",
+    "Aluminum",
+    "Nonferrous Metals",
+    "Iron & Steel",
+    "Coal",
+    "General Mining",
+    "Gold Mining",
+    "Building Materials & Fixtures",
+    "Heavy Construction",
+    "Defense",
+    "Containers & Packaging",
+    "Diversified Industrials",
+    "Electrical Components",
+    "Electronic Equipment",
+    "Commercial Vehicles & Trucks",
+    "Industrial Machinery",
+    "Delivery Services",
+    "Marine Transportation",
+    "Transportation Services",
+    "Trucking",
+    "Business Support Services",
+    "Industrial Suppliers",
+    "Waste & Disposal Services",
+    "Automobiles",
+    "Auto Parts",
+    "Tires",
+    "Brewers",
+    "Distillers & Vintners",
+    "Soft Drinks",
+    "Farming & Fishing",
+    "Food Products",
+    "Durable Household Products",
+    "Furnishings",
+    "Home Construction",
+    "Clothing & Accessories",
+    "Footwear",
+    "Personal Products",
+    "Tobacco",
+    "Health Care Providers",
+    "Medical Equipment",
+    "Medical Supplies",
+    "Pharmaceuticals",
+    "Drug Retailers",
+    "Food Retailers & Wholesalers",
+    "Apparel Retailers",
+    "Broadline Retailers",
+    "Specialty Retailers",
+    "Airlines",
+    "Hotels",
+    "Recreational Services",
+    "Restaurants & Bars",
+    "Travel & Tourism",
+    "Fixed Line Telecommunications",
+    "Mobile Telecommunications",
+    "Conventional Electricity",
+    "Alternative Electricity",
+    "Gas Distribution",
+    "Water",
+    "Banks",
+    "Property & Casualty Insurance",
+    "Life Insurance",
+    "Real Estate Holding & Development",
+    "Real Estate Services",
+    "Asset Managers",
+    "Specialty Finance",
+    "Investment Services",
+    "Computer Services",
+    "Internet",
+    "Software",
+    "Computer Hardware",
+    "Telecommunications Equipment"
+   ],
+   "min_adv": [
+    "1000000000",
+    "3000000000",
+    "10000000000",
+    "20000000000",
+    "50000000000"
+   ]
+  },
+  "schema": "mkt.screen.json"
+ },
+ {
+  "source": "mkt.sectors",
+  "area": "mkt",
+  "command": "invest --json sector board",
+  "params": {},
+  "schema": "mkt.sectors.json"
+ },
+ {
+  "source": "mkt.universe",
+  "area": "mkt",
+  "command": "invest --json screen --top 400",
+  "params": {},
+  "schema": "mkt.universe.json"
+ },
+ {
+  "source": "mkt.watchlist",
+  "area": "mkt",
+  "command": "invest --json screen --watchlist --top 60",
+  "params": {},
+  "schema": "mkt.watchlist.json"
+ },
+ {
+  "source": "news.item",
+  "area": "news",
+  "command": "invest --json disclosures show {id}",
+  "params": {
+   "id": "id"
+  },
+  "schema": "news.item.json"
+ },
+ {
+  "source": "news.list",
+  "area": "news",
+  "command": "invest --json disclosures list --top {top} --sym={symbol}",
+  "params": {
+   "top": "int",
+   "symbol": "symbol"
+  },
+  "schema": "news.list.json"
+ },
+ {
+  "source": "news.rank",
+  "area": "news",
+  "command": "invest --json disclosures rank --top {top} --sym={symbol}",
+  "params": {
+   "top": "int",
+   "symbol": "symbol"
+  },
+  "schema": "news.rank.json"
+ },
+ {
+  "source": "news.registry",
+  "area": "news",
+  "command": "invest --json disclosures registry",
+  "params": {},
+  "schema": "news.registry.json"
+ },
+ {
+  "source": "port.alloc",
+  "area": "port",
+  "command": "invest --json alloc show",
+  "params": {},
+  "schema": "port.alloc.json"
+ },
+ {
+  "source": "port.budget",
+  "area": "port",
+  "command": "invest --json risk budget",
+  "params": {},
+  "schema": "port.budget.json"
+ },
+ {
+  "source": "port.choice",
+  "area": "port",
+  "command": "invest --json choice show",
+  "params": {},
+  "schema": "port.choice.json"
+ },
+ {
+  "source": "port.choices",
+  "area": "port",
+  "command": "invest --json choice review",
+  "params": {},
+  "schema": "port.choices.json"
+ },
+ {
+  "source": "port.fut",
+  "area": "port",
+  "command": "invest --json fut plan",
+  "params": {},
+  "schema": "port.fut.json"
+ },
+ {
+  "source": "port.futstatus",
+  "area": "port",
+  "command": "invest --json fut status",
+  "params": {},
+  "schema": "port.futstatus.json"
+ },
+ {
+  "source": "port.grade",
+  "area": "port",
+  "command": "invest --json grade",
+  "params": {},
+  "schema": "port.grade.json"
+ },
+ {
+  "source": "port.learn",
+  "area": "port",
+  "command": "invest --json learn board",
+  "params": {},
+  "schema": "port.learn.json"
+ },
+ {
+  "source": "port.pbboard",
+  "area": "port",
+  "command": "invest --json playbook board",
+  "params": {},
+  "schema": "port.pbboard.json"
+ },
+ {
+  "source": "port.pbexposure",
+  "area": "port",
+  "command": "invest --json playbook exposure",
+  "params": {},
+  "schema": "port.pbexposure.json"
+ },
+ {
+  "source": "port.pblist",
+  "area": "port",
+  "command": "invest --json playbook list",
+  "params": {},
+  "schema": "port.pblist.json"
+ },
+ {
+  "source": "port.reserves",
+  "area": "port",
+  "command": "invest --json treasury list",
+  "params": {},
+  "schema": "port.reserves.json"
+ },
+ {
+  "source": "port.tails",
+  "area": "port",
+  "command": "invest --json tails board",
+  "params": {},
+  "schema": "port.tails.json"
+ },
+ {
+  "source": "port.treasury",
+  "area": "port",
+  "command": "invest --json treasury plan",
+  "params": {},
+  "schema": "port.treasury.json"
+ },
+ {
+  "source": "rank",
+  "area": "core",
+  "command": "invest --json rank",
+  "params": {},
+  "schema": "rank.json"
+ },
+ {
+  "source": "res.human",
+  "area": "res",
+  "command": "invest --json human list",
+  "params": {},
+  "schema": "res.human.json"
+ },
+ {
+  "source": "res.inbox",
+  "area": "res",
+  "command": "invest --json inbox list",
+  "params": {},
+  "schema": "res.inbox.json"
+ },
+ {
+  "source": "res.kb",
+  "area": "res",
+  "command": "invest --json kb list {kind}",
+  "params": {
+   "kind": [
+    "study",
+    "hypothesis",
+    "fact",
+    "lesson",
+    "insight",
+    "review",
+    "playbook",
+    "event"
+   ]
+  },
+  "schema": "res.kb.json"
+ },
+ {
+  "source": "res.outbox",
+  "area": "res",
+  "command": "invest --json outbox list",
+  "params": {},
+  "schema": "res.outbox.json"
+ },
+ {
+  "source": "res.outboxall",
+  "area": "res",
+  "command": "invest --json outbox list --all",
+  "params": {},
+  "schema": "res.outboxall.json"
+ },
+ {
+  "source": "res.pipeline",
+  "area": "res",
+  "command": "invest --json pipeline board",
+  "params": {},
+  "schema": "res.pipeline.json"
+ },
+ {
+  "source": "res.pipereview",
+  "area": "res",
+  "command": "invest --json pipeline review",
+  "params": {},
+  "schema": "res.pipereview.json"
+ },
+ {
+  "source": "res.theses",
+  "area": "res",
+  "command": "invest --json thesis list",
+  "params": {},
+  "schema": "res.theses.json"
+ },
+ {
+  "source": "sec.show",
+  "area": "sec",
+  "command": "invest --json sector show {group}",
+  "params": {
+   "group": [
+    "Banks",
+    "Brokers",
+    "Property",
+    "Steel",
+    "Industrial parks",
+    "Ports & shipping",
+    "Textiles",
+    "Seafood",
+    "Wood & furniture",
+    "Chemicals & rubber",
+    "Domestic retail",
+    "Domestic staples",
+    "Aviation & airports",
+    "Power & utilities",
+    "Oil & gas",
+    "Technology",
+    "Construction & public investment"
+   ]
+  },
+  "schema": "sec.show.json"
+ }
+]

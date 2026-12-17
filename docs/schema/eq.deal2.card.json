@@ -1,0 +1,11 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.deal2.card",
+ "description": "Output of `invest --json deals card {id}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "card": {
+   "type": "string"
+  }
+ }
+}

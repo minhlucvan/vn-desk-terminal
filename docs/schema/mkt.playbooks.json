@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mkt.playbooks",
+ "description": "Output of `invest --json playbook list` (shape only; inferred from real output).",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "family": {
+    "type": "string"
+   },
+   "sleeve": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "max_weight": {
+    "type": "number"
+   },
+   "horizon": {
+    "type": "string"
+   },
+   "edge": {
+    "type": "string"
+   },
+   "where": {
+    "type": "string"
+   },
+   "trigger": {
+    "type": "string"
+   },
+   "pricing": {
+    "type": "string"
+   },
+   "entry": {
+    "type": "string"
+   },
+   "exit": {
+    "type": "string"
+   },
+   "kill": {
+    "type": "string"
+   },
+   "playbook_kill": {
+    "type": "string"
+   },
+   "evidence": {
+    "type": "string"
+   },
+   "scanner": {
+    "type": [
+     "null",
+     "string"
+    ]
+   },
+   "scan_keys": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "instrument": {
+    "type": "string"
+   },
+   "rule": {
+    "type": "string"
+   },
+   "contracts": {
+    "type": "integer"
+   },
+   "stress_points": {
+    "type": "integer"
+   },
+   "kill_points": {
+    "type": [
+     "null",
+     "number"
+    ]
+   }
+  }
+ }
+}

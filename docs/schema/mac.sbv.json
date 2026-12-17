@@ -1,0 +1,111 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mac.sbv",
+ "description": "Output of `invest --json sbv show` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "now": {
+   "type": "object",
+   "properties": {
+    "as_of": {
+     "type": "string"
+    },
+    "index": {
+     "type": "number"
+    },
+    "chg_3m": {
+     "type": "number"
+    },
+    "state": {
+     "type": "string"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "pct": {
+     "type": "number"
+    },
+    "last_turn": {
+     "type": "object",
+     "properties": {
+      "month": {
+       "type": "string"
+      },
+      "state": {
+       "type": "string"
+      }
+     }
+    },
+    "components": {
+     "type": "object",
+     "properties": {
+      "real_rate": {
+       "type": "object",
+       "properties": {
+        "raw": {
+         "type": "number"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      },
+      "fx": {
+       "type": "object",
+       "properties": {
+        "raw": {
+         "type": "number"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      },
+      "tools": {
+       "type": "object",
+       "properties": {
+        "raw": {
+         "type": "number"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      },
+      "funding": {
+       "type": "object",
+       "properties": {
+        "raw": {
+         "type": "number"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      },
+      "ldr_gap": {
+       "type": "object",
+       "properties": {
+        "raw": {
+         "type": "number"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "series": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "study": {
+   "type": "null"
+  }
+ }
+}

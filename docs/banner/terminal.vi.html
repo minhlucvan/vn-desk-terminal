@@ -1,0 +1,50 @@
+<!doctype html><html lang='vi'><head><meta charset='utf-8'><style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: 1600px; height: 520px; overflow: hidden; background: #07090d }
+body { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #e6e8ec; position: relative }
+.grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 40px 40px; mask-image: radial-gradient(ellipse at 70% 50%, #000 30%, transparent 80%) }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5 }
+.left { position: absolute; left: 72px; top: 0; bottom: 0; width: 700px; display: flex; flex-direction: column; justify-content: center }
+.eyebrow { font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: .22em; color: #f5a623; display: flex; align-items: center; gap: 12px }
+.mark { font-weight: 800; font-size: 15px; letter-spacing: 0; color: #e6e8ec; border: 1px solid #2a2f3a; border-radius: 6px; padding: 4px 8px; background: #0f131a }
+.mark i { color: #3b82f6; font-style: normal }
+h1 { font-size: 50px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin-top: 18px }
+h1 em { font-style: normal; background: linear-gradient(90deg, #f5a623, #e8916f); -webkit-background-clip: text; color: transparent }
+p.sub { margin-top: 16px; font-size: 18px; line-height: 1.5; color: #a3a9b5; max-width: 640px }
+.chips { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px }
+.chip { font: 600 13px ui-monospace, Menlo, monospace; color: #cfd3da; background: #0f131a; border: 1px solid #252a35; border-radius: 6px; padding: 6px 10px }
+.chip b { color: #f5a623 }
+.foot { position: absolute; left: 72px; bottom: 26px; font: 12px ui-monospace, Menlo, monospace; color: #5d6472 }
+
+.stack { position: absolute; right: -40px; top: 0; bottom: 0; width: 820px; perspective: 1800px }
+.shot { position: absolute; border-radius: 10px; border: 1px solid #2a2f3a; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.03); background: #0b0e13 }
+.shot img { display: block; width: 100%; }
+.s1 { width: 700px; left: 150px; top: 36px; transform: rotateY(-16deg) rotateX(4deg); opacity: .55 }
+.s2 { width: 700px; left: 90px; top: 110px; transform: rotateY(-16deg) rotateX(4deg); opacity: .8 }
+.s3 { width: 720px; left: 20px; top: 190px; transform: rotateY(-16deg) rotateX(4deg) }
+.fade { position: absolute; inset: 0; background: linear-gradient(90deg, #07090d 0%, #07090dcc 38%, transparent 55%) }
+.cmd { position: absolute; left: 860px; top: 62px; font: 600 14px ui-monospace, Menlo, monospace; color: #f5a623;
+  background: #0f131aee; border: 1px solid #3a3020; border-radius: 6px; padding: 7px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.5) }
+.cmd span { color: #5d6472 }
+</style></head><body>
+<div class='glow' style='width:520px;height:520px;right:120px;top:-120px;background:#f5a62333'></div>
+<div class='glow' style='width:420px;height:420px;right:-60px;bottom:-200px;background:#3b82f633'></div>
+<div class='grid'></div>
+<div class='stack'>
+  <div class='shot s1'><img src='../screens/mkt-map.jpg'></div>
+  <div class='shot s2'><img src='../screens/eq-fa.jpg'></div>
+  <div class='shot s3'><img src='../screens/liq-map.jpg'></div>
+</div>
+<div class='fade'></div>
+<div class='cmd'><span>&gt;</span> LIQ MAP <span>· EQ FPT FA · MKT MAP</span></div>
+<div class='left'>
+  <div class='eyebrow'><span class='mark'>VN<i>D</i></span>VN DESK TERMINAL</div>
+  <h1>Terminal nghiên cứu<br>cho <em>thị trường Việt Nam</em></h1>
+  <p class='sub'>Vĩ mô, thanh khoản, ngành, doanh nghiệp, danh mục và trợ lý AI trong một terminal thao tác bằng bàn phím. Con số nào cũng có nguồn và ngày cập nhật.</p>
+  <div class='chips'><span class='chip'><b>10</b> khu vực</span><span class='chip'><b>66</b> màn hình</span><span class='chip'><b>160+</b> widget</span><span class='chip'><b>80+</b> nguồn dữ liệu</span><span class='chip'>trợ lý <b>AI</b></span></div>
+</div>
+<div class='foot'>chỉ đọc · không có chức năng đặt lệnh · giao diện tiếng Việt / English</div></body></html>

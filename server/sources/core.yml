@@ -1,0 +1,17 @@
+# Sources shared by every area: the shell (alerts badge) and the first widgets.
+# Each entry: args after `invest --json`, ttl seconds, params (symbol | int | id | [choices]).
+area: core
+sources:
+  # Known exceptions to "read only" (checked 2026-12-15), listed rather than hidden:
+  # - book: `invest book` also rewrites state/equity/stocks.html and stocks.json, a gitignored local preview of
+  #   the same numbers (book_page.write_local). No other command returns this shape. A `--no-write` flag in the
+  #   desk would remove it.
+  # - book, health and the futures/risk sources mark VN30F at the live DNSE 1-minute price (a public market-data
+  #   read, no write).
+  book:     {args: book, ttl: 120, note: "also rewrites the local stocks.html preview"}
+  rank:     {args: rank, ttl: 300}
+  deals:    {args: deals watch, ttl: 300}
+  gauge:    {args: risk gauge, ttl: 900}
+  calendar: {args: "calendar --days {days}", params: {days: int}, defaults: {days: 30}, ttl: 1800}
+  agenda:   {args: "agenda --loop {loop}", params: {loop: [ops, research]}, defaults: {loop: ops}, ttl: 300}
+  health:   {args: health, ttl: 300}

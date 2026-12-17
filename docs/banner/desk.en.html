@@ -1,0 +1,58 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: 1600px; height: 520px; overflow: hidden; background: #07090d }
+body { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #e6e8ec; position: relative }
+.grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 40px 40px; mask-image: radial-gradient(ellipse at 70% 50%, #000 30%, transparent 80%) }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5 }
+.left { position: absolute; left: 72px; top: 0; bottom: 0; width: 700px; display: flex; flex-direction: column; justify-content: center }
+.eyebrow { font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: .22em; color: #f5a623; display: flex; align-items: center; gap: 12px }
+.mark { font-weight: 800; font-size: 15px; letter-spacing: 0; color: #e6e8ec; border: 1px solid #2a2f3a; border-radius: 6px; padding: 4px 8px; background: #0f131a }
+.mark i { color: #3b82f6; font-style: normal }
+h1 { font-size: 50px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin-top: 18px }
+h1 em { font-style: normal; background: linear-gradient(90deg, #f5a623, #e8916f); -webkit-background-clip: text; color: transparent }
+p.sub { margin-top: 16px; font-size: 18px; line-height: 1.5; color: #a3a9b5; max-width: 640px }
+.chips { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px }
+.chip { font: 600 13px ui-monospace, Menlo, monospace; color: #cfd3da; background: #0f131a; border: 1px solid #252a35; border-radius: 6px; padding: 6px 10px }
+.chip b { color: #f5a623 }
+.foot { position: absolute; left: 72px; bottom: 26px; font: 12px ui-monospace, Menlo, monospace; color: #5d6472 }
+
+.ring { position: absolute; left: 830px; top: 70px; width: 380px; height: 380px }
+.ring svg { position: absolute; inset: 0 }
+.core { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 132px; height: 132px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0a07f, #d97757 55%, #a84f33); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 22px; color: #fff; box-shadow: 0 0 60px #d9775766, inset 0 -6px 18px #0003 }
+.node { position: absolute; transform: translate(-50%,-50%); background: #0f131a; border: 1px solid #3a2a22; border-radius: 8px;
+  padding: 8px 14px; font-weight: 700; font-size: 14px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.6) }
+.node i { display: block; font: 600 10px ui-monospace, Menlo, monospace; color: #e8916f; font-style: normal; letter-spacing: .1em }
+.card { position: absolute; width: 270px; background: #0f131aee; border: 1px solid #252a35; border-radius: 8px; padding: 10px 13px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.6) }
+.card b { display: block; font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .12em; color: #f5a623 }
+.card span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: #cfd3da }
+</style></head><body>
+<div class='glow' style='width:560px;height:560px;left:820px;top:-40px;background:#d9775740'></div>
+<div class='glow' style='width:380px;height:380px;right:-80px;bottom:-160px;background:#f5a62326'></div>
+<div class='grid'></div>
+<div class='ring'>
+  <svg viewBox='0 0 380 380'><defs><marker id='a' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='7' markerHeight='7' orient='auto'>
+    <path d='M0,0 L10,5 L0,10 z' fill='#e8916f'/></marker></defs>
+    <circle cx='190' cy='190' r='150' fill='none' stroke='#3a2a22' stroke-width='2'/>
+    <circle cx='190' cy='190' r='150' fill='none' stroke='#e8916f' stroke-width='2' stroke-dasharray='6 10' opacity='.7'/>
+    <path d='M 296 84 A 150 150 0 0 1 300 92' stroke='#e8916f' stroke-width='2' fill='none' marker-end='url(#a)'/>
+    <path d='M 296 296 A 150 150 0 0 1 288 300' stroke='#e8916f' stroke-width='2' fill='none' marker-end='url(#a)'/>
+    <path d='M 84 296 A 150 150 0 0 1 80 288' stroke='#e8916f' stroke-width='2' fill='none' marker-end='url(#a)'/>
+    <path d='M 84 84 A 150 150 0 0 1 92 80' stroke='#e8916f' stroke-width='2' fill='none' marker-end='url(#a)'/>
+  </svg>
+  <div class='core'>Claude</div>
+  <div class='node' style='left:50%;top:2%'><i>LOOP 01</i>Research</div><div class='node' style='left:98%;top:50%'><i>LOOP 02</i>Operations</div><div class='node' style='left:50%;top:98%'><i>LOOP 03</i>Control</div><div class='node' style='left:2%;top:50%'><i>LOOP 04</i>Improve</div>
+</div>
+<div class='card' style='left:1270px;top:52px'><b>DEAL · GMD</b><span>EV +3.7% · not bought, bids at 40–43k</span></div><div class='card' style='left:1300px;top:206px'><b>THE GATE</b><span>✓ thesis ✓ EV &gt; cash ✓ worst loss ≤ 2.5% NAV</span></div><div class='card' style='left:1270px;top:362px'><b>STUDY</b><span>ENSO does not time VN power stocks: not supported</span></div>
+<div class='left'>
+  <div class='eyebrow'>THE DESK · RUN BY CLAUDE</div>
+  <h1>An investment desk<br>that <em>runs itself</em> every day</h1>
+  <p class='sub'>It researches, prices deals by EV, decides, places paper orders through a gate, grades itself and improves its own method. A human owns the risk limits.</p>
+  <div class='chips'><span class='chip'><b>2,800+</b> notes</span><span class='chip'><b>147</b> studies</span><span class='chip'><b>80</b> commands</span><span class='chip'><b>26</b> skills</span></div>
+</div>
+<div class='foot'>paper portfolio · no broker connection · not investment advice</div></body></html>

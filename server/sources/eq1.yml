@@ -1,0 +1,23 @@
+# Company area, first half: DES GP FA VAL CN FIL (DESIGN_DASHBOARD_UI.md §4.1). Read-only checks, 2026-12-15:
+# - company: data.company / data.daily read the cache only (raise if missing, never fetch); factors, analytics,
+#   history.own_base_rate are pure. No writes.
+# - stock SYM --opps: stockopp.board (factor table, radar.board, catalysts.build, thesis.evaluate): no writes
+#   without --study, no web. `invest stock SYM` (the 360 view) is NOT used: holders.who -> etf_holdings ->
+#   index_weights calls data.fetch_group("VN30") (a Vietcap web GET), and stockview.cached_cards rewrites a cache.
+# - cashflow: analytics.cashflow_structure / project_cashflows, pure on the cache.
+# - implied: cache reads + ev.implied_growth.
+# - screen --sector: data.universe, regime.vn_state, factors.table/score/styles: cache only, no writes.
+# - thesis list | eval ID: thesis.latest/get/evaluate read the thesis jsonl; _append runs only on add/amend/close.
+# - disclosures list|rank --sym: all_() reads disclosures.jsonl; rank() reads the registry (no write_registry);
+#   poll/digest/deep/done/registry --write are not used.
+area: eq1
+sources:
+  eq.des.company:  {args: "company {symbol}", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 900, timeout: 120}
+  eq.des.opp:      {args: "stock {symbol} --opps", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 1800, timeout: 300}
+  eq.des.theses:   {args: "thesis list", ttl: 300}
+  eq.fa.cashflow:  {args: "cashflow {symbol}", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 900}
+  eq.val.implied:  {args: "implied {symbol}", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 900}
+  eq.val.thesis:   {args: "thesis eval {id}", params: {id: id}, ttl: 300}
+  eq.val.peers:    {args: "screen --sector={sector} --top 15", params: {sector: id}, ttl: 1800, timeout: 180}
+  eq.fil.list:     {args: "disclosures list --sym={symbol} --all --top 60", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 300}
+  eq.fil.rank:     {args: "disclosures rank --sym={symbol} --top 20", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 300}

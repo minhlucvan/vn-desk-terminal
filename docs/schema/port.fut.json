@@ -1,0 +1,126 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.fut",
+ "description": "Output of `invest --json fut plan` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "price": {
+   "type": "number"
+  },
+  "net": {
+   "type": "integer"
+  },
+  "net_after_orders": {
+   "type": "integer"
+  },
+  "books": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "contracts": {
+      "type": "integer"
+     },
+     "holding": {
+      "type": "integer"
+     },
+     "queued": {
+      "type": "integer"
+     },
+     "target": {
+      "type": "integer"
+     },
+     "rule_target": {
+      "type": "integer"
+     },
+     "order": {
+      "type": "null"
+     },
+     "note": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "signal": {
+      "type": "object",
+      "properties": {
+       "target": {
+        "type": "integer"
+       },
+       "tactical_last_month_end": {
+        "type": "number"
+       },
+       "as_of": {
+        "type": "string"
+       },
+       "next": {
+        "type": "string"
+       },
+       "provisional_next_tactical": {
+        "type": "number"
+       },
+       "provisional_next_target": {
+        "type": "integer"
+       },
+       "why": {
+        "type": "string"
+       },
+       "entry": {
+        "type": "string"
+       },
+       "exit": {
+        "type": "string"
+       },
+       "entry_at": {
+        "type": "string"
+       },
+       "entry_today": {
+        "type": "boolean"
+       },
+       "exit_today": {
+        "type": "boolean"
+       },
+       "note": {
+        "type": "string"
+       },
+       "week_ok": {
+        "type": "boolean"
+       },
+       "policy_on": {
+        "type": "boolean"
+       },
+       "policy_contracts": {
+        "type": "integer"
+       },
+       "event_contracts": {
+        "type": "integer"
+       },
+       "cap_contracts": {
+        "type": "integer"
+       },
+       "beta_weighted_value": {
+        "type": "integer"
+       },
+       "research": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

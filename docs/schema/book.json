@@ -1,0 +1,119 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "book",
+ "description": "Output of `invest --json book` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "book": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": "string"
+  },
+  "currency": {
+   "type": "string"
+  },
+  "start_capital": {
+   "type": "number"
+  },
+  "nav": {
+   "type": "integer"
+  },
+  "cash": {
+   "type": "integer"
+  },
+  "market_value": {
+   "type": "integer"
+  },
+  "exposure": {
+   "type": "number"
+  },
+  "unrealised": {
+   "type": "integer"
+  },
+  "realised": {
+   "type": "integer"
+  },
+  "return": {
+   "type": "number"
+  },
+  "benchmark": {
+   "type": "string"
+  },
+  "benchmark_return": {
+   "type": "number"
+  },
+  "positions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer"
+     },
+     "sellable": {
+      "type": "integer"
+     },
+     "avg_cost": {
+      "type": "number"
+     },
+     "price": {
+      "type": "number"
+     },
+     "price_src": {
+      "type": "string"
+     },
+     "value": {
+      "type": "integer"
+     },
+     "weight": {
+      "type": "number"
+     },
+     "unrealised": {
+      "type": "integer"
+     },
+     "unrealised_pct": {
+      "type": "number"
+     },
+     "cost_basis": {
+      "type": "integer"
+     },
+     "since": {
+      "type": "string"
+     },
+     "review_line": {
+      "type": "integer"
+     },
+     "trim_at": {
+      "type": "integer"
+     },
+     "fair_value": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "pending_orders": {
+   "type": "array",
+   "items": {}
+  },
+  "realised_by_symbol": {
+   "type": "object",
+   "properties": {}
+  },
+  "published": {
+   "type": "object",
+   "properties": {
+    "html": {
+     "type": "string"
+    },
+    "json": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

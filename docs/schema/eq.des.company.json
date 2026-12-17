@@ -1,0 +1,571 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.des.company",
+ "description": "Output of `invest --json company {symbol}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "symbol": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "sector": {
+   "type": "string"
+  },
+  "price": {
+   "type": "number"
+  },
+  "fundamentals": {
+   "type": "object",
+   "properties": {
+    "sector": {
+     "type": "string"
+    },
+    "bank": {
+     "type": "boolean"
+    },
+    "icb4": {
+     "type": "string"
+    },
+    "subsector": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "shares": {
+     "type": "number"
+    },
+    "foreign_pct": {
+     "type": "number"
+    },
+    "foreign_room": {
+     "type": "number"
+    },
+    "broker_target": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "broker_rating": {
+     "type": [
+      "null",
+      "string"
+     ]
+    },
+    "pe": {
+     "type": "number"
+    },
+    "pb": {
+     "type": "number"
+    },
+    "ps": {
+     "type": "number"
+    },
+    "evToEbitda": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "roe": {
+     "type": "number"
+    },
+    "roa": {
+     "type": "number"
+    },
+    "roic": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "afterTaxProfitMargin": {
+     "type": "number"
+    },
+    "grossMargin": {
+     "type": "number"
+    },
+    "debtToEquity": {
+     "type": "number"
+    },
+    "currentRatio": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "dividendYield": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "npl": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "netInterestMargin": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "casaRatio": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "ratio_period": {
+     "type": "string"
+    },
+    "pe_quarter_end": {
+     "type": "number"
+    },
+    "pe_median_5y": {
+     "type": "number"
+    },
+    "pe_pctile_5y": {
+     "type": "number"
+    },
+    "pb_median_5y": {
+     "type": "number"
+    },
+    "np_growth_ttm": {
+     "type": "number"
+    },
+    "np_growth_q": {
+     "type": "number"
+    },
+    "rev_growth_ttm": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "np_ttm": {
+     "type": "number"
+    },
+    "last_report": {
+     "type": "string"
+    },
+    "last_report_date": {
+     "type": "string"
+    }
+   }
+  },
+  "price_features": {
+   "type": "object",
+   "properties": {
+    "close": {
+     "type": "number"
+    },
+    "n_days": {
+     "type": "integer"
+    },
+    "ret_1m": {
+     "type": "number"
+    },
+    "ret_3m": {
+     "type": "number"
+    },
+    "ret_6m": {
+     "type": "number"
+    },
+    "ret_12_1": {
+     "type": "number"
+    },
+    "vol_1y": {
+     "type": "number"
+    },
+    "dist_ma50": {
+     "type": "number"
+    },
+    "dist_ma200": {
+     "type": "number"
+    },
+    "high_52w": {
+     "type": "number"
+    },
+    "low_52w": {
+     "type": "number"
+    },
+    "off_high": {
+     "type": "number"
+    },
+    "max_dd_1y": {
+     "type": "number"
+    },
+    "adv20_value": {
+     "type": "number"
+    },
+    "beta": {
+     "type": "number"
+    }
+   }
+  },
+  "balance": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "bank": {
+     "type": "boolean"
+    },
+    "period": {
+     "type": "string"
+    },
+    "npl": {
+     "type": "number"
+    },
+    "loansLossReservesToNPLs": {
+     "type": "number"
+    },
+    "ldrLoanDepositRatio": {
+     "type": "number"
+    },
+    "casaRatio": {
+     "type": "number"
+    },
+    "netInterestMargin": {
+     "type": "number"
+    },
+    "totalEquityTotalAsset": {
+     "type": "number"
+    },
+    "loansGrowth": {
+     "type": "number"
+    },
+    "depositGrowth": {
+     "type": "number"
+    },
+    "roe": {
+     "type": "number"
+    },
+    "note": {
+     "type": "string"
+    },
+    "cash_and_st_inv": {
+     "type": "number"
+    },
+    "equity": {
+     "type": "number"
+    },
+    "total_assets": {
+     "type": "number"
+    },
+    "current_ratio": {
+     "type": "number"
+    },
+    "debt": {
+     "type": "number"
+    },
+    "net_cash": {
+     "type": "number"
+    },
+    "net_debt_to_equity": {
+     "type": "number"
+    },
+    "cfo_ttm": {
+     "type": "number"
+    },
+    "capex_ttm": {
+     "type": "number"
+    },
+    "np_ttm": {
+     "type": "number"
+    },
+    "fcf_ttm": {
+     "type": "number"
+    },
+    "fcf_yield": {
+     "type": "number"
+    },
+    "cfo_to_np": {
+     "type": "number"
+    },
+    "interest_cover": {
+     "type": "number"
+    },
+    "rev_growth_ttm": {
+     "type": "number"
+    },
+    "receivables_growth_minus_rev": {
+     "type": "number"
+    },
+    "inventory_growth_minus_rev": {
+     "type": "number"
+    },
+    "share_count_change_1y": {
+     "type": "number"
+    },
+    "flags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "events": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "dividend_per_share_est": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "broker_target": {
+     "type": [
+      "null",
+      "number"
+     ]
+    },
+    "broker_rating": {
+     "type": [
+      "null",
+      "string"
+     ]
+    },
+    "foreign_pct": {
+     "type": "number"
+    },
+    "foreign_cap": {
+     "type": "number"
+    },
+    "dividend_yield_est": {
+     "type": "number"
+    },
+    "next_report": {
+     "type": "object",
+     "properties": {
+      "period": {
+       "type": "string"
+      },
+      "est_date": {
+       "type": "string"
+      },
+      "typical_lag_days": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "supply_demand": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "window_days": {
+     "type": "integer"
+    },
+    "up_down_volume": {
+     "type": "number"
+    },
+    "accumulation": {
+     "type": "number"
+    },
+    "obv_slope": {
+     "type": "number"
+    },
+    "vol_trend_20_60": {
+     "type": "number"
+    },
+    "vs_vwap_1y": {
+     "type": "number"
+    },
+    "volume_spikes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "ret": {
+        "type": "number"
+       },
+       "x_avg": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "read_hint": {
+     "type": "string"
+    }
+   }
+  },
+  "seasonality": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "monthly": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "mean": {
+        "type": "number"
+       },
+       "hit": {
+        "type": "number"
+       },
+       "n": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "next_month": {
+     "type": "integer"
+    },
+    "next_month_stats": {
+     "type": "object",
+     "properties": {
+      "mean": {
+       "type": "number"
+      },
+      "hit": {
+       "type": "number"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "post_report_20d": {
+     "type": "object",
+     "properties": {
+      "mean": {
+       "type": "number"
+      },
+      "hit": {
+       "type": "number"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "market_implied": {
+   "type": "object",
+   "properties": {
+    "eps_ttm": {
+     "type": "number"
+    },
+    "exit_pe_5y_median": {
+     "type": "number"
+    },
+    "implied_eps_cagr_3y": {
+     "type": "number"
+    }
+   }
+  },
+  "base_rate_6m": {
+   "type": "object",
+   "properties": {
+    "symbol": {
+     "type": "string"
+    },
+    "horizon_days": {
+     "type": "integer"
+    },
+    "caveats": {
+     "type": "string"
+    },
+    "unconditional": {
+     "type": "object",
+     "properties": {
+      "n": {
+       "type": "integer"
+      },
+      "n_eff": {
+       "type": "integer"
+      },
+      "mean": {
+       "type": "number"
+      },
+      "median": {
+       "type": "number"
+      },
+      "hit": {
+       "type": "number"
+      },
+      "p10": {
+       "type": "number"
+      },
+      "p90": {
+       "type": "number"
+      },
+      "t_eff": {
+       "type": "number"
+      }
+     }
+    },
+    "now": {
+     "type": "object",
+     "properties": {
+      "pe": {
+       "type": "number"
+      },
+      "pe_pctile_5y": {
+       "type": "number"
+      },
+      "dist_ma200": {
+       "type": "number"
+      }
+     }
+    },
+    "similar_state": {
+     "type": "object",
+     "properties": {
+      "n": {
+       "type": "integer"
+      },
+      "n_eff": {
+       "type": "integer"
+      },
+      "mean": {
+       "type": "number"
+      },
+      "median": {
+       "type": "number"
+      },
+      "hit": {
+       "type": "number"
+      },
+      "p10": {
+       "type": "number"
+      },
+      "p90": {
+       "type": "number"
+      },
+      "t_eff": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  }
+ }
+}

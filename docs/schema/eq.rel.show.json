@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.rel.show",
+ "description": "Output of `invest --json links show {symbol}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "edges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "via": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "as_of": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "pct": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "same_subsector": {
+   "type": "array",
+   "items": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {}
+        ]
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "type": "string"
+     }
+    ]
+   }
+  }
+ }
+}

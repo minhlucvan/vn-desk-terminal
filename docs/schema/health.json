@@ -1,0 +1,229 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "health",
+ "description": "Output of `invest --json health` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "status": {
+   "type": "string"
+  },
+  "nav": {
+   "type": "number"
+  },
+  "peak": {
+   "type": "number"
+  },
+  "cash_weight": {
+   "type": "number"
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "check": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "anyOf": [
+               {
+                "anyOf": [
+                 {
+                  "anyOf": [
+                   {
+                    "anyOf": [
+                     {
+                      "anyOf": [
+                       {
+                        "anyOf": [
+                         {
+                          "anyOf": [
+                           {
+                            "anyOf": [
+                             {
+                              "anyOf": [
+                               {
+                                "anyOf": [
+                                 {
+                                  "anyOf": [
+                                   {
+                                    "anyOf": [
+                                     {
+                                      "anyOf": [
+                                       {
+                                        "anyOf": [
+                                         {
+                                          "anyOf": [
+                                           {
+                                            "anyOf": [
+                                             {
+                                              "anyOf": [
+                                               {
+                                                "anyOf": [
+                                                 {
+                                                  "anyOf": [
+                                                   {
+                                                    "anyOf": [
+                                                     {
+                                                      "anyOf": [
+                                                       {
+                                                        "anyOf": [
+                                                         {
+                                                          "type": "number"
+                                                         },
+                                                         {
+                                                          "type": "array",
+                                                          "items": {}
+                                                         }
+                                                        ]
+                                                       },
+                                                       {
+                                                        "type": "array",
+                                                        "items": {}
+                                                       }
+                                                      ]
+                                                     },
+                                                     {
+                                                      "type": "array",
+                                                      "items": {}
+                                                     }
+                                                    ]
+                                                   },
+                                                   {
+                                                    "type": "array",
+                                                    "items": {}
+                                                   }
+                                                  ]
+                                                 },
+                                                 {
+                                                  "type": "string"
+                                                 }
+                                                ]
+                                               },
+                                               {
+                                                "type": "string"
+                                               }
+                                              ]
+                                             },
+                                             {
+                                              "type": "string"
+                                             }
+                                            ]
+                                           },
+                                           {
+                                            "type": "array",
+                                            "items": {}
+                                           }
+                                          ]
+                                         },
+                                         {
+                                          "type": "array",
+                                          "items": {}
+                                         }
+                                        ]
+                                       },
+                                       {
+                                        "type": "array",
+                                        "items": {}
+                                       }
+                                      ]
+                                     },
+                                     {
+                                      "type": "string"
+                                     }
+                                    ]
+                                   },
+                                   {
+                                    "type": "string"
+                                   }
+                                  ]
+                                 },
+                                 {
+                                  "type": "string"
+                                 }
+                                ]
+                               },
+                               {
+                                "type": "number"
+                               }
+                              ]
+                             },
+                             {
+                              "type": "number"
+                             }
+                            ]
+                           },
+                           {
+                            "type": "number"
+                           }
+                          ]
+                         },
+                         {
+                          "type": "number"
+                         }
+                        ]
+                       },
+                       {
+                        "type": "number"
+                       }
+                      ]
+                     },
+                     {
+                      "type": "number"
+                     }
+                    ]
+                   },
+                   {
+                    "type": "number"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "integer"
+                 }
+                ]
+               },
+               {
+                "type": "integer"
+               }
+              ]
+             },
+             {
+              "type": "string"
+             }
+            ]
+           },
+           {
+            "type": "string"
+           }
+          ]
+         },
+         {
+          "type": "integer"
+         }
+        ]
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

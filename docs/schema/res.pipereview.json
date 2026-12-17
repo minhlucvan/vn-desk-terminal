@@ -1,0 +1,142 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.pipereview",
+ "description": "Output of `invest --json pipeline review` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "items": {
+   "type": "integer"
+  },
+  "open": {
+   "type": "integer"
+  },
+  "funnel": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "n_from": {
+      "type": "integer"
+     },
+     "n_to": {
+      "type": "integer"
+     },
+     "conversion": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "median_days_in_stage": {
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "integer"
+    },
+    "analysis": {
+     "type": "integer"
+    },
+    "deal": {
+     "type": "integer"
+    },
+    "executed": {
+     "type": "integer"
+    },
+    "insight": {
+     "type": "integer"
+    },
+    "hypothesis": {
+     "type": "integer"
+    }
+   }
+  },
+  "by_source": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "integer"
+     },
+     "deals": {
+      "type": "integer"
+     },
+     "executed": {
+      "type": "integer"
+     },
+     "closed": {
+      "type": "integer"
+     },
+     "outcome_sum": {
+      "type": "number"
+     },
+     "dropped": {
+      "type": "integer"
+     },
+     "avg_outcome": {
+      "type": "null"
+     },
+     "deal_rate": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "drop_reasons": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "integer",
+      "string"
+     ]
+    }
+   }
+  },
+  "dropped_at": {
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "integer"
+    },
+    "hypothesis": {
+     "type": "integer"
+    },
+    "insight": {
+     "type": "integer"
+    },
+    "analysis": {
+     "type": "integer"
+    }
+   }
+  },
+  "closed": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer"
+    },
+    "hit": {
+     "type": "null"
+    },
+    "avg_outcome": {
+     "type": "null"
+    },
+    "avg_ev_entry": {
+     "type": "null"
+    }
+   }
+  },
+  "stale": {
+   "type": "array",
+   "items": {}
+  }
+ }
+}

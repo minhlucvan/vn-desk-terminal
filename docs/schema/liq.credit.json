@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.credit",
+ "description": "Output of `invest --json credit show` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "annual": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "gap": {
+      "type": "number"
+     },
+     "credit": {
+      "type": "number"
+     },
+     "nominal_gdp": {
+      "type": "number"
+     },
+     "estimate": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "annual_median_2008": {
+   "type": "number"
+  },
+  "quarter": {
+   "type": "string"
+  },
+  "known": {
+   "type": "string"
+  },
+  "gap": {
+   "type": "number"
+  },
+  "loans_yoy": {
+   "type": "number"
+  },
+  "nominal_gdp": {
+   "type": "number"
+  },
+  "pctile": {
+   "type": "number"
+  },
+  "chg_4q": {
+   "type": "number"
+  }
+ }
+}

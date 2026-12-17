@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.pbexposure",
+ "description": "Output of `invest --json playbook exposure` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "playbooks": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "weight": {
+      "type": "number"
+     },
+     "cap": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "sleeves": {
+   "type": "object",
+   "properties": {
+    "core": {
+     "type": "object",
+     "properties": {
+      "weight": {
+       "type": "number"
+      },
+      "cap": {
+       "type": "number"
+      }
+     }
+    },
+    "value": {
+     "type": "object",
+     "properties": {
+      "weight": {
+       "type": "number"
+      },
+      "cap": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  }
+ }
+}

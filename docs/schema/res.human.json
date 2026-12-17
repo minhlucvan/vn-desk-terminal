@@ -1,0 +1,12 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.human",
+ "description": "Output of `invest --json human list` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "notes": {
+   "type": "array",
+   "items": {}
+  }
+ }
+}

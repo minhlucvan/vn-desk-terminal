@@ -1,0 +1,222 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "deals",
+ "description": "Output of `invest --json deals watch` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "date": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "thesis": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "playbook": {
+      "type": "string"
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "price": {
+      "type": "number"
+     },
+     "review_price": {
+      "type": "number"
+     },
+     "reviewed": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "review": {
+      "type": "array",
+      "items": {}
+     },
+     "watch": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "type": "string"
+                        },
+                        {}
+                       ]
+                      },
+                      {
+                       "type": "string"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {}
+             ]
+            },
+            {}
+           ]
+          },
+          {}
+         ]
+        },
+        {}
+       ]
+      }
+     },
+     "context": {
+      "type": "object",
+      "properties": {
+       "stamped": {
+        "type": "string"
+       },
+       "plan_month": {
+        "type": "string"
+       },
+       "regime": {
+        "type": "object",
+        "properties": {
+         "vn": {
+          "type": "string"
+         },
+         "trend": {
+          "type": "string"
+         },
+         "us": {
+          "type": "string"
+         }
+        }
+       },
+       "house_bucket": {
+        "type": "string"
+       },
+       "posture_stocks": {
+        "type": "number"
+       },
+       "sector": {
+        "type": "string"
+       },
+       "sector_tilt": {
+        "type": "string"
+       },
+       "vnindex_trend": {
+        "type": "string"
+       },
+       "playbook_status": {
+        "type": "string"
+       },
+       "roles": {
+        "type": "array",
+        "items": {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "type": "string"
+                              },
+                              {}
+                             ]
+                            },
+                            {}
+                           ]
+                          },
+                          {}
+                         ]
+                        },
+                        {}
+                       ]
+                      },
+                      {
+                       "type": "string"
+                      }
+                     ]
+                    },
+                    {}
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {}
+               ]
+              },
+              {}
+             ]
+            },
+            {}
+           ]
+          },
+          {}
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "held_review": {
+   "type": "array",
+   "items": {}
+  },
+  "bid_review": {
+   "type": "array",
+   "items": {}
+  }
+ }
+}

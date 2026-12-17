@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "cal.policy_dates",
+ "description": "Output of `invest --json policy dates --days {days}` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "date": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "tag": {
+    "type": "string"
+   },
+   "event": {
+    "type": "string"
+   },
+   "symbols": {
+    "type": "array",
+    "items": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {}
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {}
+             ]
+            },
+            {}
+           ]
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      {
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "event_type": {
+    "type": "string"
+   },
+   "source": {
+    "type": "string"
+   },
+   "importance": {
+    "type": "integer"
+   },
+   "risk": {
+    "type": "string"
+   }
+  }
+ }
+}

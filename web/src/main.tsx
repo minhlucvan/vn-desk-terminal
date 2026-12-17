@@ -1,0 +1,60 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { createRootRoute, createRoute, createRouter, Outlet, redirect, RouterProvider } from '@tanstack/react-router'
+import { AREA, DEFAULT_TICKER, HOME } from '@/nav/catalog'
+import { Shell } from '@/shell/Shell'
+import { PipePage } from '@/areas/res/pipeitem'
+import '@/styles/index.css'
+
+// Routes: /AREA/FN for the areas, /EQ/FN/SYM for a company.
+const rootRoute = createRootRoute({ component: () => <Outlet /> })
+const index = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  beforeLoad: () => {
+    throw redirect({ to: `/${HOME.area}/${HOME.fn}` })
+  },
+})
+const areaFn = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/$area/$fn',
+  beforeLoad: ({ params }) => {
+    const area = params.area.toUpperCase()
+    if (area === 'EQ') throw redirect({ to: `/EQ/${params.fn.toUpperCase()}/${DEFAULT_TICKER}` })
+    if (!AREA[area]) throw redirect({ to: `/${HOME.area}/${HOME.fn}` })
+  },
+  component: function AreaScreen() {
+    const { area, fn } = areaFn.useParams()
+    return <Shell area={area.toUpperCase()} fn={fn.toUpperCase()} />
+  },
+})
+const company = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/EQ/$fn/$sym',
+  component: function CompanyScreen() {
+    const { fn, sym } = company.useParams()
+    return <Shell area='EQ' fn={fn.toUpperCase()} sym={sym.toUpperCase()} />
+  },
+})
+
+// One research pipeline item as a full page (the board opens the same item in a modal).
+const pipeItem = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/RES/PIPE/$id',
+  component: function PipeItemScreen() {
+    const { id } = pipeItem.useParams()
+    return <Shell area='RES' fn='PIPE' page={<PipePage id={id} />} />
+  },
+})
+
+const router = createRouter({ routeTree: rootRoute.addChildren([index, areaFn, company, pipeItem]) })
+const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } })
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  </StrictMode>
+)

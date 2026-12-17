@@ -1,0 +1,254 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.tails",
+ "description": "Output of `invest --json tails board` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "phase": {
+   "type": "object",
+   "properties": {
+    "phase": {
+     "type": "string"
+    },
+    "dd12": {
+     "type": "number"
+    },
+    "sessions_since_12m_low": {
+     "type": "integer"
+    },
+    "off_low": {
+     "type": "number"
+    },
+    "vol_pct": {
+     "type": "number"
+    },
+    "vol_pct_peak_20s": {
+     "type": "number"
+    },
+    "action": {
+     "type": "string"
+    }
+   }
+  },
+  "conditional_vn": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer"
+    },
+    "to20": {
+     "type": "number"
+    },
+    "to30": {
+     "type": "number"
+    },
+    "to40": {
+     "type": "number"
+    },
+    "median_final": {
+     "type": "number"
+    },
+    "p10_final": {
+     "type": "number"
+    }
+   }
+  },
+  "conditional_pooled": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer"
+    },
+    "to20": {
+     "type": "number"
+    },
+    "to30": {
+     "type": "number"
+    },
+    "to40": {
+     "type": "number"
+    },
+    "median_final": {
+     "type": "number"
+    },
+    "p10_final": {
+     "type": "number"
+    }
+   }
+  },
+  "impact": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "family": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "median": {
+      "type": "object",
+      "properties": {
+       "peak": {
+        "type": "string"
+       },
+       "trough": {
+        "type": "string"
+       },
+       "family": {
+        "type": "string"
+       },
+       "index": {
+        "type": "number"
+       },
+       "stocks_vnd": {
+        "type": "integer"
+       },
+       "futures_vnd": {
+        "type": "integer"
+       },
+       "total_vnd": {
+        "type": "integer"
+       },
+       "total_nav": {
+        "type": "number"
+       },
+       "sector_known": {
+        "type": "boolean"
+       }
+      }
+     },
+     "worst": {
+      "type": "object",
+      "properties": {
+       "peak": {
+        "type": "string"
+       },
+       "trough": {
+        "type": "string"
+       },
+       "family": {
+        "type": "string"
+       },
+       "index": {
+        "type": "number"
+       },
+       "stocks_vnd": {
+        "type": "integer"
+       },
+       "futures_vnd": {
+        "type": "integer"
+       },
+       "total_vnd": {
+        "type": "integer"
+       },
+       "total_nav": {
+        "type": "number"
+       },
+       "sector_known": {
+        "type": "boolean"
+       }
+      }
+     },
+     "index_median": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "study_as_of": {
+   "type": "string"
+  },
+  "anatomy": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer"
+    },
+    "depth_median": {
+     "type": "number"
+    },
+    "depth_p10": {
+     "type": "number"
+    },
+    "years_to_trough_median": {
+     "type": "number"
+    },
+    "years_trough_to_recovery_median": {
+     "type": "number"
+    },
+    "share_deeper_than_30": {
+     "type": "number"
+    }
+   }
+  },
+  "entries_vn": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "entry": {
+      "type": "string"
+     },
+     "h": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "mean": {
+      "type": "number"
+     },
+     "p10": {
+      "type": "number"
+     },
+     "median": {
+      "type": "number"
+     },
+     "p90": {
+      "type": "number"
+     },
+     "hit": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "entries_pooled": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "entry": {
+      "type": "string"
+     },
+     "h": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "mean": {
+      "type": "number"
+     },
+     "p10": {
+      "type": "number"
+     },
+     "median": {
+      "type": "number"
+     },
+     "p90": {
+      "type": "number"
+     },
+     "hit": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

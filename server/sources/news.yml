@@ -1,0 +1,30 @@
+# NEWS area (DESIGN_DASHBOARD_UI.md §4.2). The feed is journal/equity/disclosures.jsonl, read only.
+# Read-only check (2026-12-15): `disclosures list|rank|show|registry` in desk/equity/cli.py::_disclosures call
+# disclosures.all_() (reads the jsonl), rank() -> registry() -> auto_inventory() (ledger, theses, pipeline, chain cards,
+# watchlist, cached fundamentals via data.company: cache only, raises if missing) and _book() (ledger.mark). `registry`
+# writes only with --write, which is never passed. poll / digest / done / deep are not declared (web or writes).
+area: news
+sources:
+  news.list:
+    args: "disclosures list --top {top} --sym={symbol}"
+    params: {top: int, symbol: symbol}
+    defaults: {top: 300}
+    ttl: 300
+    note: open feed items, newest first (MKT = market and macro headlines)
+  news.rank:
+    args: "disclosures rank --top {top} --sym={symbol}"
+    params: {top: int, symbol: symbol}
+    defaults: {top: 200}
+    ttl: 300
+    timeout: 300
+    note: open items of the last 14 days ranked by importance to the book (p, score, why)
+  news.item:
+    args: "disclosures show {id}"
+    params: {id: id}
+    ttl: 300
+    note: one feed item by id
+  news.registry:
+    args: "disclosures registry"
+    ttl: 1800
+    timeout: 300
+    note: the watch registry (auto inventory + curated awaited items), without --write

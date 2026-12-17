@@ -1,0 +1,127 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mac.alloc",
+ "description": "Output of `invest --json alloc show` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": "string"
+  },
+  "posture_stocks": {
+   "type": "number"
+  },
+  "layers": {
+   "type": "object",
+   "properties": {
+    "base": {
+     "type": "number"
+    },
+    "valuation": {
+     "type": "number"
+    },
+    "tactical": {
+     "type": "number"
+    },
+    "cycle": {
+     "type": "number"
+    },
+    "trend": {
+     "type": "number"
+    }
+   }
+  },
+  "margin_enabled": {
+   "type": "boolean"
+  },
+  "ramp_from": {
+   "type": "number"
+  },
+  "allowed_gross": {
+   "type": "number"
+  },
+  "gross_target": {
+   "type": "number"
+  },
+  "borrow_target": {
+   "type": "number"
+  },
+  "cash_target": {
+   "type": "number"
+  },
+  "hedge": {
+   "type": "object",
+   "properties": {
+    "on": {
+     "type": "boolean"
+    },
+    "size": {
+     "type": "number"
+    },
+    "rule": {
+     "type": "string"
+    }
+   }
+  },
+  "trend_up": {
+   "type": "boolean"
+  },
+  "book_drawdown": {
+   "type": "number"
+  },
+  "crash_ladder": {
+   "type": "object",
+   "properties": {
+    "vni_from_1y_high": {
+     "type": "number"
+    },
+    "tier_add": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string"
+    },
+    "tiers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "funding": {
+   "type": "object",
+   "properties": {
+    "cash_rate": {
+     "type": "number"
+    },
+    "margin_rate": {
+     "type": "number"
+    },
+    "rule": {
+     "type": "string"
+    }
+   }
+  },
+  "nav": {
+   "type": "integer"
+  },
+  "stocks_now": {
+   "type": "number"
+  },
+  "gross_vnd_target": {
+   "type": "number"
+  },
+  "stocks_vnd_now": {
+   "type": "number"
+  },
+  "dry_powder_vnd": {
+   "type": "number"
+  },
+  "recorded": {
+   "type": "string"
+  }
+ }
+}

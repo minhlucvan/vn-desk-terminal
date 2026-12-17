@@ -1,0 +1,143 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mac.world",
+ "description": "Output of `invest --json world board` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "quadrant": {
+   "type": "string"
+  },
+  "months_in_quadrant": {
+   "type": "integer"
+  },
+  "factors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "factor": {
+      "type": "string"
+     },
+     "side": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "z": {
+      "type": "number"
+     },
+     "reads": {
+      "type": "string"
+     },
+     "as_of": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "china_score": {
+   "type": "number"
+  },
+  "us_score": {
+   "type": "number"
+  },
+  "china_watch": {
+   "type": "object",
+   "properties": {
+    "cn_imports_yoy": {
+     "type": "number"
+    },
+    "as_of": {
+     "type": "string"
+    },
+    "tercile": {
+     "type": "string"
+    },
+    "cuts": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "seafood": {
+     "type": "string"
+    },
+    "basis": {
+     "type": "string"
+    }
+   }
+  },
+  "quadrant_history": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "number"
+    ]
+   }
+  },
+  "sectors_led": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "number",
+      "string"
+     ]
+    }
+   }
+  },
+  "sectors_lagged": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "number",
+      "string"
+     ]
+    }
+   }
+  },
+  "external_minus_domestic": {
+   "type": "number"
+  },
+  "baskets_led": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "number",
+      "string"
+     ]
+    }
+   }
+  },
+  "baskets_lagged": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "number",
+      "string"
+     ]
+    }
+   }
+  },
+  "baskets_all_quadrants": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}

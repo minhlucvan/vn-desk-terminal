@@ -1,0 +1,158 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "cal.policy",
+ "description": "Output of `invest --json policy show {id}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "domain": {
+   "type": "string"
+  },
+  "origin": {
+   "type": "string"
+  },
+  "instrument": {
+   "type": "string"
+  },
+  "importance": {
+   "type": "integer"
+  },
+  "direction": {
+   "type": "string"
+  },
+  "stage": {
+   "type": "string"
+  },
+  "date": {
+   "type": "string"
+  },
+  "sectors_up": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "sectors_down": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "symbols_up": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "symbols_down": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "channel": {
+   "type": "string"
+  },
+  "source": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  },
+  "risk": {
+   "type": "string"
+  },
+  "next": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "event": {
+     "type": "string"
+    }
+   }
+  },
+  "stages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "stage": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "verdicts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "impact": {
+      "type": "string"
+     },
+     "on": {
+      "type": "string"
+     },
+     "p": {
+      "type": "number"
+     },
+     "horizon": {
+      "type": "string"
+     },
+     "priced": {
+      "type": "number"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "check_by": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "grades": {
+   "type": "array",
+   "items": {}
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

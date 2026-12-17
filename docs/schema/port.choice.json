@@ -1,0 +1,2373 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.choice",
+ "description": "Output of `invest --json choice show` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "date": {
+   "type": "string"
+  },
+  "context": {
+   "type": "string"
+  },
+  "params": {
+   "type": "object",
+   "properties": {
+    "k": {
+     "type": "number"
+    },
+    "rho": {
+     "type": "number"
+    },
+    "gamma": {
+     "type": "number"
+    },
+    "prior_mean": {
+     "type": "number"
+    },
+    "cash_rate": {
+     "type": "number"
+    },
+    "n_sim": {
+     "type": "integer"
+    },
+    "horizon_years": {
+     "type": "number"
+    }
+   }
+  },
+  "nav": {
+   "type": "integer"
+  },
+  "cash": {
+   "type": "integer"
+  },
+  "holdings": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "prices": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "pending": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "side": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer"
+     },
+     "limit_px": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "thesis": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "scen_ret": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {}
+       ]
+      }
+     },
+     "scen_p": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {}
+       ]
+      }
+     },
+     "base_n": {
+      "type": "integer"
+     },
+     "note": {
+      "type": "object",
+      "properties": {
+       "premium": {
+        "type": "number"
+       },
+       "world_chi": {
+        "type": "integer"
+       },
+       "world_date": {
+        "type": "string"
+       },
+       "give_back": {
+        "type": "number"
+       },
+       "reading": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "brand": {
+          "type": "string"
+         },
+         "source": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "alternatives": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "legs": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "anyOf": [
+                                {
+                                 "anyOf": [
+                                  {
+                                   "anyOf": [
+                                    {
+                                     "anyOf": [
+                                      {
+                                       "anyOf": [
+                                        {
+                                         "anyOf": [
+                                          {
+                                           "anyOf": [
+                                            {
+                                             "anyOf": [
+                                              {
+                                               "anyOf": [
+                                                {
+                                                 "anyOf": [
+                                                  {
+                                                   "anyOf": [
+                                                    {
+                                                     "anyOf": [
+                                                      {
+                                                       "anyOf": [
+                                                        {
+                                                         "anyOf": [
+                                                          {
+                                                           "anyOf": [
+                                                            {
+                                                             "anyOf": [
+                                                              {
+                                                               "anyOf": [
+                                                                {
+                                                                 "anyOf": [
+                                                                  {
+                                                                   "anyOf": [
+                                                                    {
+                                                                     "anyOf": [
+                                                                      {
+                                                                       "anyOf": [
+                                                                        {
+                                                                         "anyOf": [
+                                                                          {
+                                                                           "anyOf": [
+                                                                            {
+                                                                             "anyOf": [
+                                                                              {
+                                                                               "anyOf": [
+                                                                                {
+                                                                                 "anyOf": [
+                                                                                  {
+                                                                                   "anyOf": [
+                                                                                    {
+                                                                                     "anyOf": [
+                                                                                      {
+                                                                                       "anyOf": [
+                                                                                        {
+                                                                                         "anyOf": [
+                                                                                          {
+                                                                                           "anyOf": [
+                                                                                            {
+                                                                                             "anyOf": [
+                                                                                              {
+                                                                                               "anyOf": [
+                                                                                                {
+                                                                                                 "anyOf": [
+                                                                                                  {
+                                                                                                   "anyOf": [
+                                                                                                    {
+                                                                                                     "anyOf": [
+                                                                                                      {
+                                                                                                       "anyOf": [
+                                                                                                        {
+                                                                                                         "anyOf": [
+                                                                                                          {
+                                                                                                           "anyOf": [
+                                                                                                            {
+                                                                                                             "anyOf": [
+                                                                                                              {
+                                                                                                               "anyOf": [
+                                                                                                                {
+                                                                                                                 "anyOf": [
+                                                                                                                  {
+                                                                                                                   "anyOf": [
+                                                                                                                    {
+                                                                                                                     "anyOf": [
+                                                                                                                      {
+                                                                                                                       "anyOf": [
+                                                                                                                        {
+                                                                                                                         "anyOf": [
+                                                                                                                          {
+                                                                                                                           "anyOf": [
+                                                                                                                            {
+                                                                                                                             "anyOf": [
+                                                                                                                              {
+                                                                                                                               "type": "object",
+                                                                                                                               "properties": {
+                                                                                                                                "symbol": {
+                                                                                                                                 "type": "string"
+                                                                                                                                },
+                                                                                                                                "side": {
+                                                                                                                                 "type": "string"
+                                                                                                                                },
+                                                                                                                                "qty": {
+                                                                                                                                 "type": "integer"
+                                                                                                                                },
+                                                                                                                                "px": {
+                                                                                                                                 "type": [
+                                                                                                                                  "number"
+                                                                                                                                 ]
+                                                                                                                                },
+                                                                                                                                "kind": {
+                                                                                                                                 "type": "string"
+                                                                                                                                },
+                                                                                                                                "thesis": {
+                                                                                                                                 "type": "string"
+                                                                                                                                },
+                                                                                                                                "p_fill": {
+                                                                                                                                 "type": "number"
+                                                                                                                                }
+                                                                                                                               }
+                                                                                                                              },
+                                                                                                                              {}
+                                                                                                                             ]
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                             "type": "object",
+                                                                                                                             "properties": {
+                                                                                                                              "symbol": {
+                                                                                                                               "type": "string"
+                                                                                                                              },
+                                                                                                                              "side": {
+                                                                                                                               "type": "string"
+                                                                                                                              },
+                                                                                                                              "qty": {
+                                                                                                                               "type": "integer"
+                                                                                                                              },
+                                                                                                                              "px": {
+                                                                                                                               "type": "number"
+                                                                                                                              },
+                                                                                                                              "kind": {
+                                                                                                                               "type": "string"
+                                                                                                                              },
+                                                                                                                              "thesis": {
+                                                                                                                               "type": "string"
+                                                                                                                              },
+                                                                                                                              "p_fill": {
+                                                                                                                               "type": "number"
+                                                                                                                              }
+                                                                                                                             }
+                                                                                                                            }
+                                                                                                                           ]
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                           "type": "object",
+                                                                                                                           "properties": {
+                                                                                                                            "symbol": {
+                                                                                                                             "type": "string"
+                                                                                                                            },
+                                                                                                                            "side": {
+                                                                                                                             "type": "string"
+                                                                                                                            },
+                                                                                                                            "qty": {
+                                                                                                                             "type": "integer"
+                                                                                                                            },
+                                                                                                                            "px": {
+                                                                                                                             "type": "number"
+                                                                                                                            },
+                                                                                                                            "kind": {
+                                                                                                                             "type": "string"
+                                                                                                                            },
+                                                                                                                            "thesis": {
+                                                                                                                             "type": "string"
+                                                                                                                            },
+                                                                                                                            "p_fill": {
+                                                                                                                             "type": "number"
+                                                                                                                            }
+                                                                                                                           }
+                                                                                                                          }
+                                                                                                                         ]
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                         "type": "object",
+                                                                                                                         "properties": {
+                                                                                                                          "symbol": {
+                                                                                                                           "type": "string"
+                                                                                                                          },
+                                                                                                                          "side": {
+                                                                                                                           "type": "string"
+                                                                                                                          },
+                                                                                                                          "qty": {
+                                                                                                                           "type": "integer"
+                                                                                                                          },
+                                                                                                                          "px": {
+                                                                                                                           "type": "number"
+                                                                                                                          },
+                                                                                                                          "kind": {
+                                                                                                                           "type": "string"
+                                                                                                                          },
+                                                                                                                          "thesis": {
+                                                                                                                           "type": "string"
+                                                                                                                          }
+                                                                                                                         }
+                                                                                                                        }
+                                                                                                                       ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                       "type": "object",
+                                                                                                                       "properties": {
+                                                                                                                        "symbol": {
+                                                                                                                         "type": "string"
+                                                                                                                        },
+                                                                                                                        "side": {
+                                                                                                                         "type": "string"
+                                                                                                                        },
+                                                                                                                        "qty": {
+                                                                                                                         "type": "integer"
+                                                                                                                        },
+                                                                                                                        "px": {
+                                                                                                                         "type": "number"
+                                                                                                                        },
+                                                                                                                        "kind": {
+                                                                                                                         "type": "string"
+                                                                                                                        },
+                                                                                                                        "thesis": {
+                                                                                                                         "type": "string"
+                                                                                                                        },
+                                                                                                                        "p_fill": {
+                                                                                                                         "type": "number"
+                                                                                                                        }
+                                                                                                                       }
+                                                                                                                      }
+                                                                                                                     ]
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                     "type": "object",
+                                                                                                                     "properties": {
+                                                                                                                      "symbol": {
+                                                                                                                       "type": "string"
+                                                                                                                      },
+                                                                                                                      "side": {
+                                                                                                                       "type": "string"
+                                                                                                                      },
+                                                                                                                      "qty": {
+                                                                                                                       "type": "integer"
+                                                                                                                      },
+                                                                                                                      "px": {
+                                                                                                                       "type": "number"
+                                                                                                                      },
+                                                                                                                      "kind": {
+                                                                                                                       "type": "string"
+                                                                                                                      },
+                                                                                                                      "thesis": {
+                                                                                                                       "type": "string"
+                                                                                                                      },
+                                                                                                                      "p_fill": {
+                                                                                                                       "type": "number"
+                                                                                                                      }
+                                                                                                                     }
+                                                                                                                    }
+                                                                                                                   ]
+                                                                                                                  },
+                                                                                                                  {
+                                                                                                                   "type": "object",
+                                                                                                                   "properties": {
+                                                                                                                    "symbol": {
+                                                                                                                     "type": "string"
+                                                                                                                    },
+                                                                                                                    "side": {
+                                                                                                                     "type": "string"
+                                                                                                                    },
+                                                                                                                    "qty": {
+                                                                                                                     "type": "integer"
+                                                                                                                    },
+                                                                                                                    "px": {
+                                                                                                                     "type": "number"
+                                                                                                                    },
+                                                                                                                    "kind": {
+                                                                                                                     "type": "string"
+                                                                                                                    },
+                                                                                                                    "thesis": {
+                                                                                                                     "type": "string"
+                                                                                                                    }
+                                                                                                                   }
+                                                                                                                  }
+                                                                                                                 ]
+                                                                                                                },
+                                                                                                                {
+                                                                                                                 "type": "object",
+                                                                                                                 "properties": {
+                                                                                                                  "symbol": {
+                                                                                                                   "type": "string"
+                                                                                                                  },
+                                                                                                                  "side": {
+                                                                                                                   "type": "string"
+                                                                                                                  },
+                                                                                                                  "qty": {
+                                                                                                                   "type": "integer"
+                                                                                                                  },
+                                                                                                                  "px": {
+                                                                                                                   "type": "number"
+                                                                                                                  },
+                                                                                                                  "kind": {
+                                                                                                                   "type": "string"
+                                                                                                                  },
+                                                                                                                  "thesis": {
+                                                                                                                   "type": "string"
+                                                                                                                  },
+                                                                                                                  "p_fill": {
+                                                                                                                   "type": "number"
+                                                                                                                  }
+                                                                                                                 }
+                                                                                                                }
+                                                                                                               ]
+                                                                                                              },
+                                                                                                              {
+                                                                                                               "type": "object",
+                                                                                                               "properties": {
+                                                                                                                "symbol": {
+                                                                                                                 "type": "string"
+                                                                                                                },
+                                                                                                                "side": {
+                                                                                                                 "type": "string"
+                                                                                                                },
+                                                                                                                "qty": {
+                                                                                                                 "type": "integer"
+                                                                                                                },
+                                                                                                                "px": {
+                                                                                                                 "type": "number"
+                                                                                                                },
+                                                                                                                "kind": {
+                                                                                                                 "type": "string"
+                                                                                                                },
+                                                                                                                "thesis": {
+                                                                                                                 "type": "string"
+                                                                                                                },
+                                                                                                                "p_fill": {
+                                                                                                                 "type": "number"
+                                                                                                                }
+                                                                                                               }
+                                                                                                              }
+                                                                                                             ]
+                                                                                                            },
+                                                                                                            {
+                                                                                                             "type": "object",
+                                                                                                             "properties": {
+                                                                                                              "symbol": {
+                                                                                                               "type": "string"
+                                                                                                              },
+                                                                                                              "side": {
+                                                                                                               "type": "string"
+                                                                                                              },
+                                                                                                              "qty": {
+                                                                                                               "type": "integer"
+                                                                                                              },
+                                                                                                              "px": {
+                                                                                                               "type": "number"
+                                                                                                              },
+                                                                                                              "kind": {
+                                                                                                               "type": "string"
+                                                                                                              },
+                                                                                                              "thesis": {
+                                                                                                               "type": "string"
+                                                                                                              },
+                                                                                                              "p_fill": {
+                                                                                                               "type": "number"
+                                                                                                              }
+                                                                                                             }
+                                                                                                            }
+                                                                                                           ]
+                                                                                                          },
+                                                                                                          {
+                                                                                                           "type": "object",
+                                                                                                           "properties": {
+                                                                                                            "symbol": {
+                                                                                                             "type": "string"
+                                                                                                            },
+                                                                                                            "side": {
+                                                                                                             "type": "string"
+                                                                                                            },
+                                                                                                            "qty": {
+                                                                                                             "type": "integer"
+                                                                                                            },
+                                                                                                            "px": {
+                                                                                                             "type": "number"
+                                                                                                            },
+                                                                                                            "kind": {
+                                                                                                             "type": "string"
+                                                                                                            },
+                                                                                                            "thesis": {
+                                                                                                             "type": "string"
+                                                                                                            },
+                                                                                                            "p_fill": {
+                                                                                                             "type": "number"
+                                                                                                            }
+                                                                                                           }
+                                                                                                          }
+                                                                                                         ]
+                                                                                                        },
+                                                                                                        {
+                                                                                                         "type": "object",
+                                                                                                         "properties": {
+                                                                                                          "symbol": {
+                                                                                                           "type": "string"
+                                                                                                          },
+                                                                                                          "side": {
+                                                                                                           "type": "string"
+                                                                                                          },
+                                                                                                          "qty": {
+                                                                                                           "type": "integer"
+                                                                                                          },
+                                                                                                          "px": {
+                                                                                                           "type": "integer"
+                                                                                                          },
+                                                                                                          "kind": {
+                                                                                                           "type": "string"
+                                                                                                          },
+                                                                                                          "thesis": {
+                                                                                                           "type": "string"
+                                                                                                          },
+                                                                                                          "p_fill": {
+                                                                                                           "type": "number"
+                                                                                                          }
+                                                                                                         }
+                                                                                                        }
+                                                                                                       ]
+                                                                                                      },
+                                                                                                      {
+                                                                                                       "type": "object",
+                                                                                                       "properties": {
+                                                                                                        "symbol": {
+                                                                                                         "type": "string"
+                                                                                                        },
+                                                                                                        "side": {
+                                                                                                         "type": "string"
+                                                                                                        },
+                                                                                                        "qty": {
+                                                                                                         "type": "integer"
+                                                                                                        },
+                                                                                                        "px": {
+                                                                                                         "type": "number"
+                                                                                                        },
+                                                                                                        "kind": {
+                                                                                                         "type": "string"
+                                                                                                        },
+                                                                                                        "thesis": {
+                                                                                                         "type": "string"
+                                                                                                        }
+                                                                                                       }
+                                                                                                      }
+                                                                                                     ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                     "type": "object",
+                                                                                                     "properties": {
+                                                                                                      "symbol": {
+                                                                                                       "type": "string"
+                                                                                                      },
+                                                                                                      "side": {
+                                                                                                       "type": "string"
+                                                                                                      },
+                                                                                                      "qty": {
+                                                                                                       "type": "integer"
+                                                                                                      },
+                                                                                                      "px": {
+                                                                                                       "type": "number"
+                                                                                                      },
+                                                                                                      "kind": {
+                                                                                                       "type": "string"
+                                                                                                      },
+                                                                                                      "thesis": {
+                                                                                                       "type": "string"
+                                                                                                      }
+                                                                                                     }
+                                                                                                    }
+                                                                                                   ]
+                                                                                                  },
+                                                                                                  {
+                                                                                                   "type": "object",
+                                                                                                   "properties": {
+                                                                                                    "symbol": {
+                                                                                                     "type": "string"
+                                                                                                    },
+                                                                                                    "side": {
+                                                                                                     "type": "string"
+                                                                                                    },
+                                                                                                    "qty": {
+                                                                                                     "type": "integer"
+                                                                                                    },
+                                                                                                    "px": {
+                                                                                                     "type": "number"
+                                                                                                    },
+                                                                                                    "kind": {
+                                                                                                     "type": "string"
+                                                                                                    }
+                                                                                                   }
+                                                                                                  }
+                                                                                                 ]
+                                                                                                },
+                                                                                                {
+                                                                                                 "type": "object",
+                                                                                                 "properties": {
+                                                                                                  "symbol": {
+                                                                                                   "type": "string"
+                                                                                                  },
+                                                                                                  "side": {
+                                                                                                   "type": "string"
+                                                                                                  },
+                                                                                                  "qty": {
+                                                                                                   "type": "integer"
+                                                                                                  },
+                                                                                                  "px": {
+                                                                                                   "type": "number"
+                                                                                                  },
+                                                                                                  "kind": {
+                                                                                                   "type": "string"
+                                                                                                  },
+                                                                                                  "thesis": {
+                                                                                                   "type": "string"
+                                                                                                  },
+                                                                                                  "p_fill": {
+                                                                                                   "type": "number"
+                                                                                                  }
+                                                                                                 }
+                                                                                                }
+                                                                                               ]
+                                                                                              },
+                                                                                              {
+                                                                                               "type": "object",
+                                                                                               "properties": {
+                                                                                                "symbol": {
+                                                                                                 "type": "string"
+                                                                                                },
+                                                                                                "side": {
+                                                                                                 "type": "string"
+                                                                                                },
+                                                                                                "qty": {
+                                                                                                 "type": "integer"
+                                                                                                },
+                                                                                                "px": {
+                                                                                                 "type": "number"
+                                                                                                },
+                                                                                                "kind": {
+                                                                                                 "type": "string"
+                                                                                                },
+                                                                                                "thesis": {
+                                                                                                 "type": "string"
+                                                                                                }
+                                                                                               }
+                                                                                              }
+                                                                                             ]
+                                                                                            },
+                                                                                            {
+                                                                                             "type": "object",
+                                                                                             "properties": {
+                                                                                              "symbol": {
+                                                                                               "type": "string"
+                                                                                              },
+                                                                                              "side": {
+                                                                                               "type": "string"
+                                                                                              },
+                                                                                              "qty": {
+                                                                                               "type": "integer"
+                                                                                              },
+                                                                                              "px": {
+                                                                                               "type": "number"
+                                                                                              },
+                                                                                              "kind": {
+                                                                                               "type": "string"
+                                                                                              },
+                                                                                              "thesis": {
+                                                                                               "type": "string"
+                                                                                              }
+                                                                                             }
+                                                                                            }
+                                                                                           ]
+                                                                                          },
+                                                                                          {
+                                                                                           "type": "object",
+                                                                                           "properties": {
+                                                                                            "symbol": {
+                                                                                             "type": "string"
+                                                                                            },
+                                                                                            "side": {
+                                                                                             "type": "string"
+                                                                                            },
+                                                                                            "qty": {
+                                                                                             "type": "integer"
+                                                                                            },
+                                                                                            "px": {
+                                                                                             "type": "number"
+                                                                                            },
+                                                                                            "kind": {
+                                                                                             "type": "string"
+                                                                                            },
+                                                                                            "thesis": {
+                                                                                             "type": "string"
+                                                                                            }
+                                                                                           }
+                                                                                          }
+                                                                                         ]
+                                                                                        },
+                                                                                        {
+                                                                                         "type": "object",
+                                                                                         "properties": {
+                                                                                          "symbol": {
+                                                                                           "type": "string"
+                                                                                          },
+                                                                                          "side": {
+                                                                                           "type": "string"
+                                                                                          },
+                                                                                          "qty": {
+                                                                                           "type": "integer"
+                                                                                          },
+                                                                                          "px": {
+                                                                                           "type": "number"
+                                                                                          },
+                                                                                          "kind": {
+                                                                                           "type": "string"
+                                                                                          }
+                                                                                         }
+                                                                                        }
+                                                                                       ]
+                                                                                      },
+                                                                                      {
+                                                                                       "type": "object",
+                                                                                       "properties": {
+                                                                                        "symbol": {
+                                                                                         "type": "string"
+                                                                                        },
+                                                                                        "side": {
+                                                                                         "type": "string"
+                                                                                        },
+                                                                                        "qty": {
+                                                                                         "type": "integer"
+                                                                                        },
+                                                                                        "px": {
+                                                                                         "type": "number"
+                                                                                        },
+                                                                                        "kind": {
+                                                                                         "type": "string"
+                                                                                        }
+                                                                                       }
+                                                                                      }
+                                                                                     ]
+                                                                                    },
+                                                                                    {
+                                                                                     "type": "object",
+                                                                                     "properties": {
+                                                                                      "symbol": {
+                                                                                       "type": "string"
+                                                                                      },
+                                                                                      "side": {
+                                                                                       "type": "string"
+                                                                                      },
+                                                                                      "qty": {
+                                                                                       "type": "integer"
+                                                                                      },
+                                                                                      "px": {
+                                                                                       "type": "number"
+                                                                                      },
+                                                                                      "kind": {
+                                                                                       "type": "string"
+                                                                                      },
+                                                                                      "thesis": {
+                                                                                       "type": "string"
+                                                                                      }
+                                                                                     }
+                                                                                    }
+                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                   "type": "object",
+                                                                                   "properties": {
+                                                                                    "symbol": {
+                                                                                     "type": "string"
+                                                                                    },
+                                                                                    "side": {
+                                                                                     "type": "string"
+                                                                                    },
+                                                                                    "qty": {
+                                                                                     "type": "integer"
+                                                                                    },
+                                                                                    "px": {
+                                                                                     "type": "number"
+                                                                                    },
+                                                                                    "kind": {
+                                                                                     "type": "string"
+                                                                                    },
+                                                                                    "thesis": {
+                                                                                     "type": "string"
+                                                                                    }
+                                                                                   }
+                                                                                  }
+                                                                                 ]
+                                                                                },
+                                                                                {
+                                                                                 "type": "object",
+                                                                                 "properties": {
+                                                                                  "symbol": {
+                                                                                   "type": "string"
+                                                                                  },
+                                                                                  "side": {
+                                                                                   "type": "string"
+                                                                                  },
+                                                                                  "qty": {
+                                                                                   "type": "integer"
+                                                                                  },
+                                                                                  "px": {
+                                                                                   "type": "number"
+                                                                                  },
+                                                                                  "kind": {
+                                                                                   "type": "string"
+                                                                                  },
+                                                                                  "thesis": {
+                                                                                   "type": "string"
+                                                                                  },
+                                                                                  "p_fill": {
+                                                                                   "type": "number"
+                                                                                  }
+                                                                                 }
+                                                                                }
+                                                                               ]
+                                                                              },
+                                                                              {
+                                                                               "type": "object",
+                                                                               "properties": {
+                                                                                "symbol": {
+                                                                                 "type": "string"
+                                                                                },
+                                                                                "side": {
+                                                                                 "type": "string"
+                                                                                },
+                                                                                "qty": {
+                                                                                 "type": "integer"
+                                                                                },
+                                                                                "px": {
+                                                                                 "type": "number"
+                                                                                },
+                                                                                "kind": {
+                                                                                 "type": "string"
+                                                                                },
+                                                                                "thesis": {
+                                                                                 "type": "string"
+                                                                                }
+                                                                               }
+                                                                              }
+                                                                             ]
+                                                                            },
+                                                                            {
+                                                                             "type": "object",
+                                                                             "properties": {
+                                                                              "symbol": {
+                                                                               "type": "string"
+                                                                              },
+                                                                              "side": {
+                                                                               "type": "string"
+                                                                              },
+                                                                              "qty": {
+                                                                               "type": "integer"
+                                                                              },
+                                                                              "px": {
+                                                                               "type": "number"
+                                                                              },
+                                                                              "kind": {
+                                                                               "type": "string"
+                                                                              }
+                                                                             }
+                                                                            }
+                                                                           ]
+                                                                          },
+                                                                          {
+                                                                           "type": "object",
+                                                                           "properties": {
+                                                                            "symbol": {
+                                                                             "type": "string"
+                                                                            },
+                                                                            "side": {
+                                                                             "type": "string"
+                                                                            },
+                                                                            "qty": {
+                                                                             "type": "integer"
+                                                                            },
+                                                                            "px": {
+                                                                             "type": "number"
+                                                                            },
+                                                                            "kind": {
+                                                                             "type": "string"
+                                                                            },
+                                                                            "thesis": {
+                                                                             "type": "string"
+                                                                            }
+                                                                           }
+                                                                          }
+                                                                         ]
+                                                                        },
+                                                                        {
+                                                                         "type": "object",
+                                                                         "properties": {
+                                                                          "symbol": {
+                                                                           "type": "string"
+                                                                          },
+                                                                          "side": {
+                                                                           "type": "string"
+                                                                          },
+                                                                          "qty": {
+                                                                           "type": "integer"
+                                                                          },
+                                                                          "px": {
+                                                                           "type": "number"
+                                                                          },
+                                                                          "kind": {
+                                                                           "type": "string"
+                                                                          },
+                                                                          "thesis": {
+                                                                           "type": "string"
+                                                                          }
+                                                                         }
+                                                                        }
+                                                                       ]
+                                                                      },
+                                                                      {
+                                                                       "type": "object",
+                                                                       "properties": {
+                                                                        "symbol": {
+                                                                         "type": "string"
+                                                                        },
+                                                                        "side": {
+                                                                         "type": "string"
+                                                                        },
+                                                                        "qty": {
+                                                                         "type": "integer"
+                                                                        },
+                                                                        "px": {
+                                                                         "type": "number"
+                                                                        },
+                                                                        "kind": {
+                                                                         "type": "string"
+                                                                        },
+                                                                        "thesis": {
+                                                                         "type": "string"
+                                                                        }
+                                                                       }
+                                                                      }
+                                                                     ]
+                                                                    },
+                                                                    {
+                                                                     "type": "object",
+                                                                     "properties": {
+                                                                      "symbol": {
+                                                                       "type": "string"
+                                                                      },
+                                                                      "side": {
+                                                                       "type": "string"
+                                                                      },
+                                                                      "qty": {
+                                                                       "type": "integer"
+                                                                      },
+                                                                      "px": {
+                                                                       "type": "number"
+                                                                      },
+                                                                      "kind": {
+                                                                       "type": "string"
+                                                                      },
+                                                                      "thesis": {
+                                                                       "type": "string"
+                                                                      }
+                                                                     }
+                                                                    }
+                                                                   ]
+                                                                  },
+                                                                  {
+                                                                   "type": "object",
+                                                                   "properties": {
+                                                                    "symbol": {
+                                                                     "type": "string"
+                                                                    },
+                                                                    "side": {
+                                                                     "type": "string"
+                                                                    },
+                                                                    "qty": {
+                                                                     "type": "integer"
+                                                                    },
+                                                                    "px": {
+                                                                     "type": "number"
+                                                                    },
+                                                                    "kind": {
+                                                                     "type": "string"
+                                                                    },
+                                                                    "thesis": {
+                                                                     "type": "string"
+                                                                    }
+                                                                   }
+                                                                  }
+                                                                 ]
+                                                                },
+                                                                {
+                                                                 "type": "object",
+                                                                 "properties": {
+                                                                  "symbol": {
+                                                                   "type": "string"
+                                                                  },
+                                                                  "side": {
+                                                                   "type": "string"
+                                                                  },
+                                                                  "qty": {
+                                                                   "type": "integer"
+                                                                  },
+                                                                  "px": {
+                                                                   "type": "number"
+                                                                  },
+                                                                  "kind": {
+                                                                   "type": "string"
+                                                                  },
+                                                                  "thesis": {
+                                                                   "type": "string"
+                                                                  }
+                                                                 }
+                                                                }
+                                                               ]
+                                                              },
+                                                              {
+                                                               "type": "object",
+                                                               "properties": {
+                                                                "symbol": {
+                                                                 "type": "string"
+                                                                },
+                                                                "side": {
+                                                                 "type": "string"
+                                                                },
+                                                                "qty": {
+                                                                 "type": "integer"
+                                                                },
+                                                                "px": {
+                                                                 "type": "integer"
+                                                                },
+                                                                "kind": {
+                                                                 "type": "string"
+                                                                },
+                                                                "thesis": {
+                                                                 "type": "string"
+                                                                },
+                                                                "p_fill": {
+                                                                 "type": "number"
+                                                                }
+                                                               }
+                                                              }
+                                                             ]
+                                                            },
+                                                            {
+                                                             "type": "object",
+                                                             "properties": {
+                                                              "symbol": {
+                                                               "type": "string"
+                                                              },
+                                                              "side": {
+                                                               "type": "string"
+                                                              },
+                                                              "qty": {
+                                                               "type": "integer"
+                                                              },
+                                                              "px": {
+                                                               "type": "number"
+                                                              },
+                                                              "kind": {
+                                                               "type": "string"
+                                                              }
+                                                             }
+                                                            }
+                                                           ]
+                                                          },
+                                                          {
+                                                           "type": "object",
+                                                           "properties": {
+                                                            "symbol": {
+                                                             "type": "string"
+                                                            },
+                                                            "side": {
+                                                             "type": "string"
+                                                            },
+                                                            "qty": {
+                                                             "type": "integer"
+                                                            },
+                                                            "px": {
+                                                             "type": "number"
+                                                            },
+                                                            "kind": {
+                                                             "type": "string"
+                                                            }
+                                                           }
+                                                          }
+                                                         ]
+                                                        },
+                                                        {
+                                                         "type": "object",
+                                                         "properties": {
+                                                          "symbol": {
+                                                           "type": "string"
+                                                          },
+                                                          "side": {
+                                                           "type": "string"
+                                                          },
+                                                          "qty": {
+                                                           "type": "integer"
+                                                          },
+                                                          "px": {
+                                                           "type": "number"
+                                                          },
+                                                          "kind": {
+                                                           "type": "string"
+                                                          }
+                                                         }
+                                                        }
+                                                       ]
+                                                      },
+                                                      {
+                                                       "type": "object",
+                                                       "properties": {
+                                                        "symbol": {
+                                                         "type": "string"
+                                                        },
+                                                        "side": {
+                                                         "type": "string"
+                                                        },
+                                                        "qty": {
+                                                         "type": "integer"
+                                                        },
+                                                        "px": {
+                                                         "type": "number"
+                                                        },
+                                                        "kind": {
+                                                         "type": "string"
+                                                        },
+                                                        "thesis": {
+                                                         "type": "string"
+                                                        }
+                                                       }
+                                                      }
+                                                     ]
+                                                    },
+                                                    {
+                                                     "type": "object",
+                                                     "properties": {
+                                                      "symbol": {
+                                                       "type": "string"
+                                                      },
+                                                      "side": {
+                                                       "type": "string"
+                                                      },
+                                                      "qty": {
+                                                       "type": "integer"
+                                                      },
+                                                      "px": {
+                                                       "type": "number"
+                                                      },
+                                                      "kind": {
+                                                       "type": "string"
+                                                      },
+                                                      "thesis": {
+                                                       "type": "string"
+                                                      }
+                                                     }
+                                                    }
+                                                   ]
+                                                  },
+                                                  {
+                                                   "type": "object",
+                                                   "properties": {
+                                                    "symbol": {
+                                                     "type": "string"
+                                                    },
+                                                    "side": {
+                                                     "type": "string"
+                                                    },
+                                                    "qty": {
+                                                     "type": "integer"
+                                                    },
+                                                    "px": {
+                                                     "type": "number"
+                                                    },
+                                                    "kind": {
+                                                     "type": "string"
+                                                    },
+                                                    "thesis": {
+                                                     "type": "string"
+                                                    }
+                                                   }
+                                                  }
+                                                 ]
+                                                },
+                                                {
+                                                 "type": "object",
+                                                 "properties": {
+                                                  "symbol": {
+                                                   "type": "string"
+                                                  },
+                                                  "side": {
+                                                   "type": "string"
+                                                  },
+                                                  "qty": {
+                                                   "type": "integer"
+                                                  },
+                                                  "px": {
+                                                   "type": "number"
+                                                  },
+                                                  "kind": {
+                                                   "type": "string"
+                                                  },
+                                                  "thesis": {
+                                                   "type": "string"
+                                                  }
+                                                 }
+                                                }
+                                               ]
+                                              },
+                                              {
+                                               "type": "object",
+                                               "properties": {
+                                                "symbol": {
+                                                 "type": "string"
+                                                },
+                                                "side": {
+                                                 "type": "string"
+                                                },
+                                                "qty": {
+                                                 "type": "integer"
+                                                },
+                                                "px": {
+                                                 "type": "number"
+                                                },
+                                                "kind": {
+                                                 "type": "string"
+                                                },
+                                                "thesis": {
+                                                 "type": "string"
+                                                }
+                                               }
+                                              }
+                                             ]
+                                            },
+                                            {
+                                             "type": "object",
+                                             "properties": {
+                                              "symbol": {
+                                               "type": "string"
+                                              },
+                                              "side": {
+                                               "type": "string"
+                                              },
+                                              "qty": {
+                                               "type": "integer"
+                                              },
+                                              "px": {
+                                               "type": "number"
+                                              },
+                                              "kind": {
+                                               "type": "string"
+                                              },
+                                              "thesis": {
+                                               "type": "string"
+                                              }
+                                             }
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "type": "object",
+                                           "properties": {
+                                            "symbol": {
+                                             "type": "string"
+                                            },
+                                            "side": {
+                                             "type": "string"
+                                            },
+                                            "qty": {
+                                             "type": "integer"
+                                            },
+                                            "px": {
+                                             "type": "number"
+                                            },
+                                            "kind": {
+                                             "type": "string"
+                                            },
+                                            "thesis": {
+                                             "type": "string"
+                                            }
+                                           }
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "type": "object",
+                                         "properties": {
+                                          "symbol": {
+                                           "type": "string"
+                                          },
+                                          "side": {
+                                           "type": "string"
+                                          },
+                                          "qty": {
+                                           "type": "integer"
+                                          },
+                                          "px": {
+                                           "type": "number"
+                                          },
+                                          "kind": {
+                                           "type": "string"
+                                          },
+                                          "thesis": {
+                                           "type": "string"
+                                          }
+                                         }
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "type": "object",
+                                       "properties": {
+                                        "symbol": {
+                                         "type": "string"
+                                        },
+                                        "side": {
+                                         "type": "string"
+                                        },
+                                        "qty": {
+                                         "type": "integer"
+                                        },
+                                        "px": {
+                                         "type": "number"
+                                        },
+                                        "kind": {
+                                         "type": "string"
+                                        },
+                                        "thesis": {
+                                         "type": "string"
+                                        }
+                                       }
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "type": "object",
+                                     "properties": {
+                                      "symbol": {
+                                       "type": "string"
+                                      },
+                                      "side": {
+                                       "type": "string"
+                                      },
+                                      "qty": {
+                                       "type": "integer"
+                                      },
+                                      "px": {
+                                       "type": "number"
+                                      },
+                                      "kind": {
+                                       "type": "string"
+                                      },
+                                      "thesis": {
+                                       "type": "string"
+                                      }
+                                     }
+                                    }
+                                   ]
+                                  },
+                                  {
+                                   "type": "object",
+                                   "properties": {
+                                    "symbol": {
+                                     "type": "string"
+                                    },
+                                    "side": {
+                                     "type": "string"
+                                    },
+                                    "qty": {
+                                     "type": "integer"
+                                    },
+                                    "px": {
+                                     "type": "number"
+                                    },
+                                    "kind": {
+                                     "type": "string"
+                                    },
+                                    "thesis": {
+                                     "type": "string"
+                                    }
+                                   }
+                                  }
+                                 ]
+                                },
+                                {
+                                 "type": "object",
+                                 "properties": {
+                                  "symbol": {
+                                   "type": "string"
+                                  },
+                                  "side": {
+                                   "type": "string"
+                                  },
+                                  "qty": {
+                                   "type": "integer"
+                                  },
+                                  "px": {
+                                   "type": "number"
+                                  },
+                                  "kind": {
+                                   "type": "string"
+                                  },
+                                  "thesis": {
+                                   "type": "string"
+                                  }
+                                 }
+                                }
+                               ]
+                              },
+                              {
+                               "type": "object",
+                               "properties": {
+                                "symbol": {
+                                 "type": "string"
+                                },
+                                "side": {
+                                 "type": "string"
+                                },
+                                "qty": {
+                                 "type": "integer"
+                                },
+                                "px": {
+                                 "type": "number"
+                                },
+                                "kind": {
+                                 "type": "string"
+                                },
+                                "thesis": {
+                                 "type": "string"
+                                }
+                               }
+                              }
+                             ]
+                            },
+                            {
+                             "type": "object",
+                             "properties": {
+                              "symbol": {
+                               "type": "string"
+                              },
+                              "side": {
+                               "type": "string"
+                              },
+                              "qty": {
+                               "type": "integer"
+                              },
+                              "px": {
+                               "type": "number"
+                              },
+                              "kind": {
+                               "type": "string"
+                              },
+                              "thesis": {
+                               "type": "string"
+                              }
+                             }
+                            }
+                           ]
+                          },
+                          {
+                           "type": "object",
+                           "properties": {
+                            "symbol": {
+                             "type": "string"
+                            },
+                            "side": {
+                             "type": "string"
+                            },
+                            "qty": {
+                             "type": "integer"
+                            },
+                            "px": {
+                             "type": "number"
+                            },
+                            "kind": {
+                             "type": "string"
+                            },
+                            "thesis": {
+                             "type": "string"
+                            }
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "type": "object",
+                         "properties": {
+                          "symbol": {
+                           "type": "string"
+                          },
+                          "side": {
+                           "type": "string"
+                          },
+                          "qty": {
+                           "type": "integer"
+                          },
+                          "px": {
+                           "type": "number"
+                          },
+                          "kind": {
+                           "type": "string"
+                          },
+                          "thesis": {
+                           "type": "string"
+                          }
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "type": "object",
+                       "properties": {
+                        "symbol": {
+                         "type": "string"
+                        },
+                        "side": {
+                         "type": "string"
+                        },
+                        "qty": {
+                         "type": "integer"
+                        },
+                        "px": {
+                         "type": "number"
+                        },
+                        "kind": {
+                         "type": "string"
+                        }
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "type": "object",
+                     "properties": {
+                      "symbol": {
+                       "type": "string"
+                      },
+                      "side": {
+                       "type": "string"
+                      },
+                      "qty": {
+                       "type": "integer"
+                      },
+                      "px": {
+                       "type": "number"
+                      },
+                      "kind": {
+                       "type": "string"
+                      },
+                      "thesis": {
+                       "type": "string"
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "type": "object",
+                   "properties": {
+                    "symbol": {
+                     "type": "string"
+                    },
+                    "side": {
+                     "type": "string"
+                    },
+                    "qty": {
+                     "type": "integer"
+                    },
+                    "px": {
+                     "type": "number"
+                    },
+                    "kind": {
+                     "type": "string"
+                    }
+                   }
+                  }
+                 ]
+                },
+                {
+                 "type": "object",
+                 "properties": {
+                  "symbol": {
+                   "type": "string"
+                  },
+                  "side": {
+                   "type": "string"
+                  },
+                  "qty": {
+                   "type": "integer"
+                  },
+                  "px": {
+                   "type": "number"
+                  },
+                  "kind": {
+                   "type": "string"
+                  },
+                  "thesis": {
+                   "type": "string"
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "type": "object",
+               "properties": {
+                "symbol": {
+                 "type": "string"
+                },
+                "side": {
+                 "type": "string"
+                },
+                "qty": {
+                 "type": "number"
+                },
+                "px": {
+                 "type": "integer"
+                },
+                "kind": {
+                 "type": "string"
+                }
+               }
+              }
+             ]
+            },
+            {
+             "type": "object",
+             "properties": {
+              "symbol": {
+               "type": "string"
+              },
+              "side": {
+               "type": "string"
+              },
+              "qty": {
+               "type": "integer"
+              },
+              "px": {
+               "type": "number"
+              },
+              "kind": {
+               "type": "string"
+              },
+              "thesis": {
+               "type": "string"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "symbol": {
+             "type": "string"
+            },
+            "side": {
+             "type": "string"
+            },
+            "qty": {
+             "type": "integer"
+            },
+            "px": {
+             "type": "number"
+            },
+            "kind": {
+             "type": "string"
+            },
+            "thesis": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "type": "object",
+         "properties": {
+          "symbol": {
+           "type": "string"
+          },
+          "side": {
+           "type": "string"
+          },
+          "qty": {
+           "type": "number"
+          },
+          "px": {
+           "type": "integer"
+          },
+          "kind": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "metrics": {
+      "type": "object",
+      "properties": {
+       "ev": {
+        "type": "number"
+       },
+       "ev_vnd": {
+        "type": "integer"
+       },
+       "sd": {
+        "type": "number"
+       },
+       "p_loss": {
+        "type": "number"
+       },
+       "var05": {
+        "type": "number"
+       },
+       "cvar05": {
+        "type": "number"
+       },
+       "worst": {
+        "type": "number"
+       },
+       "ce": {
+        "type": "number"
+       },
+       "ce_vnd": {
+        "type": "integer"
+       },
+       "cost_now_vnd": {
+        "type": [
+         "number"
+        ]
+       },
+       "exposure": {
+        "type": "number"
+       },
+       "weights": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "nav": {
+        "type": "integer"
+       }
+      }
+     },
+     "score_vnd": {
+      "type": "integer"
+     },
+     "ev_gain_vnd": {
+      "type": "integer"
+     },
+     "stress_score_vnd": {
+      "type": "integer"
+     },
+     "thesis_only_score_vnd": {
+      "type": "integer"
+     },
+     "feasible": {
+      "type": "boolean"
+     },
+     "refusals": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "anyOf": [
+                                {
+                                 "anyOf": [
+                                  {
+                                   "anyOf": [
+                                    {
+                                     "anyOf": [
+                                      {
+                                       "anyOf": [
+                                        {
+                                         "anyOf": [
+                                          {
+                                           "anyOf": [
+                                            {
+                                             "anyOf": [
+                                              {
+                                               "anyOf": [
+                                                {
+                                                 "anyOf": [
+                                                  {
+                                                   "anyOf": [
+                                                    {
+                                                     "anyOf": [
+                                                      {
+                                                       "anyOf": [
+                                                        {
+                                                         "anyOf": [
+                                                          {
+                                                           "anyOf": [
+                                                            {
+                                                             "anyOf": [
+                                                              {
+                                                               "anyOf": [
+                                                                {
+                                                                 "anyOf": [
+                                                                  {
+                                                                   "anyOf": [
+                                                                    {
+                                                                     "anyOf": [
+                                                                      {
+                                                                       "anyOf": [
+                                                                        {
+                                                                         "anyOf": [
+                                                                          {
+                                                                           "anyOf": [
+                                                                            {
+                                                                             "anyOf": [
+                                                                              {
+                                                                               "anyOf": [
+                                                                                {
+                                                                                 "anyOf": [
+                                                                                  {
+                                                                                   "anyOf": [
+                                                                                    {
+                                                                                     "anyOf": [
+                                                                                      {
+                                                                                       "anyOf": [
+                                                                                        {
+                                                                                         "anyOf": [
+                                                                                          {
+                                                                                           "anyOf": [
+                                                                                            {
+                                                                                             "anyOf": [
+                                                                                              {
+                                                                                               "anyOf": [
+                                                                                                {
+                                                                                                 "anyOf": [
+                                                                                                  {
+                                                                                                   "anyOf": [
+                                                                                                    {
+                                                                                                     "anyOf": [
+                                                                                                      {
+                                                                                                       "anyOf": [
+                                                                                                        {
+                                                                                                         "anyOf": [
+                                                                                                          {
+                                                                                                           "anyOf": [
+                                                                                                            {
+                                                                                                             "anyOf": [
+                                                                                                              {
+                                                                                                               "anyOf": [
+                                                                                                                {
+                                                                                                                 "anyOf": [
+                                                                                                                  {
+                                                                                                                   "anyOf": [
+                                                                                                                    {
+                                                                                                                     "anyOf": [
+                                                                                                                      {
+                                                                                                                       "anyOf": [
+                                                                                                                        {
+                                                                                                                         "anyOf": [
+                                                                                                                          {
+                                                                                                                           "anyOf": [
+                                                                                                                            {
+                                                                                                                             "anyOf": [
+                                                                                                                              {
+                                                                                                                               "anyOf": [
+                                                                                                                                {
+                                                                                                                                 "anyOf": [
+                                                                                                                                  {
+                                                                                                                                   "anyOf": [
+                                                                                                                                    {
+                                                                                                                                     "anyOf": [
+                                                                                                                                      {
+                                                                                                                                       "anyOf": [
+                                                                                                                                        {
+                                                                                                                                         "anyOf": [
+                                                                                                                                          {
+                                                                                                                                           "anyOf": [
+                                                                                                                                            {
+                                                                                                                                             "anyOf": [
+                                                                                                                                              {
+                                                                                                                                               "anyOf": [
+                                                                                                                                                {
+                                                                                                                                                 "anyOf": [
+                                                                                                                                                  {
+                                                                                                                                                   "anyOf": [
+                                                                                                                                                    {
+                                                                                                                                                     "anyOf": [
+                                                                                                                                                      {
+                                                                                                                                                       "anyOf": [
+                                                                                                                                                        {
+                                                                                                                                                         "anyOf": [
+                                                                                                                                                          {
+                                                                                                                                                           "type": "string"
+                                                                                                                                                          },
+                                                                                                                                                          {}
+                                                                                                                                                         ]
+                                                                                                                                                        },
+                                                                                                                                                        {}
+                                                                                                                                                       ]
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                       "type": "string"
+                                                                                                                                                      }
+                                                                                                                                                     ]
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                     "type": "string"
+                                                                                                                                                    }
+                                                                                                                                                   ]
+                                                                                                                                                  },
+                                                                                                                                                  {
+                                                                                                                                                   "type": "string"
+                                                                                                                                                  }
+                                                                                                                                                 ]
+                                                                                                                                                },
+                                                                                                                                                {
+                                                                                                                                                 "type": "string"
+                                                                                                                                                }
+                                                                                                                                               ]
+                                                                                                                                              },
+                                                                                                                                              {}
+                                                                                                                                             ]
+                                                                                                                                            },
+                                                                                                                                            {
+                                                                                                                                             "type": "string"
+                                                                                                                                            }
+                                                                                                                                           ]
+                                                                                                                                          },
+                                                                                                                                          {
+                                                                                                                                           "type": "string"
+                                                                                                                                          }
+                                                                                                                                         ]
+                                                                                                                                        },
+                                                                                                                                        {}
+                                                                                                                                       ]
+                                                                                                                                      },
+                                                                                                                                      {
+                                                                                                                                       "type": "string"
+                                                                                                                                      }
+                                                                                                                                     ]
+                                                                                                                                    },
+                                                                                                                                    {
+                                                                                                                                     "type": "string"
+                                                                                                                                    }
+                                                                                                                                   ]
+                                                                                                                                  },
+                                                                                                                                  {}
+                                                                                                                                 ]
+                                                                                                                                },
+                                                                                                                                {}
+                                                                                                                               ]
+                                                                                                                              },
+                                                                                                                              {}
+                                                                                                                             ]
+                                                                                                                            },
+                                                                                                                            {}
+                                                                                                                           ]
+                                                                                                                          },
+                                                                                                                          {}
+                                                                                                                         ]
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                         "type": "string"
+                                                                                                                        }
+                                                                                                                       ]
+                                                                                                                      },
+                                                                                                                      {}
+                                                                                                                     ]
+                                                                                                                    },
+                                                                                                                    {}
+                                                                                                                   ]
+                                                                                                                  },
+                                                                                                                  {
+                                                                                                                   "type": "string"
+                                                                                                                  }
+                                                                                                                 ]
+                                                                                                                },
+                                                                                                                {}
+                                                                                                               ]
+                                                                                                              },
+                                                                                                              {}
+                                                                                                             ]
+                                                                                                            },
+                                                                                                            {}
+                                                                                                           ]
+                                                                                                          },
+                                                                                                          {}
+                                                                                                         ]
+                                                                                                        },
+                                                                                                        {}
+                                                                                                       ]
+                                                                                                      },
+                                                                                                      {
+                                                                                                       "type": "string"
+                                                                                                      }
+                                                                                                     ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                     "type": "string"
+                                                                                                    }
+                                                                                                   ]
+                                                                                                  },
+                                                                                                  {}
+                                                                                                 ]
+                                                                                                },
+                                                                                                {
+                                                                                                 "type": "string"
+                                                                                                }
+                                                                                               ]
+                                                                                              },
+                                                                                              {
+                                                                                               "type": "string"
+                                                                                              }
+                                                                                             ]
+                                                                                            },
+                                                                                            {
+                                                                                             "type": "string"
+                                                                                            }
+                                                                                           ]
+                                                                                          },
+                                                                                          {
+                                                                                           "type": "string"
+                                                                                          }
+                                                                                         ]
+                                                                                        },
+                                                                                        {}
+                                                                                       ]
+                                                                                      },
+                                                                                      {
+                                                                                       "type": "string"
+                                                                                      }
+                                                                                     ]
+                                                                                    },
+                                                                                    {
+                                                                                     "type": "string"
+                                                                                    }
+                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                   "type": "string"
+                                                                                  }
+                                                                                 ]
+                                                                                },
+                                                                                {}
+                                                                               ]
+                                                                              },
+                                                                              {
+                                                                               "type": "string"
+                                                                              }
+                                                                             ]
+                                                                            },
+                                                                            {}
+                                                                           ]
+                                                                          },
+                                                                          {
+                                                                           "type": "string"
+                                                                          }
+                                                                         ]
+                                                                        },
+                                                                        {
+                                                                         "type": "string"
+                                                                        }
+                                                                       ]
+                                                                      },
+                                                                      {
+                                                                       "type": "string"
+                                                                      }
+                                                                     ]
+                                                                    },
+                                                                    {
+                                                                     "type": "string"
+                                                                    }
+                                                                   ]
+                                                                  },
+                                                                  {
+                                                                   "type": "string"
+                                                                  }
+                                                                 ]
+                                                                },
+                                                                {
+                                                                 "type": "string"
+                                                                }
+                                                               ]
+                                                              },
+                                                              {
+                                                               "type": "string"
+                                                              }
+                                                             ]
+                                                            },
+                                                            {}
+                                                           ]
+                                                          },
+                                                          {
+                                                           "type": "string"
+                                                          }
+                                                         ]
+                                                        },
+                                                        {}
+                                                       ]
+                                                      },
+                                                      {
+                                                       "type": "string"
+                                                      }
+                                                     ]
+                                                    },
+                                                    {
+                                                     "type": "string"
+                                                    }
+                                                   ]
+                                                  },
+                                                  {
+                                                   "type": "string"
+                                                  }
+                                                 ]
+                                                },
+                                                {
+                                                 "type": "string"
+                                                }
+                                               ]
+                                              },
+                                              {
+                                               "type": "string"
+                                              }
+                                             ]
+                                            },
+                                            {
+                                             "type": "string"
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "type": "string"
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "type": "string"
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "type": "string"
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "type": "string"
+                                    }
+                                   ]
+                                  },
+                                  {
+                                   "type": "string"
+                                  }
+                                 ]
+                                },
+                                {
+                                 "type": "string"
+                                }
+                               ]
+                              },
+                              {
+                               "type": "string"
+                              }
+                             ]
+                            },
+                            {
+                             "type": "string"
+                            }
+                           ]
+                          },
+                          {
+                           "type": "string"
+                          }
+                         ]
+                        },
+                        {
+                         "type": "string"
+                        }
+                       ]
+                      },
+                      {}
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {}
+             ]
+            },
+            {
+             "type": "string"
+            }
+           ]
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        {}
+       ]
+      }
+     },
+     "robust_vnd": {
+      "type": "integer"
+     },
+     "rank": {
+      "type": "integer"
+     },
+     "manual": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "best": {
+   "type": "string"
+  },
+  "not_offered": {
+   "type": "array",
+   "items": {}
+  },
+  "id": {
+   "type": "string"
+  },
+  "chosen": {
+   "type": "string"
+  },
+  "why": {
+   "type": "string"
+  },
+  "override": {
+   "type": "boolean"
+  },
+  "override_cost_vnd": {
+   "type": "integer"
+  },
+  "override_base_gap_vnd": {
+   "type": "integer"
+  },
+  "recorded_at": {
+   "type": "string"
+  }
+ }
+}

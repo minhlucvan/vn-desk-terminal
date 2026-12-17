@@ -1,0 +1,99 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.fil.rank",
+ "description": "Output of `invest --json disclosures rank --sym={symbol} --top 20` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "symbol": {
+    "type": "string"
+   },
+   "source": {
+    "type": "string"
+   },
+   "sources": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "type": {
+    "type": "string"
+   },
+   "flags": {
+    "type": "array",
+    "items": {}
+   },
+   "severity": {
+    "type": "number"
+   },
+   "date": {
+    "type": "string"
+   },
+   "published": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   },
+   "doc_url": {
+    "type": "string"
+   },
+   "doc_path": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "seen": {
+    "type": "string"
+   },
+   "score": {
+    "type": "number"
+   },
+   "p": {
+    "type": "integer"
+   },
+   "tier": {
+    "type": "string"
+   },
+   "age_days": {
+    "type": "integer"
+   },
+   "held": {
+    "type": "boolean"
+   },
+   "awaited": {
+    "type": "null"
+   },
+   "why": {
+    "type": "string"
+   },
+   "summary": {
+    "type": "string"
+   },
+   "category": {
+    "type": "string"
+   },
+   "symbols": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "feed": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   }
+  }
+ }
+}

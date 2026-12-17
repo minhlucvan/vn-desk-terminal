@@ -1,0 +1,811 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mac.policy",
+ "description": "Output of `invest --json policy board` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "regime": {
+   "type": "string"
+  },
+  "months_in_regime": {
+   "type": "integer"
+  },
+  "playbook": {
+   "type": "string"
+  },
+  "state": {
+   "type": "object",
+   "properties": {
+    "cpi_yoy": {
+     "type": "number"
+    },
+    "cpi_cap": {
+     "type": "number"
+    },
+    "gdp_yoy": {
+     "type": "number"
+    },
+    "gdp_target": {
+     "type": "number"
+    },
+    "fx_3m": {
+     "type": "number"
+    },
+    "fx_12m": {
+     "type": "number"
+    },
+    "drawdown": {
+     "type": "number"
+    },
+    "refi": {
+     "type": "number"
+    },
+    "real_rate": {
+     "type": "number"
+    },
+    "refi_last_change": {
+     "type": "string"
+    }
+   }
+  },
+  "targets": {
+   "type": "object",
+   "properties": {
+    "this_year": {
+     "type": "object",
+     "properties": {
+      "gdp_target": {
+       "type": "number"
+      },
+      "gdp_actual": {
+       "type": "null"
+      },
+      "cpi_cap": {
+       "type": "number"
+      },
+      "cpi_actual": {
+       "type": "null"
+      },
+      "credit_target": {
+       "type": "integer"
+      },
+      "credit_actual": {
+       "type": "null"
+      },
+      "verified": {
+       "type": "boolean"
+      },
+      "ytd": {
+       "type": "object",
+       "properties": {
+        "gdp_9m": {
+         "type": "number"
+        },
+        "gdp_q3": {
+         "type": "number"
+        },
+        "cpi_avg_11m": {
+         "type": "number"
+        },
+        "core_avg_11m": {
+         "type": "number"
+        },
+        "cpi_yoy_nov": {
+         "type": "number"
+        },
+        "credit_end_nov": {
+         "type": "number"
+        },
+        "public_investment_yoy": {
+         "type": "number"
+        },
+        "retail_yoy": {
+         "type": "number"
+        },
+        "iip_yoy": {
+         "type": "number"
+        },
+        "as_of": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "next_year": {
+     "type": "object",
+     "properties": {
+      "gdp_target": {
+       "type": "number"
+      },
+      "cpi_cap": {
+       "type": "number"
+      },
+      "credit_target": {
+       "type": "null"
+      }
+     }
+    }
+   }
+  },
+  "odds": {
+   "type": "object",
+   "properties": {
+    "p_cut_6m": {
+     "type": "number"
+    },
+    "p_hike_6m": {
+     "type": "number"
+    },
+    "base_cut": {
+     "type": "number"
+    },
+    "base_hike": {
+     "type": "number"
+    },
+    "p_ease_6m": {
+     "type": "number"
+    },
+    "p_tighten_6m": {
+     "type": "number"
+    },
+    "base_ease": {
+     "type": "number"
+    },
+    "base_tighten": {
+     "type": "number"
+    },
+    "months": {
+     "type": "integer"
+    },
+    "episodes": {
+     "type": "integer"
+    }
+   }
+  },
+  "market": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "regime": {
+      "type": "number"
+     },
+     "up": {
+      "type": "number"
+     },
+     "all": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "watch": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "line": {
+      "type": "string"
+     },
+     "now": {
+      "type": "string"
+     },
+     "distance": {
+      "type": "number"
+     },
+     "breached": {
+      "type": "boolean"
+     },
+     "if_crossed": {
+      "type": "string"
+     },
+     "odds": {
+      "type": "object",
+      "properties": {
+       "months": {
+        "type": "integer"
+       },
+       "episodes": {
+        "type": "integer"
+       },
+       "p_cut_6m": {
+        "type": "number"
+       },
+       "p_hike_6m": {
+        "type": "number"
+       },
+       "p_ease_6m": {
+        "type": "number"
+       },
+       "p_tighten_6m": {
+        "type": "number"
+       },
+       "vni_3m": {
+        "type": "number"
+       },
+       "up_3m": {
+        "type": "number"
+       },
+       "vni_6m": {
+        "type": "number"
+       },
+       "up_6m": {
+        "type": "number"
+       },
+       "vni_12m": {
+        "type": "number"
+       },
+       "up_12m": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "bank_proxies": {
+   "type": "object",
+   "properties": {
+    "quarter": {
+     "type": "string"
+    },
+    "banks": {
+     "type": "integer"
+    },
+    "loans_yoy": {
+     "type": "number"
+    },
+    "deposits_yoy": {
+     "type": "number"
+    },
+    "funding_cost": {
+     "type": "number"
+    },
+    "funding_cost_1y_ago": {
+     "type": "number"
+    },
+    "asset_yield": {
+     "type": "number"
+    },
+    "asset_yield_1y_ago": {
+     "type": "number"
+    },
+    "history": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "loans_yoy": {
+        "type": "number"
+       },
+       "deposits_yoy": {
+        "type": "number"
+       },
+       "funding_cost": {
+        "type": "number"
+       },
+       "asset_yield": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "recent_actions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "tool": {
+      "type": "string"
+     },
+     "dir": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "trigger": {
+      "type": "string"
+     },
+     "verified": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "chain": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "link": {
+      "type": "string"
+     },
+     "indicator": {
+      "type": "string"
+     },
+     "now": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "forces": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "sbv_next": {
+   "type": "object",
+   "additionalProperties": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "regime": {
+            "type": "object",
+            "properties": {
+             "ease": {
+              "type": "number"
+             },
+             "hold": {
+              "type": "number"
+             },
+             "tighten": {
+              "type": "number"
+             },
+             "months": {
+              "type": "integer"
+             },
+             "episodes": {
+              "type": "integer"
+             }
+            }
+           },
+           "all": {
+            "type": "object",
+            "properties": {
+             "ease": {
+              "type": "number"
+             },
+             "hold": {
+              "type": "number"
+             },
+             "tighten": {
+              "type": "number"
+             },
+             "months": {
+              "type": "integer"
+             },
+             "episodes": {
+              "type": "integer"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "regime": {
+          "type": "object",
+          "properties": {
+           "ease": {
+            "type": "number"
+           },
+           "hold": {
+            "type": "number"
+           },
+           "tighten": {
+            "type": "number"
+           },
+           "months": {
+            "type": "integer"
+           },
+           "episodes": {
+            "type": "integer"
+           }
+          }
+         },
+         "all": {
+          "type": "object",
+          "properties": {
+           "ease": {
+            "type": "number"
+           },
+           "hold": {
+            "type": "number"
+           },
+           "tighten": {
+            "type": "number"
+           },
+           "months": {
+            "type": "integer"
+           },
+           "episodes": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "regime": {
+        "type": "object",
+        "properties": {
+         "ease": {
+          "type": "number"
+         },
+         "hold": {
+          "type": "number"
+         },
+         "tighten": {
+          "type": "number"
+         },
+         "months": {
+          "type": "integer"
+         },
+         "episodes": {
+          "type": "integer"
+         }
+        }
+       },
+       "all": {
+        "type": "object",
+        "properties": {
+         "ease": {
+          "type": "number"
+         },
+         "hold": {
+          "type": "number"
+         },
+         "tighten": {
+          "type": "number"
+         },
+         "months": {
+          "type": "integer"
+         },
+         "episodes": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "fed_next": {
+   "type": "object",
+   "additionalProperties": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": [
+           "number",
+           "string"
+          ]
+         },
+         {
+          "type": "object",
+          "properties": {
+           "regime": {
+            "type": "object",
+            "properties": {
+             "ease": {
+              "type": "number"
+             },
+             "hold": {
+              "type": "number"
+             },
+             "tighten": {
+              "type": "number"
+             },
+             "months": {
+              "type": "integer"
+             },
+             "episodes": {
+              "type": "integer"
+             }
+            }
+           },
+           "all": {
+            "type": "object",
+            "properties": {
+             "ease": {
+              "type": "number"
+             },
+             "hold": {
+              "type": "number"
+             },
+             "tighten": {
+              "type": "number"
+             },
+             "months": {
+              "type": "integer"
+             },
+             "episodes": {
+              "type": "integer"
+             }
+            }
+           },
+           "vni": {
+            "type": "number"
+           },
+           "vni_up": {
+            "type": "number"
+           },
+           "vni_all": {
+            "type": "number"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "regime": {
+          "type": "object",
+          "properties": {
+           "ease": {
+            "type": "number"
+           },
+           "hold": {
+            "type": "number"
+           },
+           "tighten": {
+            "type": "number"
+           },
+           "months": {
+            "type": "integer"
+           },
+           "episodes": {
+            "type": "integer"
+           }
+          }
+         },
+         "all": {
+          "type": "object",
+          "properties": {
+           "ease": {
+            "type": "number"
+           },
+           "hold": {
+            "type": "number"
+           },
+           "tighten": {
+            "type": "number"
+           },
+           "months": {
+            "type": "integer"
+           },
+           "episodes": {
+            "type": "integer"
+           }
+          }
+         },
+         "vni": {
+          "type": "number"
+         },
+         "vni_up": {
+          "type": "number"
+         },
+         "vni_all": {
+          "type": "number"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "regime": {
+        "type": "object",
+        "properties": {
+         "ease": {
+          "type": "number"
+         },
+         "hold": {
+          "type": "number"
+         },
+         "tighten": {
+          "type": "number"
+         },
+         "months": {
+          "type": "integer"
+         },
+         "episodes": {
+          "type": "integer"
+         }
+        }
+       },
+       "all": {
+        "type": "object",
+        "properties": {
+         "ease": {
+          "type": "number"
+         },
+         "hold": {
+          "type": "number"
+         },
+         "tighten": {
+          "type": "number"
+         },
+         "months": {
+          "type": "integer"
+         },
+         "episodes": {
+          "type": "integer"
+         }
+        }
+       },
+       "vni": {
+        "type": "number"
+       },
+       "vni_up": {
+        "type": "number"
+       },
+       "vni_all": {
+        "type": "number"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "china": {
+   "type": "object",
+   "properties": {
+    "cny_3m": {
+     "type": "number"
+    },
+    "beta_3m_since_2020": {
+     "type": "number"
+    },
+    "corr": {
+     "type": "number"
+    },
+    "months": {
+     "type": "integer"
+    },
+    "pboc_ease_past_3m": {
+     "type": "boolean"
+    },
+    "last_pboc_ease": {
+     "type": "string"
+    },
+    "sbv_ease_6m_after_pboc_ease": {
+     "type": "object",
+     "properties": {
+      "ease": {
+       "type": "number"
+      },
+      "hold": {
+       "type": "number"
+      },
+      "tighten": {
+       "type": "number"
+      },
+      "months": {
+       "type": "integer"
+      },
+      "episodes": {
+       "type": "integer"
+      }
+     }
+    },
+    "sbv_ease_6m_otherwise": {
+     "type": "object",
+     "properties": {
+      "ease": {
+       "type": "number"
+      },
+      "hold": {
+       "type": "number"
+      },
+      "tighten": {
+       "type": "number"
+      },
+      "months": {
+       "type": "integer"
+      },
+      "episodes": {
+       "type": "integer"
+      }
+     }
+    },
+    "fx_3m_now": {
+     "type": "number"
+    },
+    "yuan_3m_to_fx_defence": {
+     "type": "number"
+    },
+    "basis": {
+     "type": "string"
+    }
+   }
+  },
+  "liquidity_tests": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "quarters": {
+      "type": "integer"
+     },
+     "yes": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer"
+       },
+       "mean": {
+        "type": "number"
+       },
+       "up": {
+        "type": "number"
+       }
+      }
+     },
+     "no": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer"
+       },
+       "mean": {
+        "type": "number"
+       },
+       "up": {
+        "type": "number"
+       }
+      }
+     },
+     "loan_accel": {
+      "type": "number"
+     },
+     "cost_chg": {
+      "type": "number"
+     },
+     "gap": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

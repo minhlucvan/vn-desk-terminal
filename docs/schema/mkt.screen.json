@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mkt.screen",
+ "description": "Output of `invest --json screen --top {top} --sector={sector} --subsector={subsector} --min-adv={min_adv}` (shape only; inferred from real output).",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "properties": {
+   "sector": {
+    "type": "string"
+   },
+   "subsector": {
+    "type": "string"
+   },
+   "exchange": {
+    "type": "string"
+   },
+   "close": {
+    "type": "number"
+   },
+   "pe": {
+    "type": "number"
+   },
+   "pe_pctile_5y": {
+    "type": [
+     "null",
+     "number"
+    ]
+   },
+   "roe": {
+    "type": "number"
+   },
+   "np_growth_ttm": {
+    "type": [
+     "null",
+     "number"
+    ]
+   },
+   "ret_3m": {
+    "type": "number"
+   },
+   "adv20_value": {
+    "type": "number"
+   },
+   "z_value": {
+    "type": "number"
+   },
+   "z_quality": {
+    "type": "number"
+   },
+   "z_growth": {
+    "type": "number"
+   },
+   "z_momentum": {
+    "type": "number"
+   },
+   "score": {
+    "type": "number"
+   },
+   "canslim": {
+    "type": "integer"
+   },
+   "value_chk": {
+    "type": "integer"
+   }
+  }
+ }
+}

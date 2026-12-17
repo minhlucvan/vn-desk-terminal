@@ -1,0 +1,581 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.pipeline",
+ "description": "Output of `invest --json pipeline board` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "event": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "event": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  "insight": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {}
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {}
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  "hypothesis": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {}
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {
+               "type": "string"
+              }
+             ]
+            },
+            {}
+           ]
+          },
+          {}
+         ]
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "hypothesis": {
+        "type": "string"
+       },
+       "event": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  "analysis": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "type": "string"
+                            },
+                            {}
+                           ]
+                          },
+                          {}
+                         ]
+                        },
+                        {
+                         "type": "string"
+                        }
+                       ]
+                      },
+                      {
+                       "type": "string"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {
+               "type": "string"
+              }
+             ]
+            },
+            {
+             "type": "string"
+            }
+           ]
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "analysis": {
+        "type": "string"
+       },
+       "hypothesis": {
+        "type": "string"
+       },
+       "event": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  "deal": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "deal": {
+        "type": "string"
+       },
+       "event": {
+        "type": "string"
+       },
+       "insight": {
+        "type": "string"
+       },
+       "hypothesis": {
+        "type": "string"
+       },
+       "analysis": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "executed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "analysis": {
+        "type": "string"
+       },
+       "deal": {
+        "type": "string"
+       },
+       "executed": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "watching": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "event": {
+        "type": "string"
+       },
+       "deal": {
+        "type": "string"
+       },
+       "executed": {
+        "type": "string"
+       },
+       "analysis": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "closed": {
+   "type": "array",
+   "items": {}
+  },
+  "dropped": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "symbols": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "stage": {
+      "type": "string"
+     },
+     "opened": {
+      "type": "string"
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "refs": {
+      "type": "object",
+      "properties": {
+       "insight": {
+        "type": "string"
+       },
+       "analysis": {
+        "type": "string"
+       },
+       "event": {
+        "type": "string"
+       },
+       "dropped": {
+        "type": "string"
+       }
+      }
+     },
+     "outcome": {
+      "type": "null"
+     },
+     "ev_entry": {
+      "type": "null"
+     }
+    }
+   }
+  }
+ }
+}

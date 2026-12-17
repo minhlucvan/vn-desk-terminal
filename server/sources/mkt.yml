@@ -1,0 +1,79 @@
+# Market area (MKT): OVR, MAP, MOV, SEC, BRD, FUT, SCR. Every command checked read-only on 2026-12-15:
+# cache reads only, no file writes, no jsonl appends, no web fetch (see the notes).
+area: mkt
+sources:
+  mkt.market:
+    args: market
+    ttl: 600
+    note: >-
+      regime.snapshot + history.market_base_rate: data.daily / universe / macro parquet reads from the price cache,
+      no fetch (data.daily raises when a cache is missing), no writes.
+  mkt.screen:
+    args: "screen --top {top} --sector={sector} --subsector={subsector} --min-adv={min_adv}"
+    ttl: 900
+    timeout: 120
+    params:
+      top: int
+      sector: ["Oil & Gas", "Chemicals", "Basic Resources", "Construction & Materials", "Industrial Goods & Services",
+               "Automobiles & Parts", "Food & Beverage", "Personal & Household Goods", "Health Care", "Retail", "Media",
+               "Travel & Leisure", "Telecommunications", "Utilities", "Banks", "Insurance", "Real Estate",
+               "Financial Services", "Technology"]
+      subsector: ["Exploration & Production", "Oil Equipment & Services", "Pipelines", "Commodity Chemicals",
+                  "Specialty Chemicals", "Forestry", "Paper", "Aluminum", "Nonferrous Metals", "Iron & Steel", "Coal",
+                  "General Mining", "Gold Mining", "Building Materials & Fixtures", "Heavy Construction", "Defense",
+                  "Containers & Packaging", "Diversified Industrials", "Electrical Components", "Electronic Equipment",
+                  "Commercial Vehicles & Trucks", "Industrial Machinery", "Delivery Services", "Marine Transportation",
+                  "Transportation Services", "Trucking", "Business Support Services", "Industrial Suppliers",
+                  "Waste & Disposal Services", "Automobiles", "Auto Parts", "Tires", "Brewers", "Distillers & Vintners",
+                  "Soft Drinks", "Farming & Fishing", "Food Products", "Durable Household Products", "Furnishings",
+                  "Home Construction", "Clothing & Accessories", "Footwear", "Personal Products", "Tobacco",
+                  "Health Care Providers", "Medical Equipment", "Medical Supplies", "Pharmaceuticals", "Drug Retailers",
+                  "Food Retailers & Wholesalers", "Apparel Retailers", "Broadline Retailers", "Specialty Retailers",
+                  "Airlines", "Hotels", "Recreational Services", "Restaurants & Bars", "Travel & Tourism",
+                  "Fixed Line Telecommunications", "Mobile Telecommunications", "Conventional Electricity",
+                  "Alternative Electricity", "Gas Distribution", "Water", "Banks", "Property & Casualty Insurance",
+                  "Life Insurance", "Real Estate Holding & Development", "Real Estate Services", "Asset Managers",
+                  "Specialty Finance", "Investment Services", "Computer Services", "Internet", "Software",
+                  "Computer Hardware", "Telecommunications Equipment"]
+      min_adv: ["1000000000", "3000000000", "10000000000", "20000000000", "50000000000"]
+    defaults: {top: 50}
+    note: >-
+      cli screen: data.universe/listing/sector_of + regime.vn_state + factors.table/score/styles; parquet and
+      fundamentals json reads only, no fetch, no writes.
+  mkt.universe:
+    args: "screen --top 400"
+    ttl: 1800
+    timeout: 120
+    note: >-
+      The whole screen universe (sector, close, 20-day traded value, 3-month return) for the heatmap and the
+      3-month movers. Same read-only path as mkt.screen.
+  mkt.monthly:
+    args: monthly show
+    ttl: 1800
+    note: "cli monthly show: reads the last line of journal/equity/monthly.jsonl (macro_matrix.PLANS); no build, no record."
+  mkt.sectors:
+    args: sector board
+    ttl: 1800
+    note: >-
+      sectordossier.board: groups() from in-code baskets, status() reads the sector vault pages, _plans() reads
+      monthly.jsonl; never calls ensure/build (the only writers).
+  mkt.flows:
+    args: "data flows --days {days}"
+    params: {days: int}
+    defaults: {days: 20}
+    ttl: 1800
+    note: >-
+      cli data flows WITHOUT --symbols (the only path the registry can build): flows.summary reads
+      foreign_market.parquet and foreign/*.parquet; the flows.sync fetch runs only when --symbols is given.
+  mkt.watchlist:
+    args: "screen --watchlist --top 60"
+    ttl: 900
+    timeout: 120
+    note: "screen on data.watchlist() (reads journal/equity/watchlist.yml); same read-only path as mkt.screen."
+  mkt.playbooks:
+    args: playbook list
+    ttl: 1800
+    note: >-
+      playbooks.registry(): yaml.safe_load of desk/equity/playbooks.yml, no writes. Used for the futures rules'
+      text on MKT FUT (`invest fut plan` is not declared: futures.mark -> last_price -> futures.daily(live=True)
+      fetches DNSE 1m bars, and futures.ensure runs DDL on the ledger).

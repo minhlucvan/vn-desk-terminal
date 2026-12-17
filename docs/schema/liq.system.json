@@ -1,0 +1,427 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.system",
+ "description": "Output of `invest --json liquidity system` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "bop": {
+   "type": "object",
+   "properties": {
+    "quarters": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "lines": {
+     "type": "object",
+     "properties": {
+      "current_account": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "goods": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "fdi_net": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "portfolio_net": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "other_net": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "errors": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "reserves": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "sum4": {
+     "type": "object",
+     "properties": {
+      "current_account": {
+       "type": "number"
+      },
+      "goods": {
+       "type": "number"
+      },
+      "fdi_net": {
+       "type": "number"
+      },
+      "portfolio_net": {
+       "type": "number"
+      },
+      "other_net": {
+       "type": "number"
+      },
+      "errors": {
+       "type": "number"
+      },
+      "reserves": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "ext4_usd_bn": {
+   "type": "number"
+  },
+  "ext4_vnd_tn": {
+   "type": "number"
+  },
+  "ext4_pct": {
+   "type": "number"
+  },
+  "ext4_prev_usd_bn": {
+   "type": "number"
+  },
+  "bop_as_of": {
+   "type": "string"
+  },
+  "loans_yoy": {
+   "type": "number"
+  },
+  "loans_chg2q": {
+   "type": "number"
+  },
+  "loans_as_of": {
+   "type": "string"
+  },
+  "deposits_yoy": {
+   "type": "number"
+  },
+  "state": {
+   "type": "string"
+  },
+  "state_path": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "monthly": {
+   "type": "object",
+   "properties": {
+    "reserves": {
+     "type": "object",
+     "properties": {
+      "last_usd_bn": {
+       "type": "number"
+      },
+      "chg_3m_usd_bn": {
+       "type": "number"
+      },
+      "chg_12m_usd_bn": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "trade": {
+     "type": "object",
+     "properties": {
+      "last_usd_bn": {
+       "type": "number"
+      },
+      "sum_3m_usd_bn": {
+       "type": "number"
+      },
+      "sum_12m_usd_bn": {
+       "type": "number"
+      },
+      "sum_12m_year_ago_usd_bn": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "money_hist": {
+   "type": "object",
+   "properties": {
+    "as_of": {
+     "type": "string"
+    },
+    "m2_yoy": {
+     "type": "number"
+    },
+    "m1_yoy": {
+     "type": "number"
+    },
+    "nfa_contrib": {
+     "type": "number"
+    },
+    "nda_contrib": {
+     "type": "number"
+    },
+    "stale": {
+     "type": "boolean"
+    }
+   }
+  },
+  "points": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "series": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "balance": {
+   "type": "object",
+   "properties": {
+    "official_as_of": {
+     "type": "string"
+    },
+    "sbv": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "side": {
+        "type": "string"
+       },
+       "tn": {
+        "type": "number"
+       },
+       "chg12m_tn": {
+        "type": "number"
+       },
+       "contrib_pts": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "survey": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "side": {
+        "type": "string"
+       },
+       "tn": {
+        "type": "number"
+       },
+       "chg12m_tn": {
+        "type": "number"
+       },
+       "contrib_pts": {
+        "type": [
+         "null",
+         "number"
+        ]
+       }
+      }
+     }
+    },
+    "estimate": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string"
+      },
+      "sbv_nfa": {
+       "type": "object",
+       "properties": {
+        "as_of": {
+         "type": "string"
+        },
+        "tn": {
+         "type": "number"
+        },
+        "chg_since_tn": {
+         "type": "number"
+        },
+        "chg12m_tn": {
+         "type": "null"
+        }
+       }
+      },
+      "credit": {
+       "type": "object",
+       "properties": {
+        "as_of": {
+         "type": "string"
+        },
+        "tn": {
+         "type": "number"
+        },
+        "yoy": {
+         "type": "number"
+        },
+        "via": {
+         "type": "string"
+        }
+       }
+      },
+      "m2": {
+       "type": "object",
+       "properties": {
+        "as_of": {
+         "type": "string"
+        },
+        "tn": {
+         "type": "number"
+        },
+        "yoy": {
+         "type": "number"
+        },
+        "via": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "source": {
+     "type": "string"
+    }
+   }
+  },
+  "chain": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "state": {
+        "type": "string"
+       },
+       "as_of": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "ext4_usd_bn": {
+       "type": "number"
+      },
+      "loans_yoy": {
+       "type": "number"
+      },
+      "loans_chg2q": {
+       "type": "number"
+      },
+      "deposits_yoy": {
+       "type": "number"
+      },
+      "reserves_3m_usd_bn": {
+       "type": "number"
+      },
+      "usdvnd_3m_pct": {
+       "type": "number"
+      },
+      "sbv_index": {
+       "type": "number"
+      },
+      "value_60s_yoy_pct": {
+       "type": "number"
+      },
+      "value_ratio_pct": {
+       "type": "number"
+      },
+      "value_ratio_state": {
+       "type": "string"
+      },
+      "value_ratio_as_of": {
+       "type": "string"
+      },
+      "vni_vs_200d_pct": {
+       "type": "number"
+      }
+     }
+    },
+    "stuck": {
+     "type": "string"
+    }
+   }
+  },
+  "read": {
+   "type": "string"
+  }
+ }
+}

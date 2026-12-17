@@ -1,0 +1,154 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.where",
+ "description": "Output of `invest --json channels where` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "answer": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "flow": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "flow_3m_ago": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "flow_raw": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "flow_as_of": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "flow_basis": {
+      "type": "string"
+     },
+     "attract": {
+      "type": "number"
+     },
+     "value": {
+      "type": "number"
+     },
+     "value_basis": {
+      "type": "string"
+     },
+     "pull": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "pull_basis": {
+      "type": "string"
+     },
+     "direction": {
+      "type": "string"
+     },
+     "reading": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "trail": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string"
+     },
+     "stocks": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "deposits": {
+      "type": "number"
+     },
+     "gold": {
+      "type": "number"
+     },
+     "usd": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "top_count": {
+   "type": "object",
+   "properties": {
+    "usd": {
+     "type": "integer"
+    },
+    "stocks": {
+     "type": "integer"
+    },
+    "deposits": {
+     "type": "integer"
+    },
+    "gold": {
+     "type": "integer"
+    },
+    "bond": {
+     "type": "integer"
+    }
+   }
+  },
+  "lead": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "corr": {
+      "type": "number"
+     },
+     "t": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "lead_months": {
+   "type": "integer"
+  },
+  "gaps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.budget",
+ "description": "Output of `invest --json risk budget` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "band": {
+   "type": "object",
+   "properties": {
+    "center": {
+     "type": "number"
+    },
+    "low": {
+     "type": "number"
+    },
+    "high": {
+     "type": "number"
+    },
+    "posture": {
+     "type": "number"
+    },
+    "hedge": {
+     "type": "number"
+    },
+    "month": {
+     "type": "string"
+    }
+   }
+  },
+  "exposure": {
+   "type": "object",
+   "properties": {
+    "nav": {
+     "type": "number"
+    },
+    "stock_value": {
+     "type": "number"
+    },
+    "stock_beta_value": {
+     "type": "number"
+    },
+    "fut_contracts": {
+     "type": "integer"
+    },
+    "fut_notional": {
+     "type": "number"
+    },
+    "net_beta": {
+     "type": "number"
+    },
+    "gross": {
+     "type": "number"
+    },
+    "stocks_share": {
+     "type": "number"
+    }
+   }
+  },
+  "var": {
+   "type": "object",
+   "properties": {
+    "method": {
+     "type": "string"
+    },
+    "var_99": {
+     "type": "number"
+    },
+    "es_975": {
+     "type": "number"
+    },
+    "var_99_pct": {
+     "type": "number"
+    },
+    "es_975_pct": {
+     "type": "number"
+    },
+    "var_99_hs_pct": {
+     "type": "number"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "nav": {
+     "type": "number"
+    },
+    "worst_day": {
+     "type": "number"
+    },
+    "worst_day_date": {
+     "type": "string"
+    },
+    "var_99_stocks_only_pct": {
+     "type": "number"
+    },
+    "limit_var": {
+     "type": "number"
+    },
+    "limit_es": {
+     "type": "number"
+    }
+   }
+  },
+  "allowed_contracts": {
+   "type": "integer"
+  },
+  "directional_contracts": {
+   "type": "integer"
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "check": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "recorded_today": {
+   "type": "boolean"
+  }
+ }
+}

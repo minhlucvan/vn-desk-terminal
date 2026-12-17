@@ -1,0 +1,343 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "sec.show",
+ "description": "Output of `invest --json sector show {group}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "numbers": {
+   "type": "object",
+   "properties": {
+    "group": {
+     "type": "string"
+    },
+    "members": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "as_of": {
+     "type": "string"
+    },
+    "stance": {
+     "type": "string"
+    },
+    "plan_month": {
+     "type": "string"
+    },
+    "quadrant": {
+     "type": "string"
+    },
+    "quadrant_record": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "symbol": {
+        "type": "string"
+       },
+       "close": {
+        "type": "number"
+       },
+       "pe": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "pe_pctile_5y": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "pb": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "roe": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "np_growth_ttm": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "ret_3m": {
+        "type": "number"
+       },
+       "adv20_value": {
+        "type": "number"
+       },
+       "verdict": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "dossier": {
+        "type": "boolean"
+       },
+       "thesis": {
+        "type": [
+         "null",
+         "string"
+        ]
+       }
+      }
+     }
+    },
+    "median_pe_pctile_5y": {
+     "type": "number"
+    },
+    "median_np_growth": {
+     "type": "number"
+    },
+    "returns": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "basket": {
+        "type": "number"
+       },
+       "vs_vnindex": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "drawdowns": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "median_drawdown": {
+     "type": "number"
+    },
+    "stance_record": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "type": "object",
+              "properties": {
+               "month": {
+                "type": "string"
+               },
+               "as_of": {
+                "type": "string"
+               },
+               "stance": {
+                "type": "string"
+               },
+               "excess_3m": {
+                "type": "null"
+               }
+              }
+             },
+             {}
+            ]
+           },
+           {
+            "type": "object",
+            "properties": {
+             "month": {
+              "type": "string"
+             },
+             "as_of": {
+              "type": "string"
+             },
+             "stance": {
+              "type": "string"
+             },
+             "excess_3m": {
+              "type": "null"
+             }
+            }
+           }
+          ]
+         },
+         {}
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "month": {
+          "type": "string"
+         },
+         "as_of": {
+          "type": "string"
+         },
+         "stance": {
+          "type": "string"
+         },
+         "excess_3m": {
+          "type": "null"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "flow": {
+     "type": "object",
+     "properties": {
+      "share_now": {
+       "type": "number"
+      },
+      "share_before": {
+       "type": "number"
+      },
+      "ratio": {
+       "type": "number"
+      },
+      "stages": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "calendar": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "sym": {
+        "type": "string"
+       },
+       "event": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "held": {
+        "type": "boolean"
+       },
+       "watch": {
+        "type": "boolean"
+       },
+       "undated": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "status": {
+   "type": "object",
+   "properties": {
+    "group": {
+     "type": "string"
+    },
+    "exists": {
+     "type": "boolean"
+    },
+    "filled": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "type": "string"
+             },
+             {}
+            ]
+           },
+           {
+            "type": "string"
+           }
+          ]
+         },
+         {}
+        ]
+       },
+       {
+        "type": "string"
+       }
+      ]
+     }
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {}
+          ]
+         },
+         {
+          "type": "string"
+         }
+        ]
+       },
+       {}
+      ]
+     }
+    },
+    "completeness": {
+     "type": "number"
+    },
+    "last_review": {
+     "type": [
+      "null",
+      "string"
+     ]
+    },
+    "fresh": {
+     "type": "boolean"
+    },
+    "basis": {
+     "type": "number"
+    },
+    "stance_line": {
+     "type": [
+      "null",
+      "string"
+     ]
+    }
+   }
+  }
+ }
+}

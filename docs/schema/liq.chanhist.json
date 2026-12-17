@@ -1,0 +1,16 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.chanhist",
+ "description": "Output of `invest --json channels history --years {years}` (shape only; inferred from real output).",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": {
+   "type": [
+    "null",
+    "number",
+    "string"
+   ]
+  }
+ }
+}

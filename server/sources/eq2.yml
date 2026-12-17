@@ -1,0 +1,23 @@
+# Company area, second half: OWN REL CHN RISK DEAL NOTE (web/src/areas/eq2/).
+# Every command below was read in desk/equity/cli.py and its module (2026-12-15): no file writes, no jsonl appends,
+# no web fetch on these paths. Not used, and why:
+#   holders who|stress: etf_holdings() -> index_weights('VN30') -> data.fetch_group() calls the DNSE board API (web).
+#                       OWN reads the vault page `SYM Holders.md` (written by the research loop from the same command).
+#   links build|scan|study|vault: write. chain watch without --no-news: reads the web headline feed.
+area: eq2
+sources:
+  # links.neighbours + links.same_subsector over research/equity/links/graph.json (read; build() only if missing, it exists)
+  eq.rel.show:     {args: "links show {symbol}", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 1800}
+  # links.group_members over the same graph.json; read only
+  eq.rel.graph:    {args: "links graph", ttl: 3600}
+  # links.cascade: cached daily bars (data.closes reads parquet only) + graph.json; computes, writes nothing. Slow.
+  eq.rel.cascade:  {args: "links cascade {symbol}", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 21600, timeout: 300}
+  # stockrisk.board([SYM]) without --study: caches, ledger (read), disclosures.jsonl (read), radar.board (cache only)
+  eq.risk.card:    {args: "risk stocks --sym {symbol}", params: {symbol: symbol}, defaults: {symbol: FPT}, ttl: 3600, timeout: 300}
+  # dealwatch.card(ID) without --write: thesis log, driver log, ledger fills (select), marks (read)
+  eq.deal2.card:   {args: "deals card {id}", params: {id: id}, ttl: 600}
+  # thesis.get(ID): reads the thesis log
+  eq.deal2.thesis: {args: "thesis show {id}", params: {id: id}, ttl: 600}
+  # chainwatch.watch(news=False) without --record: signal cards, maps and cached macro series (all present in the cache;
+  # macro_data.load / views.world would sync only if a cache file were missing). The chain parser needs its own --json.
+  eq.chn.watch:    {args: "chain watch --no-news --json", ttl: 3600, timeout: 300}

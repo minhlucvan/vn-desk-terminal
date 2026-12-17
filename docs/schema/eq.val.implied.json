@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.val.implied",
+ "description": "Output of `invest --json implied {symbol}` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "symbol": {
+   "type": "string"
+  },
+  "price": {
+   "type": "number"
+  },
+  "eps_ttm": {
+   "type": "number"
+  },
+  "pe_now": {
+   "type": "number"
+  },
+  "pe_median_5y": {
+   "type": "number"
+  },
+  "required_return": {
+   "type": "number"
+  },
+  "years": {
+   "type": "integer"
+  },
+  "implied_eps_cagr_by_exit_pe": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "trailing_np_growth": {
+   "type": "number"
+  },
+  "read": {
+   "type": "string"
+  }
+ }
+}

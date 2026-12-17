@@ -1,0 +1,947 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eq.chn.watch",
+ "description": "Output of `invest --json chain watch --no-news --json` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "signals": {
+   "type": "object",
+   "properties": {
+    "tex_share_gain": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "string"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      },
+      "rule": {
+       "type": "string"
+      },
+      "crossed": {
+       "type": "boolean"
+      },
+      "step": {
+       "type": "number"
+      },
+      "metric_value": {
+       "type": "number"
+      },
+      "held_obs": {
+       "type": "integer"
+      }
+     }
+    },
+    "tex_competitor_shock": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "bd_rmg_exports": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "cn_imports": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "string"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      },
+      "rule": {
+       "type": "string"
+      },
+      "crossed": {
+       "type": "boolean"
+      },
+      "step": {
+       "type": "number"
+      },
+      "metric_value": {
+       "type": "number"
+      },
+      "held_obs": {
+       "type": "integer"
+      }
+     }
+    },
+    "pangasius_exports_cn": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "us_trade_remedy": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "us_tariff_shock": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "apt_price": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "cn_tungsten_policy": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "urea_price": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "cn_urea_curbs": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "rice_price": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "rice_export_policy": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "hrc_price": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "yuan_shock": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "freight_index": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    },
+    "shipping_disruption": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      }
+     }
+    },
+    "us_imp_vn_vs_cn": {
+     "type": "object",
+     "properties": {
+      "signal": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "threshold": {
+       "type": "string"
+      },
+      "fired": {
+       "type": "boolean"
+      },
+      "sign": {
+       "type": "null"
+      },
+      "value": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "as_of": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "cards": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "chain": {
+      "type": "string"
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "lag_quarters": {
+      "type": [
+       "integer",
+       "string"
+      ]
+     },
+     "next_report": {
+      "type": "string"
+     },
+     "fired": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "type": "object",
+                               "properties": {
+                                "signal": {
+                                 "type": "string"
+                                },
+                                "sign": {
+                                 "type": "string"
+                                },
+                                "status": {
+                                 "type": "string"
+                                },
+                                "value": {
+                                 "type": "number"
+                                },
+                                "z": {
+                                 "type": "number"
+                                },
+                                "rule": {
+                                 "type": "string"
+                                },
+                                "hits": {
+                                 "type": "null"
+                                },
+                                "as_of": {
+                                 "type": "string"
+                                }
+                               }
+                              },
+                              {}
+                             ]
+                            },
+                            {}
+                           ]
+                          },
+                          {}
+                         ]
+                        },
+                        {}
+                       ]
+                      },
+                      {}
+                     ]
+                    },
+                    {}
+                   ]
+                  },
+                  {}
+                 ]
+                },
+                {}
+               ]
+              },
+              {}
+             ]
+            },
+            {}
+           ]
+          },
+          {}
+         ]
+        },
+        {}
+       ]
+      }
+     },
+     "trial_trigger": {
+      "type": "object",
+      "properties": {
+       "ok": {
+        "type": "boolean"
+       },
+       "why": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "tree": {
+      "type": "object",
+      "properties": {
+       "score": {
+        "type": "number"
+       },
+       "sides": {
+        "type": "object",
+        "properties": {
+         "demand": {
+          "type": [
+           "null",
+           "number"
+          ]
+         },
+         "supply": {
+          "type": [
+           "null",
+           "number"
+          ]
+         },
+         "cost": {
+          "type": "null"
+         },
+         "price": {
+          "type": "number"
+         },
+         "company": {
+          "type": "null"
+         }
+        }
+       },
+       "alert": {
+        "type": "boolean"
+       },
+       "scored_leaves": {
+        "type": "integer"
+       },
+       "blind": {
+        "type": "integer"
+       },
+       "demoted": {
+        "type": "array",
+        "items": {}
+       },
+       "muted": {
+        "type": "array",
+        "items": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "alerts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "signal": {
+      "type": "string"
+     },
+     "sign": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "against_holding": {
+      "type": "boolean"
+     },
+     "route": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "z": {
+      "type": "number"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "metric_value": {
+      "type": "number"
+     },
+     "step": {
+      "type": "number"
+     },
+     "headline": {
+      "type": "null"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "lag_quarters": {
+      "type": [
+       "integer",
+       "string"
+      ]
+     },
+     "next_report": {
+      "type": "string"
+     },
+     "early_ev": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "trees": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "leaves": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "state": {
+         "type": "string"
+        },
+        "why": {
+         "type": "string"
+        },
+        "node": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "signal": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "blind": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "type": "string"
+                        },
+                        {}
+                       ]
+                      },
+                      {}
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {
+               "type": "string"
+              }
+             ]
+            },
+            {
+             "type": "string"
+            }
+           ]
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     },
+     "demoted": {
+      "type": "array",
+      "items": {}
+     },
+     "recheck": {
+      "type": "array",
+      "items": {}
+     },
+     "sides": {
+      "type": "object",
+      "properties": {
+       "demand": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "supply": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "price": {
+        "type": "number"
+       },
+       "company": {
+        "type": "null"
+       },
+       "cost": {
+        "type": "null"
+       }
+      }
+     },
+     "score": {
+      "type": "number"
+     },
+     "alert": {
+      "type": "boolean"
+     },
+     "scored_leaves": {
+      "type": "integer"
+     },
+     "muted_signals": {
+      "type": "array",
+      "items": {}
+     }
+    }
+   }
+  },
+  "fired": {
+   "type": "integer"
+  },
+  "recorded": {
+   "type": "null"
+  }
+ }
+}

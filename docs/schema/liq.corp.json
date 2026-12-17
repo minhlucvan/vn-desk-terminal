@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.corp",
+ "description": "Output of `invest --json creditmix corp` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "summary": {
+   "type": "object",
+   "properties": {
+    "period": {
+     "type": "string"
+    },
+    "vs": {
+     "type": "string"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "dropped_children": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "total_bn": {
+     "type": "integer"
+    },
+    "total_yoy": {
+     "type": "number"
+    },
+    "re_share": {
+     "type": "number"
+    },
+    "re_yoy": {
+     "type": "number"
+    },
+    "productive_yoy": {
+     "type": "number"
+    },
+    "tilt": {
+     "type": "number"
+    },
+    "top_adders": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "integer",
+         "string"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "sectors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "sector": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "debt_bn": {
+      "type": "number"
+     },
+     "share": {
+      "type": "number"
+     },
+     "yoy": {
+      "type": "number"
+     },
+     "de": {
+      "type": "number"
+     },
+     "inv_yoy": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "period": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "total_yoy": {
+      "type": "number"
+     },
+     "re_share": {
+      "type": "number"
+     },
+     "re_yoy": {
+      "type": "number"
+     },
+     "productive_yoy": {
+      "type": "number"
+     },
+     "tilt": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "quality": {
+   "type": "object",
+   "properties": {
+    "period": {
+     "type": "string"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "debt_bn": {
+     "type": "integer"
+    },
+    "share": {
+     "type": "object",
+     "properties": {
+      "bad": {
+       "type": "number"
+      },
+      "good": {
+       "type": "number"
+      },
+      "na": {
+       "type": "number"
+      },
+      "watch": {
+       "type": "number"
+      }
+     }
+    },
+    "bad_share": {
+     "type": "number"
+    },
+    "good_share": {
+     "type": "number"
+    },
+    "sectors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "bad": {
+        "type": "number"
+       },
+       "good": {
+        "type": "number"
+       },
+       "na": {
+        "type": "number"
+       },
+       "watch": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "largest_bad": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "sym": {
+        "type": "string"
+       },
+       "sector": {
+        "type": "string"
+       },
+       "debt_bn": {
+        "type": "integer"
+       },
+       "cover": {
+        "type": "number"
+       },
+       "cfo_bn": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "bad_members": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "good_members": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "quality_history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "period": {
+      "type": "string"
+     },
+     "bad_share": {
+      "type": "number"
+     },
+     "good_share": {
+      "type": "number"
+     },
+     "watch_share": {
+      "type": "number"
+     },
+     "na_share": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

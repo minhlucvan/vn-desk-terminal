@@ -1,0 +1,72 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.outboxall",
+ "description": "Output of `invest --json outbox list --all` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "from": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string"
+   },
+   "detail": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": {}
+   },
+   "recommend": {
+    "type": "string"
+   },
+   "refs": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "due": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "ts": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "answer": {
+    "type": "string"
+   },
+   "decided": {
+    "type": "string"
+   },
+   "decided_by": {
+    "type": "string"
+   },
+   "operator_quote": {
+    "type": "string"
+   },
+   "outcome": {
+    "type": "string"
+   },
+   "done_note": {
+    "type": "string"
+   },
+   "closed": {
+    "type": "string"
+   }
+  }
+ }
+}

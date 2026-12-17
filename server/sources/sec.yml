@@ -1,0 +1,15 @@
+# Sectors area (SEC): BRD, DES, CTX, CYC, RISK. Checked read-only 2026-12-15 under the audit hook (no writes, no network):
+# `sector show G` = sectordossier.numbers() + status(): price, fundamentals and research caches, monthly.jsonl, the
+# sector vault pages; it never calls ensure/build (the only writers). The board is core-area `mkt.sectors`.
+area: sec
+sources:
+  sec.show:
+    args: "sector show {group}"
+    params:
+      group: ["Banks", "Brokers", "Property", "Steel", "Industrial parks", "Ports & shipping", "Textiles", "Seafood",
+              "Wood & furniture", "Chemicals & rubber", "Domestic retail", "Domestic staples", "Aviation & airports",
+              "Power & utilities", "Oil & gas", "Technology", "Construction & public investment"]
+    defaults: {group: "Banks"}
+    ttl: 1800
+    timeout: 240
+    note: "sectordossier.numbers + status for one house-view group: members' valuation, returns, flow, calendar."

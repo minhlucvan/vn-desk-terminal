@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.theses",
+ "description": "Output of `invest --json thesis list` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "tier": {
+    "type": "string"
+   },
+   "review_by": {
+    "type": "string"
+   },
+   "entry": {
+    "type": "array",
+    "items": {
+     "type": "integer"
+    }
+   },
+   "review_line": {
+    "type": "integer"
+   }
+  }
+ }
+}

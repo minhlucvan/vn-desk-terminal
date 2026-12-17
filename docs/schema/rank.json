@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rank",
+ "description": "Output of `invest --json rank` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "cash_weight": {
+   "type": "number"
+  },
+  "nav": {
+   "type": "number"
+  },
+  "ranking": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "thesis": {
+      "type": "string"
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "price": {
+      "type": "number"
+     },
+     "weight": {
+      "type": "number"
+     },
+     "ev": {
+      "type": "number"
+     },
+     "ev_annual": {
+      "type": "number"
+     },
+     "excess_vs_cash": {
+      "type": "number"
+     },
+     "p_loss": {
+      "type": "number"
+     },
+     "bear_risk": {
+      "type": "number"
+     },
+     "ev_per_risk": {
+      "type": "number"
+     },
+     "kelly": {
+      "type": "number"
+     },
+     "horizon": {
+      "type": "number"
+     },
+     "in_entry_zone": {
+      "type": "boolean"
+     },
+     "alerts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "rotations": {
+   "type": "array",
+   "items": {}
+  },
+  "held_without_thesis": {
+   "type": "array",
+   "items": {}
+  }
+ }
+}

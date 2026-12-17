@@ -1,0 +1,280 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "gauge",
+ "description": "Output of `invest --json risk gauge` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "mode": {
+   "type": "string"
+  },
+  "side": {
+   "type": "string"
+  },
+  "price_mode": {
+   "type": "string"
+  },
+  "levels": {
+   "type": "object",
+   "properties": {
+    "volatility": {
+     "type": "string"
+    },
+    "drawdown": {
+     "type": "string"
+    },
+    "speed": {
+     "type": "string"
+    },
+    "stretch": {
+     "type": "string"
+    },
+    "vix": {
+     "type": "string"
+    },
+    "foreign": {
+     "type": "string"
+    },
+    "breadth": {
+     "type": "string"
+    }
+   }
+  },
+  "register_edge": {
+   "type": "boolean"
+  },
+  "values": {
+   "type": "object",
+   "properties": {
+    "vol_pct": {
+     "type": "number"
+    },
+    "dd12": {
+     "type": "number"
+    },
+    "speed5": {
+     "type": "number"
+    },
+    "stretch": {
+     "type": "number"
+    },
+    "vix": {
+     "type": "number"
+    },
+    "foreign_pct": {
+     "type": "number"
+    },
+    "breadth": {
+     "type": "number"
+    },
+    "register_red": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "history_share": {
+   "type": "object",
+   "properties": {
+    "normal": {
+     "type": "number"
+    },
+    "edge": {
+     "type": "number"
+    },
+    "emergency": {
+     "type": "number"
+    }
+   }
+  },
+  "tails": {
+   "type": "object",
+   "properties": {
+    "normal": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "n_days": {
+        "type": "integer"
+       },
+       "n_months": {
+        "type": "integer"
+       },
+       "mean": {
+        "type": "number"
+       },
+       "p10": {
+        "type": "number"
+       },
+       "median": {
+        "type": "number"
+       },
+       "p90": {
+        "type": "number"
+       },
+       "worst": {
+        "type": "number"
+       },
+       "best": {
+        "type": "number"
+       },
+       "sd": {
+        "type": "number"
+       },
+       "worst_months": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       },
+       "best_months": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "edge": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "n_days": {
+        "type": "integer"
+       },
+       "n_months": {
+        "type": "integer"
+       },
+       "mean": {
+        "type": "number"
+       },
+       "p10": {
+        "type": "number"
+       },
+       "median": {
+        "type": "number"
+       },
+       "p90": {
+        "type": "number"
+       },
+       "worst": {
+        "type": "number"
+       },
+       "best": {
+        "type": "number"
+       },
+       "sd": {
+        "type": "number"
+       },
+       "worst_months": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       },
+       "best_months": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "emergency": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "n_days": {
+        "type": "integer"
+       },
+       "n_months": {
+        "type": "integer"
+       },
+       "mean": {
+        "type": "number"
+       },
+       "p10": {
+        "type": "number"
+       },
+       "median": {
+        "type": "number"
+       },
+       "p90": {
+        "type": "number"
+       },
+       "worst": {
+        "type": "number"
+       },
+       "best": {
+        "type": "number"
+       },
+       "sd": {
+        "type": "number"
+       },
+       "worst_months": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       },
+       "best_months": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "rule": {
+   "type": "string"
+  }
+ }
+}

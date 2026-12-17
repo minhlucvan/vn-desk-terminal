@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.futstatus",
+ "description": "Output of `invest --json fut status` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "futures": {
+   "type": "object",
+   "properties": {
+    "price": {
+     "type": "number"
+    },
+    "net": {
+     "type": "integer"
+    },
+    "unrealised": {
+     "type": "number"
+    },
+    "books": {
+     "type": "object",
+     "properties": {}
+    },
+    "margin": {
+     "type": "number"
+    },
+    "net_notional": {
+     "type": "number"
+    }
+   }
+  },
+  "nav": {
+   "type": "integer"
+  },
+  "cash": {
+   "type": "integer"
+  },
+  "free_cash": {
+   "type": "integer"
+  },
+  "pending": {
+   "type": "array",
+   "items": {}
+  }
+ }
+}

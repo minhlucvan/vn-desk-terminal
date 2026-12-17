@@ -1,0 +1,131 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.treasury",
+ "description": "Output of `invest --json treasury plan` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "nav": {
+   "type": "integer"
+  },
+  "posture": {
+   "type": "number"
+  },
+  "month": {
+   "type": "string"
+  },
+  "state": {
+   "type": "string"
+  },
+  "free_cash": {
+   "type": "integer"
+  },
+  "reserves": {
+   "type": "integer"
+  },
+  "reserves_rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "tier": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "rate": {
+      "type": "number"
+     },
+     "matures": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "value": {
+      "type": "integer"
+     },
+     "break_cost": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "liquid": {
+   "type": "integer"
+  },
+  "pending_buys": {
+   "type": "integer"
+  },
+  "planned_buys": {
+   "type": "integer"
+  },
+  "buffer": {
+   "type": "integer"
+  },
+  "idle": {
+   "type": "integer"
+  },
+  "ladder": {
+   "type": "array",
+   "items": {}
+  },
+  "t0_suggest": {
+   "type": "null"
+  },
+  "ladder_yield": {
+   "type": "number"
+  },
+  "hurdle_cash_rate": {
+   "type": "number"
+  },
+  "interest_per_year": {
+   "type": "integer"
+  },
+  "callback": {
+   "type": "array",
+   "items": {}
+  },
+  "net_beta": {
+   "type": "object",
+   "properties": {
+    "net_beta": {
+     "type": "number"
+    },
+    "low": {
+     "type": "number"
+    },
+    "high": {
+     "type": "number"
+    }
+   }
+  },
+  "opportunity_add": {
+   "type": "number"
+  },
+  "verified": {
+   "type": "boolean"
+  },
+  "need": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "number",
+     "string"
+    ]
+   }
+  },
+  "max_tenor_days": {
+   "type": "integer"
+  },
+  "note": {
+   "type": "string"
+  }
+ }
+}

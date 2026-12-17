@@ -1,0 +1,211 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "res.inbox",
+ "description": "Output of `invest --json inbox list` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   },
+   "symbols": {
+    "type": "array",
+    "items": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "anyOf": [
+              {
+               "anyOf": [
+                {
+                 "anyOf": [
+                  {
+                   "anyOf": [
+                    {
+                     "anyOf": [
+                      {
+                       "anyOf": [
+                        {
+                         "anyOf": [
+                          {
+                           "anyOf": [
+                            {
+                             "anyOf": [
+                              {
+                               "anyOf": [
+                                {
+                                 "anyOf": [
+                                  {
+                                   "anyOf": [
+                                    {
+                                     "anyOf": [
+                                      {
+                                       "anyOf": [
+                                        {
+                                         "anyOf": [
+                                          {
+                                           "anyOf": [
+                                            {
+                                             "anyOf": [
+                                              {
+                                               "anyOf": [
+                                                {
+                                                 "anyOf": [
+                                                  {
+                                                   "anyOf": [
+                                                    {
+                                                     "anyOf": [
+                                                      {
+                                                       "anyOf": [
+                                                        {
+                                                         "type": "string"
+                                                        },
+                                                        {}
+                                                       ]
+                                                      },
+                                                      {
+                                                       "type": "string"
+                                                      }
+                                                     ]
+                                                    },
+                                                    {
+                                                     "type": "string"
+                                                    }
+                                                   ]
+                                                  },
+                                                  {
+                                                   "type": "string"
+                                                  }
+                                                 ]
+                                                },
+                                                {
+                                                 "type": "string"
+                                                }
+                                               ]
+                                              },
+                                              {
+                                               "type": "string"
+                                              }
+                                             ]
+                                            },
+                                            {
+                                             "type": "string"
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "type": "string"
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "type": "string"
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "type": "string"
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "type": "string"
+                                    }
+                                   ]
+                                  },
+                                  {
+                                   "type": "string"
+                                  }
+                                 ]
+                                },
+                                {
+                                 "type": "string"
+                                }
+                               ]
+                              },
+                              {
+                               "type": "string"
+                              }
+                             ]
+                            },
+                            {
+                             "type": "string"
+                            }
+                           ]
+                          },
+                          {}
+                         ]
+                        },
+                        {}
+                       ]
+                      },
+                      {
+                       "type": "string"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "string"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "string"
+                  }
+                 ]
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              {
+               "type": "string"
+              }
+             ]
+            },
+            {
+             "type": "string"
+            }
+           ]
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      {
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "source": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "ts": {
+    "type": "string"
+   }
+  }
+ }
+}

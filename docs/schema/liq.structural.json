@@ -1,0 +1,364 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.structural",
+ "description": "Output of `invest --json risk structural` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "gauges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "group": {
+      "type": "string"
+     },
+     "bad": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "worst_pct": {
+      "type": "number"
+     },
+     "level": {
+      "type": "integer"
+     },
+     "as_of": {
+      "type": "string"
+     },
+     "history_from": {
+      "type": "string"
+     },
+     "months": {
+      "type": "integer"
+     },
+     "impact": {
+      "type": "object",
+      "properties": {
+       "since": {
+        "type": "string"
+       },
+       "worst_quintile": {
+        "type": "object",
+        "properties": {
+         "months": {
+          "type": "integer"
+         },
+         "n_eff": {
+          "type": "number"
+         },
+         "mean": {
+          "type": "number"
+         },
+         "median": {
+          "type": "number"
+         },
+         "p10": {
+          "type": "number"
+         },
+         "maxdd_median": {
+          "type": "number"
+         },
+         "p_fall20": {
+          "type": "number"
+         }
+        }
+       },
+       "rest": {
+        "type": "object",
+        "properties": {
+         "months": {
+          "type": "integer"
+         },
+         "n_eff": {
+          "type": "number"
+         },
+         "mean": {
+          "type": "number"
+         },
+         "median": {
+          "type": "number"
+         },
+         "p10": {
+          "type": "number"
+         },
+         "maxdd_median": {
+          "type": "number"
+         },
+         "p_fall20": {
+          "type": "number"
+         }
+        }
+       },
+       "verdict": {
+        "type": "string"
+       },
+       "thin": {
+        "type": "boolean"
+       },
+       "line": {
+        "type": "number"
+       }
+      }
+     },
+     "amplifies": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "register": {
+      "type": "string"
+     },
+     "chain": {
+      "type": [
+       "null",
+       "string"
+      ]
+     }
+    }
+   }
+  },
+  "groups": {
+   "type": "object",
+   "properties": {
+    "extension": {
+     "type": "object",
+     "properties": {
+      "lit": {
+       "type": "integer"
+      },
+      "red": {
+       "type": "integer"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    },
+    "valuation": {
+     "type": "object",
+     "properties": {
+      "lit": {
+       "type": "integer"
+      },
+      "red": {
+       "type": "integer"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    },
+    "leverage": {
+     "type": "object",
+     "properties": {
+      "lit": {
+       "type": "integer"
+      },
+      "red": {
+       "type": "integer"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    },
+    "credit": {
+     "type": "object",
+     "properties": {
+      "lit": {
+       "type": "integer"
+      },
+      "red": {
+       "type": "integer"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    },
+    "liquidity": {
+     "type": "object",
+     "properties": {
+      "lit": {
+       "type": "integer"
+      },
+      "red": {
+       "type": "integer"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    },
+    "external": {
+     "type": "object",
+     "properties": {
+      "lit": {
+       "type": "integer"
+      },
+      "red": {
+       "type": "integer"
+      },
+      "n": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "lit": {
+   "type": "integer"
+  },
+  "red": {
+   "type": "integer"
+  },
+  "map": {
+   "type": "object",
+   "properties": {
+    "credit_property_bust": {
+     "type": "object",
+     "properties": {
+      "amplifiers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "dollar_cycle": {
+     "type": "object",
+     "properties": {
+      "amplifiers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "concentration": {
+     "type": "object",
+     "properties": {
+      "amplifiers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "policy_shock": {
+     "type": "object",
+     "properties": {
+      "amplifiers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {}
+      }
+     }
+    },
+    "physical_shock": {
+     "type": "object",
+     "properties": {
+      "amplifiers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "cards": {
+       "type": "array",
+       "items": {}
+      }
+     }
+    }
+   }
+  },
+  "book": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "gauge": {
+      "type": "string"
+     },
+     "case": {
+      "type": "string"
+     },
+     "index": {
+      "type": "number"
+     },
+     "stocks_vnd": {
+      "type": "integer"
+     },
+     "net_vnd": {
+      "type": "integer"
+     },
+     "net_nav": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "gaps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "risk_lit": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "washout_lit": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "risk_dark": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

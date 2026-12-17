@@ -1,0 +1,246 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.channels",
+ "description": "Output of `invest --json channels board` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "as_of": {
+   "type": "string"
+  },
+  "month": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "unit": {
+      "type": "string"
+     },
+     "as_of": {
+      "type": "string"
+     },
+     "chg_3m": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "chg_6m": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "pct": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "extra": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "spreads": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     },
+     "as_of": {
+      "type": "string"
+     },
+     "pct": {
+      "type": "number"
+     },
+     "since": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "composite": {
+   "type": "object",
+   "properties": {
+    "as_of": {
+     "type": "string"
+    },
+    "score": {
+     "type": "number"
+    },
+    "state": {
+     "type": "string"
+    },
+    "parts": {
+     "type": "object",
+     "properties": {
+      "dep_6m": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "raw": {
+         "type": "null"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "z": {
+         "type": "null"
+        }
+       }
+      },
+      "vn10y_3m": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "raw": {
+         "type": "number"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      },
+      "usdvnd_3m": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "raw": {
+         "type": "number"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "z": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "flags": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "flag": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "side": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "momentum_6m": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "number",
+      "string"
+     ]
+    }
+   }
+  },
+  "stale": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "series": {
+      "type": "string"
+     },
+     "last": {
+      "type": "string"
+     },
+     "max_days": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "a5": {
+   "type": "object",
+   "properties": {
+    "month": {
+     "type": "string"
+    },
+    "state": {
+     "type": "string"
+    },
+    "t1_bp": {
+     "type": "null"
+    },
+    "t2_bp": {
+     "type": "null"
+    },
+    "c_pct": {
+     "type": "number"
+    }
+   }
+  },
+  "flow_lags": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "best_lag": {
+      "type": "integer"
+     },
+     "corr": {
+      "type": "number"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "corr_same_month": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

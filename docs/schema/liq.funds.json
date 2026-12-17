@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "liq.funds",
+ "description": "Output of `invest --json holders funds` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "manager": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "origin": {
+    "type": "string"
+   },
+   "names": {
+    "type": "integer"
+   },
+   "value": {
+    "type": "number"
+   },
+   "vehicles": {
+    "type": "integer"
+   },
+   "latest": {
+    "type": "string"
+   }
+  }
+ }
+}

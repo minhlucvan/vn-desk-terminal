@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Snapshots of the desk (book, theses, health): local only, regenerate with scripts/snapshot.sh. tickers.json is public reference data.
+public/fixtures/*
+!public/fixtures/tickers.json

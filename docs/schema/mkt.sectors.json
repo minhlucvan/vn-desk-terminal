@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mkt.sectors",
+ "description": "Output of `invest --json sector board` (shape only; inferred from real output).",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "group": {
+    "type": "string"
+   },
+   "stance": {
+    "type": "string"
+   },
+   "basis": {
+    "type": "number"
+   },
+   "completeness": {
+    "type": "number"
+   },
+   "last_review": {
+    "type": [
+     "null",
+     "string"
+    ]
+   },
+   "fresh": {
+    "type": "boolean"
+   },
+   "exists": {
+    "type": "boolean"
+   },
+   "missing": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "members": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

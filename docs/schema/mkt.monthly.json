@@ -1,0 +1,492 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mkt.monthly",
+ "description": "Output of `invest --json monthly show` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "for_month": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": "string"
+  },
+  "vnindex": {
+   "type": "number"
+  },
+  "regime": {
+   "type": "object",
+   "properties": {
+    "us": {
+     "type": "string"
+    },
+    "us_curve": {
+     "type": "string"
+    },
+    "vn": {
+     "type": "string"
+    },
+    "trend": {
+     "type": "string"
+    },
+    "fx": {
+     "type": "string"
+    },
+    "vn_us": {
+     "type": "string"
+    }
+   }
+  },
+  "score": {
+   "type": "number"
+  },
+  "bucket": {
+   "type": "string"
+  },
+  "groups": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "posture": {
+   "type": "object",
+   "properties": {
+    "stocks": {
+     "type": "number"
+    },
+    "cash": {
+     "type": "number"
+    },
+    "hedge": {
+     "type": "string"
+    },
+    "layers": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "tercile_rule": {
+     "type": "number"
+    },
+    "rule": {
+     "type": "string"
+    }
+   }
+  },
+  "projection": {
+   "type": "object",
+   "additionalProperties": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "conviction": {
+          "type": "string"
+         },
+         "p_up": {
+          "type": "number"
+         },
+         "p_flat": {
+          "type": "number"
+         },
+         "p_down": {
+          "type": "number"
+         },
+         "call": {
+          "type": "string"
+         },
+         "mean_same_bucket": {
+          "type": "number"
+         },
+         "n_same": {
+          "type": "integer"
+         },
+         "flat_band": {
+          "type": "number"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "conviction": {
+        "type": "string"
+       },
+       "p_up": {
+        "type": "number"
+       },
+       "p_flat": {
+        "type": "number"
+       },
+       "p_down": {
+        "type": "number"
+       },
+       "call": {
+        "type": "string"
+       },
+       "mean_same_bucket": {
+        "type": "number"
+       },
+       "n_same": {
+        "type": "integer"
+       },
+       "flat_band": {
+        "type": "number"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "supportive": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "headwinds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "valuation": {
+   "type": "object",
+   "properties": {
+    "pe": {
+     "type": "number"
+    },
+    "pb": {
+     "type": "number"
+    },
+    "n_stocks": {
+     "type": "integer"
+    }
+   }
+  },
+  "signals": {
+   "type": "object",
+   "properties": {
+    "risk_count": {
+     "type": "integer"
+    },
+    "opp_count": {
+     "type": "integer"
+    },
+    "net": {
+     "type": "integer"
+    },
+    "history_at_this_net": {
+     "type": "object",
+     "additionalProperties": {
+      "type": [
+       "number"
+      ]
+     }
+    },
+    "history_at_this_risk_count": {
+     "type": "object",
+     "additionalProperties": {
+      "type": [
+       "number"
+      ]
+     }
+    },
+    "active": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "headlines": {
+   "type": "object",
+   "properties": {
+    "month": {
+     "type": "string"
+    },
+    "headlines": {
+     "type": "integer"
+    },
+    "days": {
+     "type": "integer"
+    },
+    "share": {
+     "type": "object",
+     "properties": {
+      "fx_dollar": {
+       "type": "number"
+      },
+      "fed": {
+       "type": "number"
+      },
+      "rates_sbv": {
+       "type": "number"
+      },
+      "foreign_buying": {
+       "type": "number"
+      },
+      "panic": {
+       "type": "number"
+      },
+      "war_tariff": {
+       "type": "number"
+      },
+      "foreign_selling": {
+       "type": "number"
+      },
+      "euphoria": {
+       "type": "number"
+      },
+      "us_politics": {
+       "type": "number"
+      },
+      "upgrade_ftse": {
+       "type": "number"
+      },
+      "crackdown": {
+       "type": "number"
+      },
+      "margin_credit": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "house": {
+   "type": "object",
+   "properties": {
+    "legs": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "bias": {
+     "type": "object",
+     "properties": {
+      "tactical": {
+       "type": "string"
+      },
+      "cyclical": {
+       "type": "string"
+      },
+      "structural": {
+       "type": "string"
+      }
+     }
+    },
+    "sectors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "trade": {
+   "type": "object",
+   "properties": {
+    "quadrant": {
+     "type": "string"
+    },
+    "china_score": {
+     "type": "number"
+    },
+    "us_score": {
+     "type": "number"
+    },
+    "baskets_led": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "number",
+        "string"
+       ]
+      }
+     }
+    },
+    "baskets_lagged": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "number",
+        "string"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "policy": {
+   "type": "object",
+   "properties": {
+    "regime": {
+     "type": "string"
+    },
+    "state": {
+     "type": "object",
+     "properties": {
+      "cpi_yoy": {
+       "type": "number"
+      },
+      "cpi_cap": {
+       "type": "number"
+      },
+      "gdp_yoy": {
+       "type": "number"
+      },
+      "gdp_target": {
+       "type": "number"
+      },
+      "fx_3m": {
+       "type": "number"
+      },
+      "fx_12m": {
+       "type": "number"
+      },
+      "drawdown": {
+       "type": "number"
+      },
+      "refi": {
+       "type": "number"
+      },
+      "real_rate": {
+       "type": "number"
+      },
+      "refi_last_change": {
+       "type": "string"
+      }
+     }
+    },
+    "odds": {
+     "type": "object",
+     "properties": {
+      "p_cut_6m": {
+       "type": "number"
+      },
+      "p_hike_6m": {
+       "type": "number"
+      },
+      "base_cut": {
+       "type": "number"
+      },
+      "base_hike": {
+       "type": "number"
+      },
+      "p_ease_6m": {
+       "type": "number"
+      },
+      "p_tighten_6m": {
+       "type": "number"
+      },
+      "base_ease": {
+       "type": "number"
+      },
+      "base_tighten": {
+       "type": "number"
+      },
+      "months": {
+       "type": "integer"
+      },
+      "episodes": {
+       "type": "integer"
+      }
+     }
+    },
+    "breached": {
+     "type": "array",
+     "items": {}
+    },
+    "chain": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "topdown": {
+   "type": "object",
+   "properties": {
+    "market_ev_12m": {
+     "type": "number"
+    },
+    "room": {
+     "type": "integer"
+    },
+    "stocks": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "topdown_ev": {
+        "type": "number"
+       },
+       "action": {
+        "type": "string"
+       },
+       "add_vnd": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "analogues": {
+   "type": "object",
+   "properties": {
+    "months": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "summary": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "mean": {
+        "type": "number"
+       },
+       "median": {
+        "type": "number"
+       },
+       "up": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "tilts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ }
+}

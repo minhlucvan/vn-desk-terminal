@@ -1,0 +1,103 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "port.choices",
+ "description": "Output of `invest --json choice review` (shape only; inferred from real output).",
+ "type": "object",
+ "properties": {
+  "n": {
+   "type": "integer"
+  },
+  "as_of": {
+   "type": "string"
+  },
+  "chose_model_best": {
+   "type": "number"
+  },
+  "total_chosen_vs_nothing_vnd": {
+   "type": "integer"
+  },
+  "total_regret_vnd": {
+   "type": "integer"
+  },
+  "overrides": {
+   "type": "integer"
+  },
+  "override_value_vnd": {
+   "type": "integer"
+  },
+  "predicted_vs_realised_vnd": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "quadrants": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "days": {
+      "type": "integer"
+     },
+     "context": {
+      "type": "string"
+     },
+     "chosen": {
+      "type": "string"
+     },
+     "chosen_label": {
+      "type": "string"
+     },
+     "model_best": {
+      "type": "string"
+     },
+     "override": {
+      "type": "boolean"
+     },
+     "chosen_vs_nothing_vnd": {
+      "type": "integer"
+     },
+     "model_best_vs_nothing_vnd": {
+      "type": "integer"
+     },
+     "override_value_vnd": {
+      "type": "integer"
+     },
+     "hindsight_best": {
+      "type": "string"
+     },
+     "hindsight_best_label": {
+      "type": "string"
+     },
+     "regret_vnd": {
+      "type": "integer"
+     },
+     "predicted_ev_gain_prorata_vnd": {
+      "type": "integer"
+     },
+     "ex_ante_rank": {
+      "type": "integer"
+     },
+     "n_alternatives": {
+      "type": "integer"
+     },
+     "quadrant": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
