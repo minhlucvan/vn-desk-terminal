@@ -72,12 +72,12 @@ command that computes the numbers, with a source and a date.
 | Who holds this stock, and what if they sell? | Funds, ETFs, prop desks; days of trading needed to exit if a fund is redeemed | `holders who` · `holders stress` |
 | Where am I wrong? | Every decision graded: calibration, regret, against an index fund | `grade` · `improve` |
 
-Or just ask, in English or Vietnamese, as in the seven conversations below.
+Or just ask, in English or Vietnamese, as in the eight conversations below.
 
-## Ask the desk: seven real conversations
+## Ask the desk: eight real conversations
 
 Excerpts (shortened, translated from Vietnamese) of real `/ask` answers on 2026-12-17, one per kind of question:
-manifesto, macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
+manifesto, risk, macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
 first**, numbers with their source command and date, **the base rate before the story**, **the desk's view** kept
 apart from **the assistant's read**, then **what would change it**. The assistant is read-only, and it points out
 where the desk's own numbers disagree.
@@ -129,6 +129,39 @@ where the desk's own numbers disagree.
 > studies. The **offensive** half, picking stocks with real EV, has no evidence yet. The checkpoints are written down:
 > by end-2027 a calibration gap under 5 points and Brier under 0.25; by end-2028 a return after costs ≥ 60/40 with a
 > smaller drawdown than the index fund. Miss them, and the desk shrinks to an index fund plus deposits.
+</details>
+
+<details>
+<summary><b>⚠️ Risk · "What are the biggest risks to Vietnamese stocks over 6 months? Odds of another 10% fall?"</b></summary>
+
+> **Bottom line:** the biggest risk is a **domestic liquidity squeeze**: bank funding cost still rising while margin is
+> already high, and it is still moving. Second is **a strong dollar and global risk-off**, but the dong has not moved,
+> so that shock has not come inside yet. Foreign selling, valuation and the age of the rally are mostly priced.
+>
+> | # | Risk | State | Main evidence |
+> |---|---|---|---|
+> | 1 | Liquidity, credit and margin squeeze | **moving** | Bank funding cost 5.21% (4.09% a year ago), highest since 2019; client cash / margin at p3 |
+> | 2 | Strong dollar, global risk-off | **moving outside**, not yet inside | DXY +6.3% in 3m, EEM −16.5%; but USDVND only +0.3%, far from the +1.5% line |
+> | 3 | Weak trend and breadth | moving | 16.5% of stocks above trend; VNINDEX 6.9% under its 200-day |
+> | 4 | Vingroup concentration | building | its own radar card |
+> | 5 | US tariffs up to 35% | **dated**: 2027-01-25 | the desk gives 65% to ≤ 20%; hits garments, seafood, industrial parks more than the index |
+> | 6 | Oil, inflation, El Niño | building, far | CPI 3.14% vs the 4.5% cap; rice +55% in 6m |
+>
+> **Priced** (history after such months was good, a "washout" in the desk's word): 3-month foreign net selling at p97,
+> P/E 10.4, near the cheapest since 2018. Yet each 1tn of foreign selling still moves the index ~1% (p87): mostly
+> priced, not fully.
+>
+> **Odds of another 10% fall:** the desk has no direct number, so the assistant combines base-rate tables. Falls as
+> deep as today's went on to −20% from the peak 61% of the time and to −30% 39% (n 18). Another 10% sits between, so
+> **touching** it is about 39–61%; **ending** 6 months there only about 10–15%. Thin samples: base rates, not forecasts.
+>
+> **My read:** this is a market **short of buyers, not in panic**. The real bad case needs the top two risks to link:
+> the dollar pushes USDVND over the line → the SBV defends the dong → funding cost rises further → margin calls.
+>
+> **Signals that the risk is turning real:** USDVND +1.5% in 3 months (already +1.39% in the last month alone); Q4 bank
+> funding cost still rising; VNINDEX into 1,330–1,410 (the margin-call zone, an estimate); a break of −20% from the peak
+> (it cuts both ways: support came all 5 times before, +10.6% six months later); the risk gauge going to emergency.
+> **Easing** when foreigners buy net 5 sessions running and 20/120-session liquidity goes above 1.
 </details>
 
 <details>

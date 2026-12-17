@@ -75,11 +75,11 @@ một lệnh tính ra số, một nguồn và một ngày.
 | Ai đang nắm mã này, nếu họ bán thì sao? | Quỹ, ETF, tự doanh; số phiên cần để thoát hàng nếu quỹ bị rút tiền | `holders who` · `holders stress` |
 | Mình đang sai ở đâu? | Mọi quyết định được chấm điểm: độ chuẩn của xác suất, mức hối tiếc, so với quỹ chỉ số | `grade` · `improve` |
 
-Hoặc chỉ cần hỏi bằng tiếng Việt, như bảy cuộc trò chuyện dưới đây.
+Hoặc chỉ cần hỏi bằng tiếng Việt, như tám cuộc trò chuyện dưới đây.
 
-## Hỏi desk: bảy cuộc trò chuyện thật
+## Hỏi desk: tám cuộc trò chuyện thật
 
-Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: tuyên ngôn, vĩ mô, giả định,
+Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: tuyên ngôn, rủi ro, vĩ mô, giả định,
 lịch sử, chuỗi nhân quả, ngành, doanh nghiệp. Câu trả lời nào cũng đi theo một khuôn: **kết luận trước**, số liệu kèm
 lệnh nguồn và ngày, **tần suất lịch sử trước câu chuyện**, **quan điểm của desk** tách khỏi **nhận định của trợ lý**,
 rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ ra chỗ số liệu của desk còn vênh nhau.
@@ -130,6 +130,40 @@ rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ
 > Vế **tấn công**, tức chọn được cổ phiếu có EV thật, thì chưa có bằng chứng. Mốc kiểm tra đã viết sẵn: cuối 2027 chênh
 > hiệu chuẩn dưới 5 điểm %, Brier dưới 0,25; cuối 2028 lợi nhuận sau chi phí ≥ 60/40 với mức sụt nhỏ hơn quỹ chỉ số.
 > Trượt mốc thì desk thu về quỹ chỉ số cộng tiền gửi.
+</details>
+
+<details>
+<summary><b>⚠️ Rủi ro · "Rủi ro lớn nhất với chứng khoán Việt Nam 6 tháng tới? Xác suất giảm thêm 10%?"</b></summary>
+
+> **Kết luận:** rủi ro lớn nhất là **thanh khoản trong nước bị siết**: chi phí vốn ngân hàng vẫn tăng trong khi margin
+> đã cao, và rủi ro này còn đang di chuyển. Thứ hai là **đô la mạnh và thế giới bán tháo**, nhưng tỷ giá VND vẫn đứng
+> yên nên cú sốc chưa vào được trong nước. Khối ngoại bán, định giá và độ dài chu kỳ tăng thì phần lớn đã vào giá.
+>
+> | # | Rủi ro | Trạng thái | Bằng chứng chính |
+> |---|---|---|---|
+> | 1 | Siết thanh khoản, tín dụng và margin | **đang di chuyển** | Chi phí vốn ngân hàng 5,21% (năm trước 4,09%), cao nhất từ 2019; tiền mặt khách hàng / margin ở p3 |
+> | 2 | Đô la mạnh, thế giới bán tháo | **di chuyển bên ngoài**, chưa vào trong | DXY +6,3% 3 tháng, EEM −16,5%; nhưng USDVND chỉ +0,3%, xa ngưỡng +1,5% |
+> | 3 | Xu hướng và độ rộng xấu | đang di chuyển | 16,5% số mã trên xu hướng; VNINDEX dưới MA200 6,9% |
+> | 4 | Tập trung vào Vingroup | đang tích tụ | thẻ rủi ro riêng trên radar |
+> | 5 | Thuế Mỹ tới 35% | **có ngày**: 25/1/2027 | desk đặt 65% cho mức ≤ 20%; đánh vào dệt may, thủy sản, khu công nghiệp hơn là cả chỉ số |
+> | 6 | Dầu, lạm phát, El Niño | tích tụ, còn xa | CPI 3,14% so với trần 4,5%; giá gạo +55% 6 tháng |
+>
+> **Đã vào giá** (lịch sử sau những tháng như vậy thường tốt, desk gọi là "washout"): khối ngoại bán ròng 3 tháng p97,
+> P/E 10,4 gần mức rẻ nhất từ 2018. Nhưng mỗi 1.000 tỷ khối ngoại bán vẫn kéo chỉ số giảm ~1% (p87): vào giá phần lớn,
+> chưa hết.
+>
+> **Xác suất giảm thêm 10%:** desk không có một con số trực tiếp, nên trợ lý ghép các bảng tỷ lệ nền. Đợt giảm sâu như
+> hôm nay đi tiếp tới −20% từ đỉnh ở 61% số lần, tới −30% ở 39% (n 18). Giảm thêm 10% nằm giữa hai mốc đó, nên **có
+> lúc chạm** khoảng 39–61%; còn **kết thúc 6 tháng** ở mức đó chỉ khoảng 10–15%. Mẫu mỏng: tỷ lệ nền, không phải dự báo.
+>
+> **Nhận định của tôi:** đây là thị trường **thiếu người mua, chưa phải hoảng loạn**. Kịch bản xấu thật cần hai rủi ro
+> đầu bảng nối vào nhau: đô la đẩy USDVND qua ngưỡng → NHNN phòng thủ tỷ giá → chi phí vốn tăng tiếp → bán giải chấp
+> margin.
+>
+> **Tín hiệu rủi ro đang thành thật:** USDVND +1,5% trong 3 tháng (riêng tháng qua đã +1,39%); chi phí vốn ngân hàng
+> quý 4 còn tăng; VNINDEX vào vùng 1.330–1.410 (vùng giải chấp, ước lượng); thủng −20% từ đỉnh (cắt cả hai chiều: 5
+> lần trước đều có hỗ trợ, 6 tháng sau +10,6%); risk gauge chuyển sang emergency. **Hạ nhiệt** khi khối ngoại mua ròng 5
+> phiên liền và thanh khoản 20/120 phiên vượt 1.
 </details>
 
 <details>
