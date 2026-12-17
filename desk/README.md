@@ -75,16 +75,64 @@ một lệnh tính ra số, một nguồn và một ngày.
 | Ai đang nắm mã này, nếu họ bán thì sao? | Quỹ, ETF, tự doanh; số phiên cần để thoát hàng nếu quỹ bị rút tiền | `holders who` · `holders stress` |
 | Mình đang sai ở đâu? | Mọi quyết định được chấm điểm: độ chuẩn của xác suất, mức hối tiếc, so với quỹ chỉ số | `grade` · `improve` |
 
-Hoặc chỉ cần hỏi bằng tiếng Việt, như sáu cuộc trò chuyện dưới đây.
+Hoặc chỉ cần hỏi bằng tiếng Việt, như bảy cuộc trò chuyện dưới đây.
 
-## Hỏi desk: sáu cuộc trò chuyện thật
+## Hỏi desk: bảy cuộc trò chuyện thật
 
-Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: vĩ mô, giả định,
+Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: tuyên ngôn, vĩ mô, giả định,
 lịch sử, chuỗi nhân quả, ngành, doanh nghiệp. Câu trả lời nào cũng đi theo một khuôn: **kết luận trước**, số liệu kèm
 lệnh nguồn và ngày, **tần suất lịch sử trước câu chuyện**, **quan điểm của desk** tách khỏi **nhận định của trợ lý**,
 rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ ra chỗ số liệu của desk còn vênh nhau.
 
 <details open>
+<summary><b>🧭 Tuyên ngôn · "Phương pháp đầu tư của desk là gì, và khác nhà đầu tư cá nhân ở đâu?"</b></summary>
+
+> **Tóm lại:** desk là nhà đầu tư giá trị có chọn lọc chất lượng, kết hợp định lượng với phán đoán, và **đánh ngược
+> đám đông chứ không đánh ngược thị trường**. Desk chỉ mua khi EV sau chi phí cao hơn tiền mặt cộng ngưỡng yêu cầu, và
+> sống sót qua chu kỳ bằng việc chỉnh tỷ trọng cổ phiếu, không bằng cắt lỗ. Mọi niềm tin là giả thuyết cho tới khi
+> chính sổ sách của desk chứng minh. Và hiện desk **chưa có bằng chứng thực chiến nào về lợi thế**.
+>
+> **Bốn điều desk tin** (trích hồ sơ `docs/METHODOLOGY.md`, `docs/FIRM_PHILOSOPHY.md`, `docs/INVESTMENT_STYLE.md`):
+> 1. **Đánh ngược đám đông.** Chứng khoán Việt Nam là thị trường của nhỏ lẻ: bầy đàn, FOMO rồi hoảng loạn, bán giải
+>    chấp margin, sốc chính sách bị định giá thấp nhiều tuần, deal rò rỉ trước khi công bố.
+> 2. **Giá đi trước câu chuyện.** Câu chuyện chỉ giải thích *vì sao giá đang sai*; nó không phải lý do để mua.
+> 3. **Ưu tiên có thứ tự:** hiểu thị trường → không mất tiền vĩnh viễn → thắng thị trường → học và cải tiến.
+>    "Không hiểu deal thì không làm deal."
+> 4. **Triết lý không có sẵn, sổ sách sẽ chọn ra nó.** Sau 1–2 chu kỳ (khoảng 8 năm), playbook nào sống sót mới thành
+>    triết lý. Trước đó, mọi ý kiến, của người vận hành lẫn của Claude, đều là giả thuyết.
+>
+> | Niềm tin | Desk tự ghi trạng thái |
+> |---|---|
+> | Chất lượng ở giá hợp lý thắng chỉ mua rẻ | đã đo (riêng "rẻ" thì thua) |
+> | Tin tốt đã vào giá trước khi công bố | đã đo |
+> | Sốc chính sách trong nước bị định giá thấp nhiều tuần | đã đo |
+> | Lớp xu hướng là thứ bảo vệ danh mục khi sập | đã đo |
+> | Giữ vài cổ phiếu đầu ngành nhiều năm thắng phần lớn việc mua bán | **chưa kiểm định ở VN** |
+>
+> **Lợi thế đến từ đâu:** kỷ luật tỷ trọng thay cho cắt lỗ. Trên 9.375 lần nắm giữ cổ phiếu HOSE 2013–2024, 86% từng
+> giảm 20% từ đỉnh trong 12 tháng; trailing stop −15% kéo lợi nhuận trung bình từ +10,2% xuống +6,9%. Giữ 100% cổ phiếu
+> khi VNINDEX trên MA200 và 33% khi dưới thì mức sụt trung vị là −47%, so với −67% nếu luôn đầy cổ phiếu. Không đuổi
+> đám đông: một phần ba mã tăng trần liên tiếp sau đó giảm hơn 30%, cổ phiếu mới niêm yết có trung vị −13% sau 60 ngày.
+>
+> | Nhà đầu tư thông thường | Desk |
+> |---|---|
+> | Mua vì câu chuyện hoặc vì giá đang chạy | Mua vì EV đã định giá |
+> | Cắt lỗ theo cảm xúc hoặc % cứng | Thoát khi hết EV, khi luận điểm gãy, hoặc khi đã trả lại nửa phần lãi |
+> | Luôn đầy cổ phiếu | "Tiền mặt là một vị thế", tỷ trọng 20–95% theo bằng chứng |
+> | Nỗi đau đến bất ngờ | Viết pre-mortem khi vào lệnh: "có thể giảm 20–35%; tôi giữ nếu…, bán nếu…" |
+> | Không chấm điểm mình | Mọi quyết định có EV và p_up, chấm Brier, so với quỹ chỉ số và 60/40 |
+>
+> **Bằng chứng hôm nay:** 35 quyết định đã ghi, **0** đã đáo hạn. p_up trung bình 0,59 so với tỷ lệ trúng 0,36 (đánh
+> dấu theo giá hiện tại): desk đang tự tin quá mức. Ba playbook kiểu đám đông đã bị cho nghỉ: đuổi trần, sóng mid-cap
+> "vé số", bắt đáy cổ phiếu khốn khó.
+>
+> **Nhận định của tôi:** vế **phòng thủ** của tuyên ngôn là mạnh nhất, vì dựa trên các nghiên cứu lịch sử có mẫu lớn.
+> Vế **tấn công**, tức chọn được cổ phiếu có EV thật, thì chưa có bằng chứng. Mốc kiểm tra đã viết sẵn: cuối 2027 chênh
+> hiệu chuẩn dưới 5 điểm %, Brier dưới 0,25; cuối 2028 lợi nhuận sau chi phí ≥ 60/40 với mức sụt nhỏ hơn quỹ chỉ số.
+> Trượt mốc thì desk thu về quỹ chỉ số cộng tiền gửi.
+</details>
+
+<details>
 <summary><b>🌊 Vĩ mô · "Tiền trong hệ thống đang tắc ở đâu?"</b></summary>
 
 > **Kết luận:** hệ thống có tiền nhưng tiền không chảy vào cổ phiếu. Ngoại tệ vẫn vào ròng, NHNN đang nới, tiền gửi

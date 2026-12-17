@@ -44,7 +44,7 @@ company → your book**. It reads like an analyst who shows their work:
 | ![Market overview](docs/screens/mkt-ovr.jpg) **MKT OVR: the market at a glance.** Indices, VNINDEX daily chart, a heatmap of the universe, breadth, foreign flow, up/down and a factor-ranked watchlist. | ![Company overview](docs/screens/eq-des.jpg) **EQ FPT DES: a company in one screen.** Profile, 1-year price, key figures against their own 5-year history, flags, peers, who owns it and the desk's view, with its EV. |
 | ![Asset channels](docs/screens/liq-chan.jpg) **LIQ CHAN: where the money is going.** Deposits, gold, the dollar, bonds and stocks, each ranked by money flow against its own history, with a one-line answer and a 10-year heatmap. | ![House view](docs/screens/mac-house.jpg) **MAC HOUSE: the house view.** Six legs scored −2…+2 (external, policy, economy, liquidity, sentiment, valuation) over three horizons, scenarios with odds and triggers, a sector map and the target in stocks. |
 | ![Bank supply chain](docs/screens/eq-chn.jpg) **EQ MBB CHN: a bank's money chain.** Funding, spread, asset quality, capital, the path from interest to profit, and valuation history, in a module built for banks. | ![Relationship map](docs/screens/eq-rel.jpg) **EQ MBB REL: who moves with whom.** Ownership, group, shared-holder and supply-chain links as a graph, with a measured "when it takes news" cascade for each linked name. |
-| **PORT DEC: decisions as priced choice sets.** Every alternative (cash, buy, wait, trim, switch) with EV, a stress case and fill odds, then the record: chosen vs the model's best, regret and calibration. | **ASK: an analyst that shows its work** ([six real conversations](#ask-the-desk-six-real-conversations)). Ask in English or Vietnamese. Answers come from the same sources as the screens, with live widgets in the reply, and facts, the desk's view and its own read kept apart. |
+| **PORT DEC: decisions as priced choice sets.** Every alternative (cash, buy, wait, trim, switch) with EV, a stress case and fill odds, then the record: chosen vs the model's best, regret and calibration. | **ASK: an analyst that shows its work** ([seven real conversations](#ask-the-desk-seven-real-conversations)). Ask in English or Vietnamese. Answers come from the same sources as the screens, with live widgets in the reply, and facts, the desk's view and its own read kept apart. |
 
 **[See every area, with screenshots → docs/FEATURES.md](docs/FEATURES.md)**
 
@@ -125,15 +125,64 @@ sources as the screens, and it can:
 - search the web for news, kept apart from the desk's own numbers;
 - save a conversation and turn its widgets into a **report**.
 
-### Ask the desk: six real conversations
+### Ask the desk: seven real conversations
 
 Excerpts (shortened, translated from Vietnamese) of real `/ask` answers on 2026-12-17, one per kind of question:
-macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
+manifesto, macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
 first**, numbers with their source command and date, **the base rate before the story**, **the desk's view** kept
 apart from **the assistant's read**, then **what would change it**. The assistant is read-only, and it points out
 where the desk's own numbers disagree.
 
 <details open>
+<summary><b>🧭 Manifesto · "What is the desk's investing method, and how is it different from a retail investor?"</b></summary>
+
+> **In short:** the desk is a quality-minded value investor that mixes quant with judgement, and **trades against the
+> crowd, not against the market**. It buys only when EV after costs beats cash plus a hurdle, and it survives cycles by
+> adjusting its stock weight, not by stop-losses. Every belief is a hypothesis until the desk's own record proves it.
+> And today the desk **has no live evidence of an edge yet**.
+>
+> **Four beliefs** (from `docs/METHODOLOGY.md`, `docs/FIRM_PHILOSOPHY.md`, `docs/INVESTMENT_STYLE.md`):
+> 1. **Trade against the crowd.** Vietnamese stocks are a retail market: herding, FOMO then panic, margin calls, policy
+>    shocks under-priced for weeks, deals leaking before they are announced.
+> 2. **Price before story.** The story only explains *why the price is wrong*; it is never the reason to buy.
+> 3. **Priorities in order:** understand the market → don't lose money for good → beat the market → learn and improve.
+>    "If we don't understand the deal, we don't do the deal."
+> 4. **The philosophy is not given; the record picks it.** After 1–2 cycles (about 8 years), the playbooks that survive
+>    become the philosophy. Until then every opinion, the operator's and Claude's, is a hypothesis.
+>
+> | Belief | Status the desk records |
+> |---|---|
+> | Quality at a fair price beats cheap alone | measured (cheap alone loses) |
+> | Good news is priced before it is announced | measured |
+> | Domestic policy shocks are under-priced for weeks | measured |
+> | The trend layer is what protects the book in a crash | measured |
+> | Holding a few leaders for years beats most trading | **not yet tested in VN** |
+>
+> **Where the edge comes from:** weight discipline instead of stops. Over 9,375 HOSE holdings in 2013–2024, 86% fell
+> 20% from a peak within 12 months; a −15% trailing stop cut the average return from +10.2% to +6.9%. Holding 100%
+> stocks above the 200-day average and 33% below gave a median drawdown of −47%, against −67% always fully invested. No
+> crowd chasing: a third of stocks on limit-up streaks later fell more than 30%, and new listings had a median −13%
+> after 60 days.
+>
+> | Typical retail investor | The desk |
+> |---|---|
+> | Buys on a story or a running price | Buys on a priced EV |
+> | Cuts losses on emotion or a fixed % | Exits when EV is spent, the thesis breaks, or half the gain is given back |
+> | Always fully invested | "Cash is a position", stock weight 20–95% by the evidence |
+> | Pain arrives as a surprise | Writes a pre-mortem at entry: "this can fall 20–35%; I hold if…, sell if…" |
+> | Never grades itself | Every decision carries EV and p_up, a Brier score, and a comparison with an index fund and 60/40 |
+>
+> **The evidence today:** 35 decisions recorded, **0** matured. Average p_up 0.59 against a 0.36 hit rate (marked to
+> market): the desk is over-confident. Three crowd-style playbooks are already retired: limit-up chasing, mid-cap
+> "lottery" surges, and bottom-fishing distressed names.
+>
+> **My read:** the **defensive** half of the manifesto is the strongest, because it rests on large-sample historical
+> studies. The **offensive** half, picking stocks with real EV, has no evidence yet. The checkpoints are written down:
+> by end-2027 a calibration gap under 5 points and Brier under 0.25; by end-2028 a return after costs ≥ 60/40 with a
+> smaller drawdown than the index fund. Miss them, and the desk shrinks to an index fund plus deposits.
+</details>
+
+<details>
 <summary><b>🌊 Macro · "Where is the money stuck in the system?"</b></summary>
 
 > **Bottom line:** there is money in the system, but it is not flowing into stocks. Foreign currency still comes in

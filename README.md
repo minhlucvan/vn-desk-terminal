@@ -44,7 +44,7 @@ Terminal làm việc như một chuyên viên phân tích luôn cho bạn xem c�
 | ![Tổng quan thị trường](docs/screens/mkt-ovr.jpg) **MKT OVR: toàn cảnh thị trường.** Các chỉ số, biểu đồ ngày của VNINDEX, heatmap toàn bộ mã đang theo dõi, độ rộng thị trường, khối ngoại, số mã tăng/giảm và danh sách theo dõi xếp theo điểm nhân tố. | ![Tổng quan doanh nghiệp](docs/screens/eq-des.jpg) **EQ FPT DES: cả doanh nghiệp trên một màn hình.** Hồ sơ, giá 1 năm, các chỉ tiêu chính so với 5 năm qua của chính nó, cờ cảnh báo, doanh nghiệp cùng ngành, cơ cấu cổ đông và quan điểm của desk kèm EV. |
 | ![Các kênh tài sản](docs/screens/liq-chan.jpg) **LIQ CHAN: tiền đang chảy về đâu.** Tiền gửi, vàng, USD, trái phiếu và cổ phiếu, mỗi kênh xếp hạng theo dòng tiền so với lịch sử của chính nó, kèm một câu trả lời ngắn và heatmap 10 năm. | ![Quan điểm tổng thể](docs/screens/mac-house.jpg) **MAC HOUSE: quan điểm tổng thể (house view).** Sáu trụ chấm điểm từ −2 đến +2 (đối ngoại, chính sách, kinh tế, thanh khoản, tâm lý, định giá) trên ba khung thời gian, các kịch bản kèm xác suất và điều kiện kích hoạt, bản đồ ngành và tỷ trọng cổ phiếu mục tiêu. |
 | ![Chuỗi ngân hàng](docs/screens/eq-chn.jpg) **EQ MBB CHN: dòng tiền đi qua một ngân hàng.** Nguồn vốn, NIM, chất lượng tài sản, vốn, đường đi từ thu nhập lãi đến lợi nhuận và lịch sử định giá, trong một module dành riêng cho ngân hàng. | ![Bản đồ quan hệ](docs/screens/eq-rel.jpg) **EQ MBB REL: mã nào đi cùng mã nào.** Quan hệ sở hữu, cùng tập đoàn, cổ đông chung và chuỗi cung ứng vẽ thành đồ thị, kèm mức lan truyền đo được "khi có tin" với từng mã liên quan. |
-| **PORT DEC: mỗi quyết định là một tập phương án có định giá.** Mọi phương án (giữ tiền, mua, chờ, chốt bớt, đổi mã) đều có EV, kịch bản căng thẳng và xác suất khớp lệnh. Sau đó là hồ sơ: phương án đã chọn so với phương án tốt nhất của mô hình, mức hối tiếc và độ chuẩn của xác suất. | **ASK: hỏi gì, trợ lý trả lời kèm cách làm** ([sáu cuộc trò chuyện thật](#hỏi-desk-sáu-cuộc-trò-chuyện-thật)). Hỏi bằng tiếng Việt hoặc tiếng Anh. Câu trả lời lấy từ cùng nguồn với các màn hình, có widget trực tiếp ngay trong câu trả lời, và tách riêng dữ kiện, quan điểm của desk và nhận định của trợ lý. |
+| **PORT DEC: mỗi quyết định là một tập phương án có định giá.** Mọi phương án (giữ tiền, mua, chờ, chốt bớt, đổi mã) đều có EV, kịch bản căng thẳng và xác suất khớp lệnh. Sau đó là hồ sơ: phương án đã chọn so với phương án tốt nhất của mô hình, mức hối tiếc và độ chuẩn của xác suất. | **ASK: hỏi gì, trợ lý trả lời kèm cách làm** ([bảy cuộc trò chuyện thật](#hỏi-desk-bảy-cuộc-trò-chuyện-thật)). Hỏi bằng tiếng Việt hoặc tiếng Anh. Câu trả lời lấy từ cùng nguồn với các màn hình, có widget trực tiếp ngay trong câu trả lời, và tách riêng dữ kiện, quan điểm của desk và nhận định của trợ lý. |
 
 **[Xem tất cả các khu vực kèm ảnh → docs/vi/FEATURES.md](docs/vi/FEATURES.md)**
 
@@ -125,14 +125,62 @@ những nguồn chỉ-đọc mà các màn hình đang dùng, và có thể:
 - tìm tin trên web, để riêng khỏi số liệu của desk;
 - lưu lại cuộc trò chuyện và biến các widget trong đó thành **báo cáo**.
 
-### Hỏi desk: sáu cuộc trò chuyện thật
+### Hỏi desk: bảy cuộc trò chuyện thật
 
-Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: vĩ mô, giả định,
+Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: tuyên ngôn, vĩ mô, giả định,
 lịch sử, chuỗi nhân quả, ngành, doanh nghiệp. Câu trả lời nào cũng đi theo một khuôn: **kết luận trước**, số liệu kèm
 lệnh nguồn và ngày, **tần suất lịch sử trước câu chuyện**, **quan điểm của desk** tách khỏi **nhận định của trợ lý**,
 rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ ra chỗ số liệu của desk còn vênh nhau.
 
 <details open>
+<summary><b>🧭 Tuyên ngôn · "Phương pháp đầu tư của desk là gì, và khác nhà đầu tư cá nhân ở đâu?"</b></summary>
+
+> **Tóm lại:** desk là nhà đầu tư giá trị có chọn lọc chất lượng, kết hợp định lượng với phán đoán, và **đánh ngược
+> đám đông chứ không đánh ngược thị trường**. Desk chỉ mua khi EV sau chi phí cao hơn tiền mặt cộng ngưỡng yêu cầu, và
+> sống sót qua chu kỳ bằng việc chỉnh tỷ trọng cổ phiếu, không bằng cắt lỗ. Mọi niềm tin là giả thuyết cho tới khi
+> chính sổ sách của desk chứng minh. Và hiện desk **chưa có bằng chứng thực chiến nào về lợi thế**.
+>
+> **Bốn điều desk tin** (trích hồ sơ `docs/METHODOLOGY.md`, `docs/FIRM_PHILOSOPHY.md`, `docs/INVESTMENT_STYLE.md`):
+> 1. **Đánh ngược đám đông.** Chứng khoán Việt Nam là thị trường của nhỏ lẻ: bầy đàn, FOMO rồi hoảng loạn, bán giải
+>    chấp margin, sốc chính sách bị định giá thấp nhiều tuần, deal rò rỉ trước khi công bố.
+> 2. **Giá đi trước câu chuyện.** Câu chuyện chỉ giải thích *vì sao giá đang sai*; nó không phải lý do để mua.
+> 3. **Ưu tiên có thứ tự:** hiểu thị trường → không mất tiền vĩnh viễn → thắng thị trường → học và cải tiến.
+>    "Không hiểu deal thì không làm deal."
+> 4. **Triết lý không có sẵn, sổ sách sẽ chọn ra nó.** Sau 1–2 chu kỳ (khoảng 8 năm), playbook nào sống sót mới thành
+>    triết lý. Trước đó, mọi ý kiến, của người vận hành lẫn của Claude, đều là giả thuyết.
+>
+> | Niềm tin | Desk tự ghi trạng thái |
+> |---|---|
+> | Chất lượng ở giá hợp lý thắng chỉ mua rẻ | đã đo (riêng "rẻ" thì thua) |
+> | Tin tốt đã vào giá trước khi công bố | đã đo |
+> | Sốc chính sách trong nước bị định giá thấp nhiều tuần | đã đo |
+> | Lớp xu hướng là thứ bảo vệ danh mục khi sập | đã đo |
+> | Giữ vài cổ phiếu đầu ngành nhiều năm thắng phần lớn việc mua bán | **chưa kiểm định ở VN** |
+>
+> **Lợi thế đến từ đâu:** kỷ luật tỷ trọng thay cho cắt lỗ. Trên 9.375 lần nắm giữ cổ phiếu HOSE 2013–2024, 86% từng
+> giảm 20% từ đỉnh trong 12 tháng; trailing stop −15% kéo lợi nhuận trung bình từ +10,2% xuống +6,9%. Giữ 100% cổ phiếu
+> khi VNINDEX trên MA200 và 33% khi dưới thì mức sụt trung vị là −47%, so với −67% nếu luôn đầy cổ phiếu. Không đuổi
+> đám đông: một phần ba mã tăng trần liên tiếp sau đó giảm hơn 30%, cổ phiếu mới niêm yết có trung vị −13% sau 60 ngày.
+>
+> | Nhà đầu tư thông thường | Desk |
+> |---|---|
+> | Mua vì câu chuyện hoặc vì giá đang chạy | Mua vì EV đã định giá |
+> | Cắt lỗ theo cảm xúc hoặc % cứng | Thoát khi hết EV, khi luận điểm gãy, hoặc khi đã trả lại nửa phần lãi |
+> | Luôn đầy cổ phiếu | "Tiền mặt là một vị thế", tỷ trọng 20–95% theo bằng chứng |
+> | Nỗi đau đến bất ngờ | Viết pre-mortem khi vào lệnh: "có thể giảm 20–35%; tôi giữ nếu…, bán nếu…" |
+> | Không chấm điểm mình | Mọi quyết định có EV và p_up, chấm Brier, so với quỹ chỉ số và 60/40 |
+>
+> **Bằng chứng hôm nay:** 35 quyết định đã ghi, **0** đã đáo hạn. p_up trung bình 0,59 so với tỷ lệ trúng 0,36 (đánh
+> dấu theo giá hiện tại): desk đang tự tin quá mức. Ba playbook kiểu đám đông đã bị cho nghỉ: đuổi trần, sóng mid-cap
+> "vé số", bắt đáy cổ phiếu khốn khó.
+>
+> **Nhận định của tôi:** vế **phòng thủ** của tuyên ngôn là mạnh nhất, vì dựa trên các nghiên cứu lịch sử có mẫu lớn.
+> Vế **tấn công**, tức chọn được cổ phiếu có EV thật, thì chưa có bằng chứng. Mốc kiểm tra đã viết sẵn: cuối 2027 chênh
+> hiệu chuẩn dưới 5 điểm %, Brier dưới 0,25; cuối 2028 lợi nhuận sau chi phí ≥ 60/40 với mức sụt nhỏ hơn quỹ chỉ số.
+> Trượt mốc thì desk thu về quỹ chỉ số cộng tiền gửi.
+</details>
+
+<details>
 <summary><b>🌊 Vĩ mô · "Tiền trong hệ thống đang tắc ở đâu?"</b></summary>
 
 > **Kết luận:** hệ thống có tiền nhưng tiền không chảy vào cổ phiếu. Ngoại tệ vẫn vào ròng, NHNN đang nới, tiền gửi
