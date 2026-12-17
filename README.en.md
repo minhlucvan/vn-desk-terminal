@@ -44,7 +44,7 @@ company → your book**. It reads like an analyst who shows their work:
 | ![Market overview](docs/screens/mkt-ovr.jpg) **MKT OVR: the market at a glance.** Indices, VNINDEX daily chart, a heatmap of the universe, breadth, foreign flow, up/down and a factor-ranked watchlist. | ![Company overview](docs/screens/eq-des.jpg) **EQ FPT DES: a company in one screen.** Profile, 1-year price, key figures against their own 5-year history, flags, peers, who owns it and the desk's view, with its EV. |
 | ![Asset channels](docs/screens/liq-chan.jpg) **LIQ CHAN: where the money is going.** Deposits, gold, the dollar, bonds and stocks, each ranked by money flow against its own history, with a one-line answer and a 10-year heatmap. | ![House view](docs/screens/mac-house.jpg) **MAC HOUSE: the house view.** Six legs scored −2…+2 (external, policy, economy, liquidity, sentiment, valuation) over three horizons, scenarios with odds and triggers, a sector map and the target in stocks. |
 | ![Bank supply chain](docs/screens/eq-chn.jpg) **EQ MBB CHN: a bank's money chain.** Funding, spread, asset quality, capital, the path from interest to profit, and valuation history, in a module built for banks. | ![Relationship map](docs/screens/eq-rel.jpg) **EQ MBB REL: who moves with whom.** Ownership, group, shared-holder and supply-chain links as a graph, with a measured "when it takes news" cascade for each linked name. |
-| **PORT DEC: decisions as priced choice sets.** Every alternative (cash, buy, wait, trim, switch) with EV, a stress case and fill odds, then the record: chosen vs the model's best, regret and calibration. | **ASK: an analyst that shows its work** ([four real conversations](#ask-the-desk-four-real-conversations)). Ask in English or Vietnamese. Answers come from the same sources as the screens, with live widgets in the reply, and facts, the desk's view and its own read kept apart. |
+| **PORT DEC: decisions as priced choice sets.** Every alternative (cash, buy, wait, trim, switch) with EV, a stress case and fill odds, then the record: chosen vs the model's best, regret and calibration. | **ASK: an analyst that shows its work** ([six real conversations](#ask-the-desk-six-real-conversations)). Ask in English or Vietnamese. Answers come from the same sources as the screens, with live widgets in the reply, and facts, the desk's view and its own read kept apart. |
 
 **[See every area, with screenshots → docs/FEATURES.md](docs/FEATURES.md)**
 
@@ -125,15 +125,129 @@ sources as the screens, and it can:
 - search the web for news, kept apart from the desk's own numbers;
 - save a conversation and turn its widgets into a **report**.
 
-### Ask the desk: four real conversations
+### Ask the desk: six real conversations
 
-Excerpts (shortened, translated from Vietnamese) from a real session with the `/ask` assistant on 2026-12-17. Every
-answer has the same shape: **the bottom line first**, numbers with their source command and date, **the desk's view**
-kept apart from **the assistant's read**, then **what would change it** and **who acts**. The assistant is read-only:
-it never orders and never edits research.
+Excerpts (shortened, translated from Vietnamese) of real `/ask` answers on 2026-12-17, one per kind of question:
+macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
+first**, numbers with their source command and date, **the base rate before the story**, **the desk's view** kept
+apart from **the assistant's read**, then **what would change it**. The assistant is read-only, and it points out
+where the desk's own numbers disagree.
 
 <details open>
-<summary><b>💬 "Analyse the garment sector"</b></summary>
+<summary><b>🌊 Macro · "Where is the money stuck in the system?"</b></summary>
+
+> **Bottom line:** there is money in the system, but it is not flowing into stocks. Foreign currency still comes in
+> net, the SBV is easing, deposits are growing. The block is the door from savings into stocks: HOSE 60-session traded
+> value is 45.3% below a year ago. There is also an outside squeeze: a strong dollar pulls foreign money out of
+> emerging markets.
+>
+> | # | Link | Numbers | State |
+> |---|---|---|---|
+> | 1 | World | DXY +6.3% in 3m; US 10y 4.90% (p95); EEM −16.5% | **leaving** |
+> | 2 | External door | Reserves +3.1bn USD over 4 quarters; net FDI +22.4bn; portfolio −6.2bn | flowing, thinly |
+> | 3 | SBV and FX | Conditions index +0.28 (p84); net OMO injection 101.2tn in November | **flowing** (easing) |
+> | 4 | Banks | Loans +17.0%; **funding cost 5.21% (p100, +1.12pts in 4 quarters)** | **leaking** |
+> | 5 | Savers | Money into 12-month deposits, SJC gold, USD; stocks "cheap but still losing" | **not moving** |
+> | 6 | Brokers and margin | Margin 260.9tn (p97); client cash / margin 0.191, under the 0.20 fragile line | levered, little cash |
+> | 7 | Market | Foreign net selling −13.7tn over 20 sessions; breadth p4; VNINDEX 6.7% under its 200-day | **stuck** |
+>
+> **My read:** the desk's two tools put the choke point in two places ("the world" and "the door into stocks"), but
+> they measure two layers, so they don't conflict. The link to watch is **bank funding cost at p100**, because it ties
+> the layers together: dear money makes deposits attractive enough to keep savings in the bank, and makes margin dear
+> when investors' cash is already thin. In a shock, deleveraging is likelier than domestic money coming back.
+>
+> **What would unblock it:** bank funding cost turning down (history: VNINDEX +11.8% over 6 months vs +3.0%); the
+> 12-month deposit rate down more than 25bp in 6 months; DXY −3% and foreign flow turning; dated milestones: the 2027
+> credit target (15 Jan), the US tariff hearing (25 Jan), the FTSE upgrade (20 Mar).
+>
+> **To check:** CPI differs between the desk's sources (4.4% vs 5.1%); it offers to log a check for research.
+</details>
+
+<details>
+<summary><b>🏦 What-if · "If the Fed cuts 50bp in January, how do Vietnamese stocks react?"</b></summary>
+
+> **Bottom line:** in the desk's history, Fed cutting cycles were bad for VNINDEX, because the Fed cuts hard in a
+> crisis. A 50bp cut right after the 25bp **hike** on 9 December would almost only happen if the Fed saw a shock.
+> Which sectors gain depends on whether the SBV eases too, not on the Fed itself.
+>
+> | US rate regime | Months | VNINDEX/yr | t |
+> |---|---|---|---|
+> | US cutting | 38 | −16.7% | −0.8 |
+> | US hiking | 27 | −15.0% | −1.2 |
+> | US holding high (now) | 49 | +16.7% | 1.7 |
+> | VN easing, US holding | 63 | +25.6% | |
+>
+> The study's finding: VN does badly while the Fed is **moving**, in either direction. When both VN and the US ease,
+> steel leads by +3.0%/month (t 4.2) and construction by +1.9%/month, but that cell has only 12 months. Brokers are
+> "beta, not alpha": they amplify the market both ways.
+>
+> **Mechanism:** Fed cuts → weaker USD → less FX pressure → room for the SBV → lower bank funding cost → stocks.
+> Evidence: after funding cost fell two quarters running, VNINDEX gained +10.2% over 6 months (n 13) vs +3.75%.
+>
+> **My read:** split the two cases. A cut because of a shock (like 2008 or March 2020) likely sends VN down first, with
+> brokers and construction hit hardest. An "insurance" cut without a US crisis lets the FX → SBV → funding-cost channel
+> win. The desk has no measured odds for the two, so I give none.
+>
+> **The gap:** the desk has no table of VNINDEX after each 50bp Fed cut (2001, 2007, 2008, 2020, 2024); it offers to log
+> it as a new study.
+</details>
+
+<details>
+<summary><b>📉 History · "VNINDEX is 15% off its high. What happened before, and which episode is this like?"</b></summary>
+
+> **Bottom line:** this fall touched −15.5% on 26 November. Of 18 times VN reached −15%, **61% went on to −20%**, with a
+> median final depth of −23.3%. Yet the 6-month return after first reaching −15% has a median of **+8.5%**. This one
+> looks more like a mix of **2018 and 2015–16** (an external, global risk-off shock) than 2022.
+>
+> | After first reaching −15% | Median | Up share | p10 | p90 |
+> |---|---|---|---|---|
+> | 3 months | +1.2% | 56% | −10.1% | +17.6% |
+> | 6 months | +8.5% | 61% | −13.8% | +16.2% |
+> | 12 months | +5.8% | 59% | −47.3% | +51.1% |
+>
+> | Factor | Now | Like |
+> |---|---|---|
+> | Global | SPX −8% in 1m, VIX 24, DXY +5.8% | 2018 |
+> | Commodities, China | Oil −24.9%, copper −19.2%, HSI −11% | 2015–16 |
+> | Bank funding | Funding cost 5.21%, the highest in the sample | partly 2022 |
+> | FX, inflation | USDVND +0.3%, CPI 3.14% under the cap | **unlike** 2008, 2011, 2022 |
+> | Valuation | P/E 10.4 | **unlike** the 2018 peak |
+>
+> **My read:** the falls that ended at −30% to −40% (2008, 2011, 2022) all needed a domestic trigger: the SBV
+> tightening to fight inflation or defend the dong, or an enforcement wave. None is here yet. The worrying likeness to
+> 2022 is rising funding cost and high margin to market cap (p91). Buying the exact bottom always gained over 3 months
+> (24 of 24), but the bottom is only known afterwards; only the "first reached" rows are buyable.
+>
+> **What would change the read:** USDVND up more than 1.5% in 3 months (a 2022-type fall); reaching −20% (after 5 such
+> episodes VNINDEX was up 12 months later in 91% of months, as support measures follow while CPI is under the cap); a
+> new low below 26 November.
+</details>
+
+<details>
+<summary><b>🛢️ Cause and effect · "Which links take an oil spike to Vietnamese stocks? Which are real?"</b></summary>
+
+> **In short:** the desk measured oil → CPI → SBV → VNINDEX on 2007–2026 data. The two macro links are real. The link
+> to stocks is only a slow, broad drag, strong in 2007–16 and much weaker since 2017. Company margins and sector bets
+> after a shock have **no** evidence.
+>
+> | Link | Result | Verdict |
+> |---|---|---|
+> | Oil → CPI | +0.34, t 2.9; both halves positive | **real** |
+> | Oil → SBV rate | +0.32, t 2.9 | **real**, except 2026 |
+> | Oil → VNINDEX 6m | −0.35, t −3.0; but only −0.18 since 2017 | passes, **fading** |
+> | Oil → listed gross margins | t 0.6 | **no**: users lose, producers gain, they offset |
+> | Sectors after a shock | oil and gas −4.3pts (t −1.1), the rest ≈ 0 | **no**: by the time the shock shows, it is priced |
+>
+> **2026 was the real test:** WTI went from 62 to 101 in March and CPI reached 5.6% in June, but the SBV **held at
+> 4.5%**, against the second link, because the government put the 10% GDP target first.
+>
+> **My read:** in Vietnam, oil reaches stocks mainly through the policy reaction. What to watch is whether CPI breaks
+> the 4.5% cap, more than the oil price itself. CPI over the cap while the dong is under pressure is the real bad case.
+> The desk has no $130 oil or stagflation stress scenario yet; that is already in the research queue.
+</details>
+
+<details>
+<summary><b>🧵 Sector and policy · "Analyse the garment sector"</b></summary>
 
 > **Bottom line:** the sector is cheap but has no stock worth buying. The whole group trades at the bottom of its
 > 5-year valuation and TNG and VGT still grew profit 34–59%, but none passes the desk's screens. The deciding question
@@ -144,43 +258,16 @@ it never orders and never edits research.
 > | TNG | 4.5 (7.4) | +34% | 1.74 | **PASS**: high debt, cash flow/profit only ~14% |
 > | MSH | 5.2 (8.4) | +6% | net cash | **WATCH**: waiting for cash flow and the tariff |
 > | VGT | 4.6 (13.1) | +59% | 0.08 | **WATCH**: 58% of pre-tax profit from associates and finance |
-> | TCM | 7.9 (17.5) | −28% | net cash | **PASS**: profit falling |
 >
-> **The desk's view:** 65% odds the final tariff is ≤20%; then the group is expected to beat VNINDEX by ≥3% from 25 Jan
-> to 31 Mar, and to lag by ≥8% at 35%. About half the 35% risk is already priced. This is an estimate, graded on
-> 2027-03-31. The 2025 lesson: the group fell 16–20% in 20 sessions on the tariff news, then re-rated on the reports,
-> not on the news.
+> **The desk's view:** 65% odds the final tariff is ≤ 20%; then the group is expected to beat VNINDEX by ≥ 3% from
+> 25 Jan to 31 Mar, and to lag by ≥ 8% at 35%. About half the 35% risk is priced; graded on 2027-03-31.
 >
-> **My read** (not the desk's view): the sector lacks a clean stock, not cheapness. TNG has growth but lives on debt;
-> MSH is clean but flat and the most US-dependent, so at 20% it is the purest de-risking play; VGT is cheap but its
-> profit is not from garments. The opportunity is a dated event, not a position to hold.
+> **My read:** the sector lacks a clean stock, not cheapness. The opportunity is a dated event, not a position to hold.
+> The 2025 lesson: the group fell 16–20% on the tariff news, then re-rated on the reports, not on the news.
 </details>
 
 <details>
-<summary><b>💬 "Does real estate have a future?"</b></summary>
-
-> The desk is **underweight** property with no stock eligible to buy. The long-term positives are real (the 2024 laws,
-> credit still flowing in), but none of the three conditions to change the view has happened: mortgage rates falling,
-> approved projects lifting sales, and China's cycle turning up.
->
-> | Measure | Value |
-> |---|---|
-> | Sector basket vs VNINDEX | 12m −15.6% |
-> | Profit growth 12m (median) | +121%, mostly one-off bulk project sales |
-> | Listed developers' debt | 654tn VND, 33.5% of non-financial debt; +23.1%/yr vs +16.8% in manufacturing |
->
-> - **Profit is at a peak that won't repeat.** VHM earned 98.9tn on bulk sales; its 2020–25 average was about 34tn.
-> - **The 2027 bond maturity wall** (NVL, NLG, PDR): punished, now still, not spreading.
->
-> **My read:** VN property stocks rally when money gets cheaper, not on record profits, and money is getting dearer.
-> The big opportunity may come at the tail: if the bond wall forces selling, that is where to look.
->
-> **What would change it:** the SBV's 2027 credit guidance (late January), Q4 reports (retail sales and operating cash
-> flow), mortgage rates turning down.
-</details>
-
-<details>
-<summary><b>💬 "Compare TCB and MBB"</b></summary>
+<summary><b>🏛️ Company · "Compare TCB and MBB"</b></summary>
 
 > The desk leans **MBB over TCB** but owns neither: MBB has an open thesis with an entry zone of 14,500–16,500 (price
 > 18,050); TCB is only on WATCH with a review line at 18,500 (price 20,400).
@@ -189,36 +276,16 @@ it never orders and never edits research.
 > |---|---|---|
 > | P/E (5y median) | 7.6 (8.3)\* | 5.7 (6.1) |
 > | ROE | 15.2% | 21.2% |
-> | EPS growth the price implies | +10.4%/yr | +11.4%/yr |
 > | Beta / 1y volatility | 1.02 / 30% | 0.75 / 24% |
 >
 > \*The TCB hub notes that `company` used the share count before a 50% bonus issue; the true P/E is about 7.8.
 >
-> **MBB:** the cheapest funding of the large private banks (NIM 3.9%, CASA 34%), but loan-loss coverage is only 85%,
-> down 9 points this year, and debt papers grew 29.5% in the quarter while deposits grew 3.1%. Kill line: coverage
-> < 80%, NIM < 3.5%. **TCB:** the thickest capital (equity/assets 15%), but growth tied to the property ecosystem.
->
-> **My read:** the two differ in the kind of risk, not the amount. MBB earns more on cheaper money but is thinly
-> provisioned; TCB has a thick buffer but rides the property cycle the desk is underweight.
+> **My read:** the two differ in the *kind* of risk, not the amount. MBB earns more on cheaper money (NIM 3.9%, CASA
+> 34%) but is thinly provisioned: loan-loss coverage 85% and falling. TCB has the thickest capital but rides the
+> property cycle the desk is underweight.
 >
 > **A data fix:** the MBB hub still shows the verdict of 7 Dec, though the deal has been re-priced 8 times.
 > *Shall I log the fix for research?* → "Yes" → logged, with a proposal to check every hub against its thesis automatically.
-</details>
-
-<details>
-<summary><b>💬 "Analyse FRT"</b></summary>
-
-> **WATCH, no thesis.** At 152,500 the price already reflects most of the value.
->
-> - FRT is really a holding company owning ~76% of Long Chau, which earns 90–97% of the profit; FPT Shop is near break-even.
-> - Long Chau's edge: 2,741 pharmacies, ~16% share, and sales per store still rising while the chain grows ~20% a
->   year, the opposite of MWG/BHX, where sales per store fall as it opens fast.
-> - Risk: part of the 2026 margin came from forward buying, funded by 14.2tn of short-term debt.
-> - Sum of the parts 153,000–189,000 (after a 20% holding discount). One-year EV only +0.7%, under the 8% needed
->   (5% deposit + 3% hurdle). 40% odds of a loss, worst case −53%.
->
-> **What would change it:** ≤135,000 in a market-wide fall; a Q4 report with Long Chau's EBITDA margin ≥6.5% and
-> inventory under 100 days; a Long Chau IPO filing. The red team asked for changes (AMEND) but kept the no-buy verdict.
 </details>
 
 ### Works with Claude Code, Codex or DeepSeek

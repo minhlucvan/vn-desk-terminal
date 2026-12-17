@@ -44,7 +44,7 @@ Terminal làm việc như một chuyên viên phân tích luôn cho bạn xem c�
 | ![Tổng quan thị trường](docs/screens/mkt-ovr.jpg) **MKT OVR: toàn cảnh thị trường.** Các chỉ số, biểu đồ ngày của VNINDEX, heatmap toàn bộ mã đang theo dõi, độ rộng thị trường, khối ngoại, số mã tăng/giảm và danh sách theo dõi xếp theo điểm nhân tố. | ![Tổng quan doanh nghiệp](docs/screens/eq-des.jpg) **EQ FPT DES: cả doanh nghiệp trên một màn hình.** Hồ sơ, giá 1 năm, các chỉ tiêu chính so với 5 năm qua của chính nó, cờ cảnh báo, doanh nghiệp cùng ngành, cơ cấu cổ đông và quan điểm của desk kèm EV. |
 | ![Các kênh tài sản](docs/screens/liq-chan.jpg) **LIQ CHAN: tiền đang chảy về đâu.** Tiền gửi, vàng, USD, trái phiếu và cổ phiếu, mỗi kênh xếp hạng theo dòng tiền so với lịch sử của chính nó, kèm một câu trả lời ngắn và heatmap 10 năm. | ![Quan điểm tổng thể](docs/screens/mac-house.jpg) **MAC HOUSE: quan điểm tổng thể (house view).** Sáu trụ chấm điểm từ −2 đến +2 (đối ngoại, chính sách, kinh tế, thanh khoản, tâm lý, định giá) trên ba khung thời gian, các kịch bản kèm xác suất và điều kiện kích hoạt, bản đồ ngành và tỷ trọng cổ phiếu mục tiêu. |
 | ![Chuỗi ngân hàng](docs/screens/eq-chn.jpg) **EQ MBB CHN: dòng tiền đi qua một ngân hàng.** Nguồn vốn, NIM, chất lượng tài sản, vốn, đường đi từ thu nhập lãi đến lợi nhuận và lịch sử định giá, trong một module dành riêng cho ngân hàng. | ![Bản đồ quan hệ](docs/screens/eq-rel.jpg) **EQ MBB REL: mã nào đi cùng mã nào.** Quan hệ sở hữu, cùng tập đoàn, cổ đông chung và chuỗi cung ứng vẽ thành đồ thị, kèm mức lan truyền đo được "khi có tin" với từng mã liên quan. |
-| **PORT DEC: mỗi quyết định là một tập phương án có định giá.** Mọi phương án (giữ tiền, mua, chờ, chốt bớt, đổi mã) đều có EV, kịch bản căng thẳng và xác suất khớp lệnh. Sau đó là hồ sơ: phương án đã chọn so với phương án tốt nhất của mô hình, mức hối tiếc và độ chuẩn của xác suất. | **ASK: hỏi gì, trợ lý trả lời kèm cách làm** ([bốn cuộc trò chuyện thật](#hỏi-desk-bốn-cuộc-trò-chuyện-thật)). Hỏi bằng tiếng Việt hoặc tiếng Anh. Câu trả lời lấy từ cùng nguồn với các màn hình, có widget trực tiếp ngay trong câu trả lời, và tách riêng dữ kiện, quan điểm của desk và nhận định của trợ lý. |
+| **PORT DEC: mỗi quyết định là một tập phương án có định giá.** Mọi phương án (giữ tiền, mua, chờ, chốt bớt, đổi mã) đều có EV, kịch bản căng thẳng và xác suất khớp lệnh. Sau đó là hồ sơ: phương án đã chọn so với phương án tốt nhất của mô hình, mức hối tiếc và độ chuẩn của xác suất. | **ASK: hỏi gì, trợ lý trả lời kèm cách làm** ([sáu cuộc trò chuyện thật](#hỏi-desk-sáu-cuộc-trò-chuyện-thật)). Hỏi bằng tiếng Việt hoặc tiếng Anh. Câu trả lời lấy từ cùng nguồn với các màn hình, có widget trực tiếp ngay trong câu trả lời, và tách riêng dữ kiện, quan điểm của desk và nhận định của trợ lý. |
 
 **[Xem tất cả các khu vực kèm ảnh → docs/vi/FEATURES.md](docs/vi/FEATURES.md)**
 
@@ -125,99 +125,166 @@ những nguồn chỉ-đọc mà các màn hình đang dùng, và có thể:
 - tìm tin trên web, để riêng khỏi số liệu của desk;
 - lưu lại cuộc trò chuyện và biến các widget trong đó thành **báo cáo**.
 
-### Hỏi desk: bốn cuộc trò chuyện thật
+### Hỏi desk: sáu cuộc trò chuyện thật
 
-Trích nguyên văn (rút gọn) từ phiên làm việc thật với trợ lý `/ask` ngày 17/12/2026. Mỗi câu trả lời đi theo cùng
-một khuôn: **kết luận trước**, số liệu kèm lệnh nguồn và ngày, **quan điểm của desk** tách khỏi **cách trợ lý đọc**,
-rồi **điều gì sẽ làm đổi ý** và **ai hành động**. Trợ lý chỉ đọc: không đặt lệnh, không sửa nghiên cứu.
+Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: vĩ mô, giả định,
+lịch sử, chuỗi nhân quả, ngành, doanh nghiệp. Câu trả lời nào cũng đi theo một khuôn: **kết luận trước**, số liệu kèm
+lệnh nguồn và ngày, **tần suất lịch sử trước câu chuyện**, **quan điểm của desk** tách khỏi **nhận định của trợ lý**,
+rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ ra chỗ số liệu của desk còn vênh nhau.
 
 <details open>
-<summary><b>💬 "Phân tích ngành may mặc"</b></summary>
+<summary><b>🌊 Vĩ mô · "Tiền trong hệ thống đang tắc ở đâu?"</b></summary>
+
+> **Kết luận:** hệ thống có tiền nhưng tiền không chảy vào cổ phiếu. Ngoại tệ vẫn vào ròng, NHNN đang nới, tiền gửi
+> tăng. Chỗ tắc là cửa từ tiết kiệm sang chứng khoán: giá trị giao dịch HOSE 60 phiên thấp hơn cùng kỳ 45,3%. Phía
+> ngoài còn một lực ép: đồng đô la mạnh làm vốn ngoại rút khỏi các thị trường mới nổi.
+>
+> | # | Mắt xích | Số liệu | Trạng thái |
+> |---|---|---|---|
+> | 1 | Thế giới | DXY +6,3% 3 tháng; US 10y 4,90% (p95); EEM −16,5% | **rút ra** |
+> | 2 | Cửa ngoại tệ | Dự trữ +3,1 tỷ USD trong 4 quý; FDI ròng +22,4 tỷ; gián tiếp −6,2 tỷ | chảy, nhưng mỏng |
+> | 3 | NHNN và tỷ giá | Chỉ số điều kiện +0,28 (p84); OMO bơm ròng 101.200 tỷ tháng 11 | **chảy** (đang nới) |
+> | 4 | Ngân hàng | Cho vay +17,0%; **chi phí vốn 5,21% (p100, +1,12 điểm trong 4 quý)** | **rò rỉ** |
+> | 5 | Người tiết kiệm | Tiền vào tiền gửi 12 tháng, vàng SJC, USD; cổ phiếu "rẻ nhưng vẫn mất tiền" | **không dịch chuyển** |
+> | 6 | Môi giới và margin | Margin 260,9 nghìn tỷ (p97); tiền khách hàng / margin 0,191, dưới ngưỡng mong manh 0,20 | vay nhiều, ít tiền mặt |
+> | 7 | Thị trường | Khối ngoại bán ròng 20 phiên −13.729 tỷ; độ rộng p4; VNINDEX dưới MA200 6,7% | **tắc** |
+>
+> **Nhận định của tôi:** hai công cụ của desk đặt điểm tắc ở hai chỗ ("thế giới" và "cửa vào cổ phiếu") nhưng không
+> mâu thuẫn, vì chúng đo hai lớp. Mắt xích đáng theo dõi nhất là **chi phí vốn ngân hàng ở p100**, vì nó nối hai lớp:
+> vốn đắt thì lãi tiền gửi đủ hấp dẫn để giữ tiền ở ngân hàng, và margin vay đắt khi tiền mặt của nhà đầu tư đã mỏng.
+> Nếu có cú sốc, kịch bản gỡ đòn bẩy dễ xảy ra hơn kịch bản tiền trong nước quay lại.
+>
+> **Điều gì sẽ khơi thông:** chi phí vốn ngân hàng quay đầu giảm (lịch sử: VNINDEX 6 tháng sau +11,8% so với +3,0%);
+> lãi tiền gửi 12 tháng giảm hơn 25bp trong 6 tháng; DXY giảm 3% và khối ngoại chuyển sang giai đoạn đảo chiều; các
+> mốc có ngày: chỉ tiêu tín dụng 2027 (15/1), điều trần thuế Mỹ (25/1), FTSE nâng hạng (20/3).
+>
+> **Cần kiểm tra:** CPI lệch giữa các nguồn của desk (4,4% và 5,1%); đề nghị ghi một việc kiểm tra cho research.
+</details>
+
+<details>
+<summary><b>🏦 Giả định · "Nếu Fed cắt 50bp vào tháng 1 thì chứng khoán Việt Nam phản ứng thế nào?"</b></summary>
+
+> **Kết luận:** theo lịch sử của desk, giai đoạn Fed cắt lãi suất lại là giai đoạn xấu với VNINDEX, vì Fed thường cắt
+> mạnh khi có khủng hoảng. Một cú cắt 50bp ngay sau lần **tăng** 25bp hôm 9/12 gần như chỉ xảy ra khi Fed thấy một cú
+> sốc. Ngành nào hưởng lợi phụ thuộc vào việc NHNN có nới theo hay không, chứ không phải bản thân Fed.
+>
+> | Chế độ lãi suất Mỹ | Số tháng | VNINDEX/năm | t |
+> |---|---|---|---|
+> | Mỹ đang cắt | 38 | −16,7% | −0,8 |
+> | Mỹ đang tăng | 27 | −15,0% | −1,2 |
+> | Mỹ giữ ở mức cao (hiện nay) | 49 | +16,7% | 1,7 |
+> | VN nới và Mỹ giữ | 63 | +25,6% | |
+>
+> Kết luận của nghiên cứu: VN yếu khi Fed **đang thay đổi** lãi suất, dù tăng hay giảm. Khi cả VN và Mỹ cùng nới, thép
+> dẫn đầu +3,0%/tháng (t 4,2) và xây dựng +1,9%/tháng, nhưng ô này chỉ có 12 tháng. Chứng khoán là "beta, không phải
+> alpha": khuếch đại thị trường theo cả hai chiều.
+>
+> **Cơ chế:** Fed cắt → USD yếu → bớt áp lực tỷ giá → NHNN có thêm room → chi phí vốn ngân hàng giảm → cổ phiếu. Bằng
+> chứng: khi chi phí vốn giảm 2 quý liền, VNINDEX 6 tháng sau +10,2% (n 13) so với +3,75%.
+>
+> **Nhận định của tôi:** cần tách hai kịch bản. Cắt vì một cú sốc (như 2008, 3/2020) thì VN nhiều khả năng giảm trước,
+> chứng khoán và xây dựng bị đánh mạnh nhất. Cắt "bảo hiểm" khi Mỹ không khủng hoảng thì kênh tỷ giá → NHNN → chi phí
+> vốn chiếm ưu thế. Desk không có số đo xác suất cho hai kịch bản, nên tôi không gán xác suất.
+>
+> **Chỗ còn thiếu:** desk chưa có bảng VNINDEX theo từng lần Fed cắt 50bp (2001, 2007, 2008, 2020, 2024); đề nghị ghi
+> thành một nghiên cứu mới.
+</details>
+
+<details>
+<summary><b>📉 Lịch sử · "VNINDEX đang giảm 15% từ đỉnh. Những lần trước thế nào, lần này giống đợt nào?"</b></summary>
+
+> **Kết luận:** đợt này đã chạm −15,5% ngày 26/11. Trong 18 lần VN chạm −15%, **61% đi tiếp xuống −20%**, độ sâu cuối
+> có trung vị −23,3%. Nhưng lợi nhuận 6 tháng sau lần đầu chạm −15% vẫn có trung vị **+8,5%**. Đợt này giống pha giữa
+> **2018 và 2015–16** (cú sốc bên ngoài, rủi ro toàn cầu) hơn là 2022.
+>
+> | Sau lần đầu chạm −15% | Trung vị | Tỷ lệ tăng | p10 | p90 |
+> |---|---|---|---|---|
+> | 3 tháng | +1,2% | 56% | −10,1% | +17,6% |
+> | 6 tháng | +8,5% | 61% | −13,8% | +16,2% |
+> | 12 tháng | +5,8% | 59% | −47,3% | +51,1% |
+>
+> | Yếu tố | Bây giờ | Giống đợt nào |
+> |---|---|---|
+> | Toàn cầu | SPX −8% 1 tháng, VIX 24, DXY +5,8% | 2018 |
+> | Hàng hoá, Trung Quốc | Dầu −24,9%, đồng −19,2%, HSI −11% | 2015–16 |
+> | Nguồn vốn ngân hàng | Chi phí vốn 5,21%, cao nhất trong mẫu | phần nào 2022 |
+> | Tỷ giá, lạm phát | USDVND +0,3%, CPI 3,14% dưới trần | **khác** 2008, 2011, 2022 |
+> | Định giá | P/E 10,4 | **khác** đỉnh 2018 |
+>
+> **Nhận định của tôi:** những đợt kết thúc ở −30% đến −40% (2008, 2011, 2022) đều cần một cú kích hoạt trong nước:
+> NHNN siết để chống lạm phát hoặc giữ tỷ giá, hoặc một làn sóng xử lý vi phạm. Hiện chưa có cú nào. Điểm giống 2022
+> đáng lo nhất là chi phí vốn tăng và margin trên vốn hoá cao (p91). Mua đúng đáy thì 3 tháng sau luôn tăng (24/24 lần),
+> nhưng đáy chỉ biết khi nhìn lại; chỉ các dòng "lần đầu chạm" là mua được thật.
+>
+> **Điều gì sẽ đổi nhận định:** USDVND tăng quá 1,5% trong 3 tháng (thành kiểu 2022); chạm −20% (sau 5 đợt như vậy,
+> VNINDEX 12 tháng tăng ở 91% số tháng, vì có biện pháp hỗ trợ khi CPI còn dưới trần); một đáy mới dưới đáy 26/11.
+</details>
+
+<details>
+<summary><b>🛢️ Chuỗi nhân quả · "Giá dầu đi qua những mắt xích nào để tới chứng khoán? Mắt xích nào có thật?"</b></summary>
+
+> **Tóm lại:** desk đã đo chuỗi dầu → CPI → NHNN → VNINDEX trên dữ liệu 2007–2026. Hai mắt xích vĩ mô có thật. Mắt xích
+> tới chứng khoán chỉ là lực kéo chậm và rộng, mạnh giai đoạn 2007–16 và yếu hẳn từ 2017. Biên lợi nhuận doanh nghiệp
+> và cược theo ngành sau cú sốc thì **không** có bằng chứng.
+>
+> | Mắt xích | Kết quả | Kết luận |
+> |---|---|---|
+> | Dầu → CPI | +0,34, t 2,9; cả hai nửa mẫu dương | **có thật** |
+> | Dầu → lãi suất NHNN | +0,32, t 2,9 | **có thật**, trừ năm 2026 |
+> | Dầu → VNINDEX 6 tháng | −0,35, t −3,0; nhưng từ 2017 chỉ −0,18 | qua ngưỡng, **yếu dần** |
+> | Dầu → biên gộp doanh nghiệp niêm yết | t 0,6 | **không**: bên dùng dầu lỗ, bên sản xuất lãi, bù nhau |
+> | Ngành sau cú sốc | dầu khí −4,3 điểm (t −1,1), còn lại ≈ 0 | **không**: khi cú sốc lộ rõ, giá đã phản ánh |
+>
+> **Năm 2026 là phép thử thật:** WTI từ 62 lên 101 trong tháng 3, CPI lên 5,6% tháng 6, nhưng NHNN **giữ nguyên 4,5%**,
+> trái với mắt xích thứ hai, vì chính phủ ưu tiên mục tiêu GDP 10%.
+>
+> **Nhận định của tôi:** ở Việt Nam, dầu tới chứng khoán chủ yếu qua phản ứng chính sách. Điều đáng theo dõi là CPI có
+> vượt trần 4,5% hay không, quan trọng hơn mức tăng của bản thân giá dầu. CPI vượt trần cùng lúc tỷ giá chịu áp lực
+> mới là kịch bản xấu thật sự. Desk chưa có kịch bản stress dầu 130 USD hay lạm phát đình trệ; việc này đã nằm trong
+> hàng đợi của research.
+</details>
+
+<details>
+<summary><b>🧵 Ngành và chính sách · "Phân tích ngành may mặc"</b></summary>
 
 > **Kết luận:** ngành rẻ nhưng chưa có cổ phiếu đáng mua. Cả nhóm giao dịch ở đáy định giá 5 năm, TNG và VGT vẫn tăng
-> lãi 34–59%, nhưng chưa mã nào qua được sàng lọc của desk. Câu hỏi quyết định là thuế Mỹ: 20% hay 35%, phiên điều
-> trần ngày 25/1/2027.
+> lãi 34–59%, nhưng chưa mã nào qua được sàng lọc của desk. Câu hỏi quyết định là thuế Mỹ: 20% hay 35%, phiên điều trần
+> ngày 25/1/2027.
 >
 > | Mã | P/E (trung vị 5 năm) | Lãi 12 tháng | Nợ ròng/VCSH | Kết luận của desk |
 > |---|---|---|---|---|
 > | TNG | 4,5 (7,4) | +34% | 1,74 | **PASS**: nợ cao, dòng tiền/lãi chỉ ~14% |
 > | MSH | 5,2 (8,4) | +6% | tiền mặt ròng | **WATCH**: chờ dòng tiền và mức thuế |
-> | VGT | 4,6 (13,1) | +59% | 0,08 | **WATCH**: 58% lợi nhuận trước thuế đến từ liên kết và tài chính |
-> | TCM | 7,9 (17,5) | −28% | tiền mặt ròng | **PASS**: lãi đang giảm |
+> | VGT | 4,6 (13,1) | +59% | 0,08 | **WATCH**: 58% lợi nhuận trước thuế từ liên kết và tài chính |
 >
-> **Quan điểm của desk:** xác suất 65% thuế cuối cùng ≤20%; khi đó nhóm được kỳ vọng hơn VNINDEX ≥3% từ 25/1 đến 31/3,
-> nếu 35% thì kém ≥8%. Khoảng một nửa rủi ro 35% đã nằm trong giá. Đây là ước tính, sẽ được chấm điểm ngày 31/3/2027.
-> Bài học 2025: nhóm giảm 16–20% trong 20 phiên khi có tin thuế, rồi được định giá lại khi báo cáo ra, không phải khi có tin.
+> **Quan điểm của desk:** xác suất 65% thuế cuối cùng ≤ 20%; khi đó nhóm được kỳ vọng hơn VNINDEX ≥ 3% từ 25/1 đến
+> 31/3, nếu 35% thì kém ≥ 8%. Ước tính một nửa rủi ro 35% đã nằm trong giá; sẽ được chấm điểm ngày 31/3/2027.
 >
-> **Cách tôi đọc** (không phải quan điểm của desk): ngành không thiếu độ rẻ mà thiếu một cổ phiếu sạch. TNG có tăng trưởng
-> nhưng sống bằng nợ; MSH sạch nhưng lãi đi ngang và phụ thuộc Mỹ nhiều nhất, nên nếu thuế ra 20% thì MSH "ăn" việc gỡ
-> rủi ro thuần nhất; VGT rẻ nhưng lãi không đến từ may mặc. Cơ hội ở đây là một sự kiện có ngày, không phải một vị thế
-> mua để nắm giữ.
+> **Nhận định của tôi:** ngành không thiếu độ rẻ mà thiếu một cổ phiếu sạch. Cơ hội ở đây là một sự kiện có ngày,
+> không phải một vị thế để nắm giữ. Bài học 2025: nhóm giảm 16–20% khi có tin thuế, rồi được định giá lại khi báo cáo
+> quý ra, không phải khi có tin.
 </details>
 
 <details>
-<summary><b>💬 "Ngành bất động sản có triển vọng không?"</b></summary>
+<summary><b>🏛️ Doanh nghiệp · "So sánh TCB và MBB"</b></summary>
 
-> Desk đang **underweight** bất động sản và không có cổ phiếu nào đủ điều kiện mua. Yếu tố dài hạn có thật (luật mới
-> 2024, tín dụng vẫn chảy vào ngành), nhưng cả ba điều kiện đổi quan điểm đều chưa xảy ra: lãi vay mua nhà giảm, dự án
-> được duyệt kéo bán hàng tăng, và chu kỳ Trung Quốc đi lên.
->
-> | Chỉ số | Giá trị |
-> |---|---|
-> | Rổ ngành so với VNINDEX | 12 tháng −15,6% |
-> | Tăng trưởng lợi nhuận 12 tháng (trung vị) | +121%, chủ yếu từ bán buôn dự án một lần |
-> | Nợ của doanh nghiệp BĐS niêm yết | 654 nghìn tỷ, 33,5% nợ phi tài chính; +23,1%/năm so với +16,8% ở sản xuất |
->
-> - **Lãi đang ở đỉnh và không lặp lại.** VHM lãi 98,9 nghìn tỷ nhờ bán buôn, trung bình 2020–25 chỉ khoảng 34 nghìn tỷ.
-> - **Bức tường đáo hạn trái phiếu 2027** (NVL, NLG, PDR): đã bị trừng phạt giá, đang đứng yên, chưa lan rộng.
->
-> **Cách tôi đọc:** cổ phiếu bất động sản VN thường tăng mạnh khi tiền vốn rẻ đi, không phải khi lợi nhuận kỷ lục, mà lúc
-> này tiền đang đắt lên. Cơ hội lớn có thể đến ở phía "đuôi": nếu bức tường trái phiếu gây bán tháo, đó mới là chỗ tìm.
->
-> **Điều sẽ làm đổi quan điểm:** định hướng tín dụng 2027 của NHNN (cuối tháng 1), báo cáo quý 4 (bán lẻ và dòng tiền
-> kinh doanh), lãi vay mua nhà quay đầu giảm.
-</details>
-
-<details>
-<summary><b>💬 "So sánh TCB và MBB"</b></summary>
-
-> Desk nghiêng về **MBB hơn TCB**, nhưng chưa mua mã nào: MBB có thesis mở với vùng mua 14.500–16.500 (giá đang
-> 18.050), TCB mới ở mức WATCH với mốc xem lại 18.500 (giá 20.400).
+> Desk nghiêng về **MBB hơn TCB**, nhưng chưa mua mã nào: MBB có thesis mở với vùng mua 14.500–16.500 (giá đang 18.050),
+> TCB mới ở mức WATCH với mốc xem lại 18.500 (giá 20.400).
 >
 > | | TCB | MBB |
 > |---|---|---|
 > | P/E (trung vị 5 năm) | 7,6 (8,3)\* | 5,7 (6,1) |
 > | ROE | 15,2% | 21,2% |
-> | Tăng trưởng EPS giá đang ngụ ý | +10,4%/năm | +11,4%/năm |
 > | Beta / biến động 1 năm | 1,02 / 30% | 0,75 / 24% |
 >
 > \*Hub TCB ghi rằng lệnh `company` từng dùng số cổ phiếu trước đợt thưởng 50%; P/E thực khoảng 7,8.
 >
-> **MBB:** vốn rẻ nhất nhóm tư nhân lớn (NIM 3,9%, CASA 34%), nhưng bao phủ nợ xấu chỉ 85% và giảm 9 điểm từ đầu năm,
-> giấy tờ có giá tăng 29,5% trong quý khi tiền gửi chỉ +3,1%. Kill line: bao phủ < 80%, NIM < 3,5%.
-> **TCB:** vốn dày nhất nhóm (VCSH/tổng tài sản 15%), nhưng tăng trưởng dựa vào hệ sinh thái bất động sản.
->
-> **Cách tôi đọc:** hai ngân hàng khác nhau ở loại rủi ro, không phải ở mức rủi ro. MBB lãi cao, vốn rẻ nhưng dự phòng
-> mỏng; TCB đệm vốn dày nhưng gắn với chu kỳ bất động sản, đúng ngành desk đang underweight.
+> **Nhận định của tôi:** hai ngân hàng khác nhau ở *loại* rủi ro, không ở *mức* rủi ro. MBB lãi cao, vốn rẻ (NIM 3,9%,
+> CASA 34%) nhưng dự phòng mỏng: bao phủ nợ xấu 85% và đang giảm. TCB đệm vốn dày nhất nhóm nhưng gắn với chu kỳ bất
+> động sản, đúng ngành desk đang underweight.
 >
 > **Một điểm cần sửa trong dữ liệu:** hub MBB vẫn ghi kết luận cũ ngày 7/12, trong khi deal đã được định giá lại 8 lần.
 > *Ghi việc sửa vào inbox cho research nhé?* → "Có" → đã ghi, kèm đề xuất tự động so kết luận trên hub với thesis.
-</details>
-
-<details>
-<summary><b>💬 "Phân tích FRT"</b></summary>
-
-> **WATCH, không mở thesis.** Giá 152.500 gần như đã phản ánh đủ giá trị.
->
-> - FRT thực chất là công ty mẹ nắm ~76% Long Châu; Long Châu đóng góp 90–97% lợi nhuận, FPT Shop gần hoà vốn.
-> - Lợi thế của Long Châu: 2.741 nhà thuốc, ~16% thị phần, và doanh thu mỗi nhà thuốc vẫn tăng dù chuỗi mở thêm ~20%
->   mỗi năm, ngược với MWG/BHX nơi doanh thu mỗi cửa hàng giảm khi mở nhanh.
-> - Rủi ro: biên lãi 2026 tăng một phần nhờ hàng mua trước, tài trợ bằng 14,2 nghìn tỷ nợ vay ngắn hạn.
-> - Định giá từng phần 153.000–189.000 (đã chiết khấu 20% công ty mẹ). EV 1 năm chỉ +0,7%, thấp hơn mức cần 8%
->   (tiền gửi 5% + hurdle 3%). Xác suất lỗ 40%, kịch bản xấu −53%.
->
-> **Điều làm đổi kết luận:** giá ≤135.000 trong một đợt cả thị trường giảm; báo cáo quý 4 cho biên EBITDA Long Châu
-> ≥6,5% với tồn kho dưới 100 ngày; Long Châu nộp hồ sơ IPO. Red team đề nghị sửa (AMEND) nhưng giữ kết luận không mua.
 </details>
 
 ### Dùng với Claude Code, Codex hay DeepSeek
