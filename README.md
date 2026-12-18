@@ -1,17 +1,65 @@
-<div align="center">
-<p align="center"><b>🇻🇳 Tiếng Việt</b> · <a href="README.en.md">🇬🇧 English</a></p>
+<h1 align="center">VN Desk terminal</h1>
 
-![VN Desk terminal: terminal nghiên cứu cho thị trường Việt Nam](docs/banner/terminal.vi.png)
+<p align="center">
+  <strong>Terminal nghiên cứu chứng khoán Việt Nam theo kiểu Bloomberg, phía sau là một desk đầu tư AI do Claude vận hành mỗi ngày: giống <a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a>, nhưng chạy liên tục nhiều tháng trên một danh mục giấy có chấm điểm, thay vì từng lệnh một.</strong><br/>
+  Vĩ mô, NHNN và tỷ giá, thanh khoản và dòng tiền, ngành, hồ sơ doanh nghiệp, hàng hóa và vàng, cùng một trợ lý phân tích AI dẫn nguồn mọi con số. VNINDEX · HOSE · HNX · phái sinh VN30.
+</p>
 
-# VND · VN Desk terminal
+<p align="center"><strong>🇻🇳 Tiếng Việt</strong> &bull; <strong><a href="README.en.md">🇬🇧 English</a></strong></p>
 
-**Terminal nghiên cứu mã nguồn mở cho chứng khoán Việt Nam, do một desk đầu tư AI chạy trên Claude vận hành.**<br>
-Vĩ mô, NHNN và tỷ giá, thanh khoản và dòng tiền, ngành, hồ sơ doanh nghiệp, hàng hóa và vàng, cùng một trợ lý
-phân tích AI trả lời có dẫn nguồn. VNINDEX · HOSE · HNX · phái sinh VN30. Chỉ đọc, giao dịch giấy.
+<p align="center">
+  <a href="https://github.com/minhlucvan/vn-desk-terminal/stargazers"><img src="https://img.shields.io/github/stars/minhlucvan/vn-desk-terminal?style=flat-square" alt="GitHub stars" /></a>
+  <img src="https://img.shields.io/github/last-commit/minhlucvan/vn-desk-terminal?style=flat-square" alt="Last commit" />
+  <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
+  <img src="https://img.shields.io/badge/AI-Claude%20·%20MCP-d97757?style=flat-square" alt="Claude and MCP" />
+  <img src="https://img.shields.io/badge/read--only-paper%20trading-2ea44f?style=flat-square" alt="Read-only, paper trading" />
+</p>
 
-</div>
+<p align="center"><img src="docs/banner/terminal.vi.png" alt="VN Desk terminal: terminal nghiên cứu chứng khoán Việt Nam (VNINDEX, HOSE, HNX) có trợ lý phân tích AI, vĩ mô, thanh khoản, ngành và doanh nghiệp" width="100%" /></p>
 
----
+Bạn hỏi về thị trường Việt Nam (*dòng tiền đang tắc ở đâu? đọc BCTC quý 3 của MWG. nếu Fed tăng lãi suất thì sao?*) và
+nhận câu trả lời rút từ hơn 80 nguồn dữ liệu, cạnh các màn hình hiển thị cùng dữ liệu đó, con số nào cũng kèm nguồn và
+ngày. Dành cho nhà đầu tư, chuyên viên phân tích và người quản lý danh mục muốn thấy lập luận đằng sau một nhận định,
+không phải một mã "phím hàng".
+
+- **Làm cho Việt Nam.** Chính sách NHNN và tỷ giá, vốn và tín dụng ngân hàng, margin, dòng tiền và room khối ngoại,
+  công bố thông tin tiếng Việt được đọc và OCR, lịch chính sách; bằng tiếng Việt và tiếng Anh.
+- **Con số nào cũng có chứng từ.** Mỗi widget ghi nguồn và ngày dữ liệu; số do thư viện đã kiểm thử tính, và mỗi chỉ
+  số được đặt cạnh lịch sử của chính nó từ 2007.
+- **Một desk AI tự chấm điểm.** Claude nghiên cứu, định giá deal theo giá trị kỳ vọng, quyết định trên giấy, ghi mỗi
+  nhận định kèm xác suất rồi chấm lại sau. Phương pháp công khai: [desk](desk/README.md).
+- **Chỉ đọc, chạy trên máy bạn.** Không có nút mua bán, endpoint hay công cụ AI nào đặt lệnh. Đây là công cụ hỗ trợ
+  nghiên cứu, không phải khuyến nghị đầu tư.
+
+<p align="center">
+  <a href="#xem-nó-chạy">Xem nó chạy</a> · <a href="#dành-cho-ai">Dành cho ai</a> · <a href="#-do-claude-vận-hành">Desk</a> · <a href="#hỏi-desk-chín-cuộc-trò-chuyện-thật">Hỏi desk</a> · <a href="#chạy-thử">Chạy thử</a> · <a href="#câu-hỏi-thường-gặp">Hỏi đáp</a> · <a href="docs/vi/CATALOG.md">Danh mục</a>
+</p>
+
+## Xem nó chạy
+
+<p align="center"><img src="docs/banner/tour.vi.gif" alt="Một vòng VN Desk terminal: toàn cảnh thị trường, bản đồ thanh khoản, quan điểm thị trường, tài chính doanh nghiệp, bản đồ quan hệ, kênh tài sản và trợ lý phân tích AI" width="100%" /></p>
+
+### Một lần chạy thật
+
+Hỏi bằng ngôn ngữ thường. Đây là một câu, đã rút gọn (bản đầy đủ ở [bên dưới](#hỏi-desk-chín-cuộc-trò-chuyện-thật)):
+
+```
+Bạn:  Đọc BCTC quý 3/2026 của MWG như một chuyên viên phân tích dày dạn: chất lượng lợi nhuận,
+      dấu hiệu làm đẹp số liệu, bảng cân đối, giá đang hàm ý gì, ba câu hỏi cho ban lãnh đạo.
+
+Kết luận: lãi quý 3 là thật nhưng chưa thành tiền. Dòng tiền kinh doanh −531 tỷ, lãi ròng 3.521 tỷ.
+  CFO / lãi ròng 12 tháng   0,22    cờ: dưới 70%
+  Số ngày tồn kho           75,5    tăng từ 73,0; phải thu không phình
+  Beneish M-score          −1,20    RED, cờ cần kiểm tra, chưa phải bằng chứng
+  P/E và P/CF (phân vị 5 năm)  0% / 89%
+
+Giá đang hàm ý:     EPS +4,1%/năm với P/E thoát 12 → thị trường coi biên 2026 là bền vững.
+Điều đã thay đổi:   WATCH ngày 8/12 → đóng deal trước khi mua sau phản biện red team ngày 15/12.
+Hỏi ban lãnh đạo:   Vì sao CFO âm trong quý lãi kỷ lục? Tồn kho dồn ở chuỗi nào?
+Đổi ý nếu:          BCTC quý 4 có CFO / lãi ròng > 0,6 và biên ròng > 5% sau VAT 10%.
+
+Nguồn: invest cashflow · invest company · invest risk stocks · BCTC quý 3 MWG (OCR) · CafeF
+```
 
 ## Dành cho ai
 
@@ -50,6 +98,9 @@ Terminal làm việc như một chuyên viên phân tích luôn cho bạn xem c�
   trường Việt Nam, không phải cao theo một quy tắc chung chung.
 - **Số liệu đo được và quan điểm được tách riêng.** Mỗi nghiên cứu ghi rõ kết luận ("đứng vững", "không được xác
   nhận", "mới thăm dò"), còn quan điểm của desk luôn được ghi rõ là quan điểm.
+
+**Không hợp với bạn nếu** bạn cần tín hiệu mua bán, giá mục tiêu hay một bot tự giao dịch: ở đây không có những thứ
+đó, và đó là chủ ý. Terminal cũng cần dữ liệu của một desk phía sau; Claude Code có thể dựng desk từ [hợp đồng dữ liệu](docs/DATA_CONTRACT.md).
 
 ## Tám màn hình tiêu biểu
 
@@ -527,6 +578,12 @@ trị kỳ vọng thế nào, ghi mỗi quyết định kèm xác suất rồi t
 **Cần gì để chạy?**
 Python 3 với `uv` cho máy chủ FastAPI và Node.js cho ứng dụng web React; xem [Chạy thử](#chạy-thử). Terminal đọc dữ
 liệu của desk qua một [hợp đồng dữ liệu](docs/DATA_CONTRACT.md) đã công bố, và Claude Code có thể dựng một desk từ đó.
+
+**Khác gì TradingAgents hay OpenAlpha?**
+[TradingAgents](https://github.com/TauricResearch/TradingAgents) là khung nghiên cứu, trong đó các agent LLM tranh luận về
+một lệnh; [OpenAlpha](https://github.com/alex2loop/openalpha) là trợ lý bạn cài về máy, đưa ra điểm mua, điểm cắt lỗ và
+khối lượng. VN Desk terminal là terminal nghiên cứu chỉ đọc, đặt trên một desk chạy liên tục trên thị trường Việt Nam:
+nó cho thấy bức tranh từ vĩ mô đến doanh nghiệp kèm nguồn, cùng hồ sơ chấm điểm của desk, và không đưa kế hoạch giao dịch.
 
 **Đây có phải khuyến nghị đầu tư không?**
 Không. Đây là công cụ nghiên cứu, hiển thị một danh mục mô phỏng.

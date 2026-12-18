@@ -1,17 +1,64 @@
-<div align="center">
-<p align="center"><a href="README.md">🇻🇳 Tiếng Việt</a> · <b>🇬🇧 English</b></p>
+<h1 align="center">VN Desk terminal</h1>
 
-![VN Desk terminal: the research terminal for Vietnam's market](docs/banner/terminal.en.png)
+<p align="center">
+  <strong>A Bloomberg-style research terminal for Vietnam's stock market, with an AI investment desk behind it that Claude runs every day: like <a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a>, but running for months on a graded paper book instead of one trade at a time.</strong><br/>
+  Macro, the SBV and the dong, liquidity and money flow, sectors, company dossiers, commodities and gold, and an AI analyst that cites every number. VNINDEX · HOSE · HNX · VN30 futures.
+</p>
 
-# VND · VN Desk terminal
+<p align="center"><strong>🇬🇧 English</strong> &bull; <strong><a href="README.md">🇻🇳 Tiếng Việt</a></strong></p>
 
-**An open-source research terminal for Vietnam's stock market, run by an AI investment desk on Claude.**<br>
-Macro, the SBV and the dong, liquidity and money flow, sectors, company dossiers, commodities and gold, and an AI
-analyst that answers with sources. VNINDEX · HOSE · HNX · VN30 futures. Read-only, paper trading.
+<p align="center">
+  <a href="https://github.com/minhlucvan/vn-desk-terminal/stargazers"><img src="https://img.shields.io/github/stars/minhlucvan/vn-desk-terminal?style=flat-square" alt="GitHub stars" /></a>
+  <img src="https://img.shields.io/github/last-commit/minhlucvan/vn-desk-terminal?style=flat-square" alt="Last commit" />
+  <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
+  <img src="https://img.shields.io/badge/AI-Claude%20·%20MCP-d97757?style=flat-square" alt="Claude and MCP" />
+  <img src="https://img.shields.io/badge/read--only-paper%20trading-2ea44f?style=flat-square" alt="Read-only, paper trading" />
+</p>
 
-</div>
+<p align="center"><img src="docs/banner/terminal.en.png" alt="VN Desk terminal: an AI research terminal for Vietnam's stock market (VNINDEX, HOSE, HNX), with macro, liquidity, sectors, companies and an AI analyst" width="100%" /></p>
 
----
+You ask about Vietnam's market (*where is the money stopping? read MWG's Q3 statements. what if the Fed hikes?*) and
+get an answer drawn from 80+ data sources, next to screens that show the same data, every number with its source and
+date. It is for investors, analysts and portfolio managers who want the reasoning behind a view, not a ticker tip.
+
+- **Built for Vietnam.** SBV policy and the dong, bank funding and credit, margin, foreign flow and ownership room,
+  company filings in Vietnamese read and OCR'd, the policy calendar; in Vietnamese and English.
+- **Receipts on every number.** Each widget names its source and as-of date; numbers come from tested libraries, and
+  each reading is set against its own history since 2007.
+- **An AI desk that grades itself.** Claude researches, prices deals by expected value, decides on paper, records each
+  call with its odds and grades it later. The method is public: [the desk](desk/README.en.md).
+- **Read-only, on your machine.** No buy or sell button, endpoint or AI tool exists. It is a research aid, not
+  investment advice.
+
+<p align="center">
+  <a href="#see-it-in-action">See it in action</a> · <a href="#who-its-for">Who it's for</a> · <a href="#-run-by-claude">The desk</a> · <a href="#a-tour-in-eight-screens">Tour</a> · <a href="#ask-the-desk-nine-real-conversations">Ask the desk</a> · <a href="#run-it">Run it</a> · <a href="#faq">FAQ</a> · <a href="docs/CATALOG.md">Catalog</a>
+</p>
+
+## See it in action
+
+<p align="center"><img src="docs/banner/tour.en.gif" alt="A tour of VN Desk terminal: market overview, liquidity map, house view, a company's financials, relationship map, asset channels and the AI analyst" width="100%" /></p>
+
+### A real run
+
+Ask a question in plain language. Here is one, trimmed (the full answer is [below](#ask-the-desk-nine-real-conversations)):
+
+```
+You:  Read MWG's Q3 2026 financial statements like a seasoned equity analyst: earnings quality,
+      window-dressing flags, balance sheet, what the price implies, three questions for management.
+
+Bottom line: Q3 profit is real but not yet cash. Operating cash flow −531bn vs 3,521bn net profit.
+  CFO / net profit, 12m     0.22    flag: under 70%
+  Inventory days            75.5    up from 73.0; receivables not swelling
+  Beneish M-score          −1.20    RED, a flag to check, not proof
+  P/E vs P/CF (5y pct)     0th / 89th
+
+What the price implies:  EPS +4.1%/yr at an exit P/E of 12 → the 2026 margin is treated as durable.
+What changed:            WATCH on 8 Dec → deal closed before buying after a red-team review on 15 Dec.
+Ask management:          Why was CFO negative in a record-profit quarter? Which chain holds the stock?
+I'd change my mind if:   Q4 CFO / net profit > 0.6 and net margin > 5% after 10% VAT.
+
+Sources: invest cashflow · invest company · invest risk stocks · MWG Q3 BCTC (OCR) · CafeF
+```
 
 ## Who it's for
 
@@ -50,6 +97,9 @@ company → your book**. It reads like an analyst who shows their work:
   not high by a rule of thumb.
 - **Measured and opinion are kept apart.** Studies say whether a link held ("holds", "not supported",
   "exploratory"), and the desk's view is labelled as a view.
+
+**A bad fit if** you want buy and sell signals, price targets or a bot that trades for you: none of that exists here,
+by design. It also needs a desk's data behind it; Claude Code can build one from the [data contract](docs/DATA_CONTRACT.md).
 
 ## A tour in eight screens
 
@@ -527,6 +577,12 @@ value, records each decision with odds and grades itself, and what its skills, s
 **What does it need to run?**
 Python 3 with `uv` for the FastAPI server and Node.js for the React web app; see [Run it](#run-it). It reads a desk's
 data through a published [data contract](docs/DATA_CONTRACT.md), and Claude Code can build a desk from it.
+
+**How is it different from TradingAgents or OpenAlpha?**
+[TradingAgents](https://github.com/TauricResearch/TradingAgents) is a research framework in which LLM agents debate one
+trade; [OpenAlpha](https://github.com/alex2loop/openalpha) is an assistant you install that hands you entry, stop and
+size. VN Desk terminal is a read-only research terminal over a desk that runs continuously on Vietnam's market: it shows
+the picture from macro to company with sources, plus the desk's graded record, and gives no trade plan.
 
 **Is this investment advice?**
 No. It is a research tool showing a simulated portfolio.

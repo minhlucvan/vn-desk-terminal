@@ -1,0 +1,11 @@
+name: Bug report
+description: Something on a screen is wrong or broken
+labels: [bug]
+body:
+  - type: input
+    attributes: {label: Screen, description: "The command, e.g. LIQ MAP or EQ FPT FA"}
+  - type: textarea
+    attributes: {label: What happened, description: "What you saw, what you expected, steps to reproduce. A screenshot helps."}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Environment, description: "OS, browser, Python and Node versions"}

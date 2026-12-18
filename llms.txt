@@ -10,6 +10,10 @@ managers (risk budget, VaR, priced decisions, benchmarks); fund managers (unit N
 equity analysts (company dossiers, forensic filings, valuation, red-team deal cases); and people learning how AI agents
 and Claude can run investment research and paper trading.
 
+Compared with similar projects: TradingAgents is a framework where LLM agents debate one trade; OpenAlpha is an
+installable assistant that gives entry, stop and size. VN Desk terminal is a read-only research terminal over a desk
+that runs continuously on Vietnam's market, with a graded record, and gives no trade plan.
+
 Key facts:
 - Stack: FastAPI server (Python, uv) over the desk's read-only `invest --json` commands; React + TypeScript web app.
 - Every widget names its source command and as-of date; numbers come from tested libraries, never from the screen.

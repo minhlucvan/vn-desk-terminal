@@ -1,0 +1,9 @@
+name: Idea or new screen
+description: A widget, screen, data source or question the terminal should answer
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: {label: The question it answers, description: "What an investor or analyst would learn from it"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Data, description: "Where the data would come from (public sources only)"}
