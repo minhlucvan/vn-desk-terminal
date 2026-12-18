@@ -8,7 +8,6 @@
 <p align="center"><strong>🇬🇧 English</strong> &bull; <strong><a href="README.md">🇻🇳 Tiếng Việt</a></strong></p>
 
 <p align="center">
-  <a href="https://github.com/minhlucvan/vn-desk-terminal/stargazers"><img src="https://img.shields.io/github/stars/minhlucvan/vn-desk-terminal?style=flat-square" alt="GitHub stars" /></a>
   <img src="https://img.shields.io/github/last-commit/minhlucvan/vn-desk-terminal?style=flat-square" alt="Last commit" />
   <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
   <img src="https://img.shields.io/badge/AI-Claude%20·%20MCP-d97757?style=flat-square" alt="Claude and MCP" />
