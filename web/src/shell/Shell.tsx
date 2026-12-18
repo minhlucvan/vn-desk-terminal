@@ -6,7 +6,6 @@ import { useDeskStatus, useSource, useTickers, type Agenda } from '@/data/api'
 import { SetupScreen } from './Setup'
 import { AREA, AREAS, groupWord } from '@/nav/catalog'
 import { setGroup, useGroup } from '@/areas/sec/widgets'
-import { setCommodity, useCommodity } from '@/areas/com/widgets'
 import { parseCommand, targetPath, type Target } from '@/nav/command'
 import { search, type Hit, type Kind } from '@/nav/search'
 import { AREA_WIDGETS } from '@/areas'
@@ -37,7 +36,6 @@ export function Shell({ area, fn, sym, page }: Target & { page?: React.ReactNode
   const go = (t: Target, remember = true) => {
     if (remember) pushRecent(t)
     if (t.group) setGroup(t.group)
-    if (t.com) setCommodity(t.com)
     nav({ to: targetPath(t) })
   }
 
@@ -128,8 +126,7 @@ function CommandLine(props: {
   const [v, setV] = useState('')
   const [msg, setMsg] = useState<{ text: string; bad: boolean } | null>(null)
   const group = useGroup()
-  const com = useCommodity()
-  const current = area === 'EQ' ? `EQ ${sym} ${fn}` : area === 'SEC' && fn !== 'BRD' ? `SEC ${groupWord(group)} ${fn}` : area === 'COM' && fn === 'DES' ? `COM ${com.toUpperCase()}` : `${area} ${fn}`
+  const current = area === 'EQ' ? `EQ ${sym} ${fn}` : area === 'SEC' && fn !== 'BRD' ? `SEC ${groupWord(group)} ${fn}` : `${area} ${fn}`
   return (
     <header className='flex h-11 flex-none items-center gap-3 border-b border-desk-rule px-3'>
       <form
@@ -193,7 +190,7 @@ function LangSwitch() {
 function FunctionBar({ area, fn, sym }: Target) {
   const a = AREA[area]
   return (
-    <div className='flex h-10 flex-none items-center gap-0.5 overflow-hidden border-b border-desk-rule bg-desk-panel px-2.5'>
+    <div className='flex h-10 flex-none items-center gap-0.5 overflow-x-auto overflow-y-hidden border-b border-desk-rule bg-desk-panel px-2.5 [scrollbar-width:none]'>
       {area === 'EQ' && <b className='mr-2 border-r border-desk-rule pr-3 text-[14px] text-sym'>{sym}</b>}
       {a?.fns.map((f) => (
         <Link

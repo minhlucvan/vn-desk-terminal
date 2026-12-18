@@ -1,10 +1,9 @@
 // The command line: `<TICKER> <FN>`, `<AREA> <FN>`, `EQ <TICKER> <FN>` or `SEC <GROUP> <FN>`, then Enter
 // (DESIGN_DASHBOARD_UI.md §3). Pure functions so they can be tested without a browser.
-import { AREA, DEFAULT_TICKER, findCommodity, findGroup, GROUPS, groupWord } from './catalog'
+import { AREA, comTab, DEFAULT_TICKER, findCommodity, findGroup, GROUPS, groupWord } from './catalog'
 
 /** group: a SEC group to select (the SEC screens read it from their shared store). */
-/** com: a commodity to select (the COM screens read it from their shared store). */
-export type Target = { area: string; fn: string; sym?: string; group?: string; com?: string }
+export type Target = { area: string; fn: string; sym?: string; group?: string }
 export type Parsed =
   | { kind: 'go'; target: Target }
   | { kind: 'refuse'; message: string }
@@ -39,17 +38,15 @@ export function parseCommand(input: string, isTicker: (s: string) => boolean): P
     if (c !== undefined || !hasFn('SEC', b))
       return { kind: 'error', message: `Use SEC <GROUP> <FN>, e.g. SEC BANK DES. Groups: ${GROUPS.map(groupWord).join(' ')}.` }
   }
-  if (area === 'COM' && b !== undefined && toks.length <= 3) {
-    const [k, f] = findCommodity(b) && (c === undefined || hasFn('COM', c)) ? [findCommodity(b), c] : c !== undefined && findCommodity(c) && hasFn('COM', b) ? [findCommodity(c), b] : []
-    if (k) return { kind: 'go', target: { area: 'COM', fn: f ?? 'DES', com: k } }
-    if (c !== undefined || !hasFn('COM', b)) return { kind: 'error', message: 'Use COM <COMMODITY>, e.g. COM GOLD or COM OIL.' }
-  }
+  // COM <WORD>: a commodity by any of its words (COM VANG, COM GOLD); the tab codes themselves are functions.
+  if (area === 'COM' && b !== undefined && c === undefined && !hasFn('COM', b) && findCommodity(b))
+    return { kind: 'go', target: { area: 'COM', fn: comTab(findCommodity(b)!) } }
   // A group word alone (not a ticker, not an area): BANK, STEEL DES, PROPERTY RISK.
   const g0 = !area && !ticker && toks.length <= 2 ? findGroup(a) : undefined
   if (g0 && (b === undefined || hasFn('SEC', b))) return { kind: 'go', target: { area: 'SEC', fn: b ?? 'DES', group: g0 } }
   // A commodity word alone (not a ticker, area or group): GOLD, VANG, OIL, DAU.
   const k0 = !area && !ticker && !g0 && toks.length === 1 ? findCommodity(a) : undefined
-  if (k0) return { kind: 'go', target: { area: 'COM', fn: 'DES', com: k0 } }
+  if (k0) return { kind: 'go', target: { area: 'COM', fn: comTab(k0) } }
   if (toks.length > 2) return { kind: 'error', message: `Too many words: "${input.trim()}". Use <TICKER> <FN>, <AREA> <FN>, EQ <TICKER> <FN> or SEC <GROUP> <FN>.` }
 
   if (b === undefined) {
@@ -67,4 +64,4 @@ export function parseCommand(input: string, isTicker: (s: string) => boolean): P
 
 export const targetPath = (t: Target) => (t.area === 'EQ' ? `/EQ/${t.fn}/${t.sym ?? DEFAULT_TICKER}` : `/${t.area}/${t.fn}`)
 export const targetLabel = (t: Target) =>
-  t.area === 'EQ' ? `${t.sym ?? DEFAULT_TICKER} ${t.fn}` : t.group ? `SEC ${groupWord(t.group)} ${t.fn}` : t.com ? `COM ${t.com.toUpperCase()}` : `${t.area} ${t.fn}`
+  t.area === 'EQ' ? `${t.sym ?? DEFAULT_TICKER} ${t.fn}` : t.group ? `SEC ${groupWord(t.group)} ${t.fn}` : `${t.area} ${t.fn}`

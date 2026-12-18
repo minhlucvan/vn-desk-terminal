@@ -3,7 +3,7 @@
 // links that held) and the study the desk froze in research/equity/commodity (GET /api/commodity-study: each link's
 // rank correlation, t and halves, the VN baskets and margins). Gold's VN side: `invest channels board` (liq.channels).
 // Prices: the desk's macro cache (yahoo_*.parquet). Nothing is computed here beyond picking rows.
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useSeries, useSource, type Envelope } from '@/data/api'
@@ -14,36 +14,7 @@ import { cn } from '@/lib/utils'
 import { pct, signClass } from '@/lib/format'
 import { gate, NA } from '../eq2/common'
 import { t } from '@/lib/i18n'
-import { COMMODITIES } from '@/nav/catalog'
-
-// ---------- the selected commodity: localStorage, shared by every COM DES widget; ?c= in the URL sets it.
-const KEY = 'com.key'
-const subs = new Set<() => void>()
-function readKey() {
-  const q = new URLSearchParams(window.location.search).get('c')
-  if (q && COMMODITIES.includes(q)) {
-    localStorage.setItem(KEY, q)
-    return q
-  }
-  const s = localStorage.getItem(KEY)
-  return s && COMMODITIES.includes(s) ? s : 'oil'
-}
-export function setCommodity(k: string) {
-  localStorage.setItem(KEY, k)
-  const u = new URL(window.location.href)
-  u.searchParams.delete('c')
-  window.history.replaceState(window.history.state, '', u)
-  subs.forEach((f) => f())
-}
-export function useCommodity() {
-  return useSyncExternalStore(
-    (f) => {
-      subs.add(f)
-      return () => subs.delete(f)
-    },
-    readKey
-  )
-}
+import { comTab } from '@/nav/catalog'
 
 // ---------- data
 type Row = {
@@ -108,10 +79,7 @@ function PctBar({ v }: { v?: number | null }) {
 
 function useOpen() {
   const nav = useNavigate()
-  return (k: string) => {
-    setCommodity(k)
-    nav({ to: '/$area/$fn', params: { area: 'COM', fn: 'DES' } })
-  }
+  return (k: string) => nav({ to: '/$area/$fn', params: { area: 'COM', fn: comTab(k) } })
 }
 
 // ---------- COM BRD: the landscape
@@ -302,27 +270,12 @@ export function ComGold({ size }: WidgetProps) {
   )
 }
 
-// ---------- COM DES: one commodity
-function Picker() {
-  const k = useCommodity()
-  const s = useStudy()
-  return (
-    <select
-      value={k}
-      onChange={(e) => setCommodity(e.target.value)}
-      className='max-w-[150px] rounded border border-desk-rule bg-desk-chip px-1 py-0.5 text-[11px] text-ink'
-      title={t('commodity')}
-    >
-      {COMMODITIES.map((x) => (
-        <option key={x} value={x}>{t(s.data?.commodities[x]?.name ?? x)}</option>
-      ))}
-    </select>
-  )
-}
+// ---------- one commodity (params.c = the registry key)
+const keyOf = (p?: Record<string, string>) => p?.c ?? 'oil'
 
 const RANGES = { '1Y': 370, '3Y': 1100, '10Y': 3700 } as const
-export function ComChart({ size }: WidgetProps) {
-  const k = useCommodity()
+export function ComChart({ size, params }: WidgetProps) {
+  const k = keyOf(params)
   const b = useBoard()
   const s = useStudy()
   const row = b.data?.rows.find((r) => r.key === k)
@@ -332,7 +285,6 @@ export function ComChart({ size }: WidgetProps) {
   const q = useSeries(id, RANGES[rng])
   const head = (
     <span className='flex items-center gap-2'>
-      <Picker />
       {(Object.keys(RANGES) as (keyof typeof RANGES)[]).map((x) => (
         <button key={x} onClick={() => setRng(x)} className={cn('rounded px-1.5 text-[10.5px]', x === rng ? 'bg-desk-chip text-ink' : 'text-ink-3 hover:text-ink')}>
           {x}
@@ -381,12 +333,12 @@ function Verdict({ l }: { l: Link_ }) {
 const r2 = (x?: number) => (x == null ? '–' : x.toFixed(2))
 const t1 = (x?: number) => (x == null ? '–' : x.toFixed(1))
 
-export function ComLinks({ size }: WidgetProps) {
-  const k = useCommodity()
+export function ComLinks({ size, params }: WidgetProps) {
+  const k = keyOf(params)
   const s = useStudy()
   const st = s.data?.commodities[k]
   return (
-    <Frame title='From this price to Vietnam' size={size} src={STUDY} meta={s.meta} asOf={s.data?.as_of} head={<Picker />}>
+    <Frame title='From this price to Vietnam' size={size} src={STUDY} meta={s.meta} asOf={s.data?.as_of}>
       {gate(s, STUDY) ??
         (!st || !Object.keys(st.macro).length ? (
           <NA why={`${k}: not in the study`} />
@@ -433,8 +385,8 @@ const Sym = ({ s }: { s: string }) => (
   </Link>
 )
 
-export function ComVn({ size }: WidgetProps) {
-  const k = useCommodity()
+export function ComVn({ size, params }: WidgetProps) {
+  const k = keyOf(params)
   const s = useStudy()
   const st = s.data?.commodities[k]
   const basket = (label: string, b?: Basket) =>
@@ -503,6 +455,271 @@ export function ComVn({ size }: WidgetProps) {
             )}
           </div>
         ))}
+    </Frame>
+  )
+}
+
+// ---------- prices side by side, rebased to 100 at the start of the range (params: ids, labels, title, note)
+const CRANGES = { '1Y': 370, '3Y': 1100, '10Y': 3700 } as const
+export function ComCompare({ size, params }: WidgetProps) {
+  const ids = (params?.ids ?? '').split(',').filter(Boolean).slice(0, 5)
+  const labels = (params?.labels ?? '').split(',')
+  const [rng, setRng] = useState<keyof typeof CRANGES>('3Y')
+  const d = CRANGES[rng]
+  const q = [useSeries(ids[0], d), useSeries(ids[1], d), useSeries(ids[2], d), useSeries(ids[3], d), useSeries(ids[4], d)]
+  const loaded = q.slice(0, ids.length)
+  const start = loaded.reduce((m, s) => (s.data?.length && s.data[0].time > m ? s.data[0].time : m), '')
+  const series = loaded.flatMap((s, i) => {
+    const pts = (s.data ?? []).filter((p) => p.time >= start)
+    if (!pts.length) return []
+    const base = pts[0].value
+    return [{ name: t(labels[i] ?? ids[i]), type: 'line', showSymbol: false, lineStyle: { width: i === 0 ? 2 : 1.3 }, color: C.series[i], data: pts.map((p) => [p.time, +((p.value / base) * 100).toFixed(1)]) }]
+  })
+  const last = (i: number) => series[i]?.data.at(-1)?.[1] as number | undefined
+  const head = (
+    <span className='flex gap-1'>
+      {(Object.keys(CRANGES) as (keyof typeof CRANGES)[]).map((x) => (
+        <button key={x} onClick={() => setRng(x)} className={cn('rounded px-1.5 text-[10.5px]', x === rng ? 'bg-desk-chip text-ink' : 'text-ink-3 hover:text-ink')}>
+          {x}
+        </button>
+      ))}
+    </span>
+  )
+  const src = `macro cache ${ids.join(', ')}`
+  return (
+    <Frame title={params?.title ?? 'Side by side'} size={size} src={src} head={head} meta={loaded[0]?.meta}>
+      {gate({ isLoading: loaded.some((s) => s.isLoading), error: loaded[0]?.error ?? null }, src) ?? (
+        <div className='flex h-full min-h-[200px] flex-col'>
+          <div className='flex flex-wrap gap-x-3 px-3 pt-1.5 text-[11px] text-ink-2'>
+            {series.map((s, i) => (
+              <span key={s.name}>
+                <span style={{ color: C.series[i] }}>■</span> {s.name}{' '}
+                <b className={last(i) != null ? signClass(last(i)! - 100) : ''}>{last(i) != null ? pct(last(i)! / 100 - 1, 0) : '–'}</b>
+              </span>
+            ))}
+          </div>
+          {params?.note && <p className='px-3 pt-0.5 text-[10.5px] text-ink-3'>{t(params.note)}</p>}
+          <div className='min-h-0 flex-1'>
+            <EChart option={{ grid: { left: 40, right: 12, top: 12, bottom: 24 }, tooltip: { trigger: 'axis' }, xAxis: axis.x(), yAxis: axis.y(), series }} />
+          </div>
+        </div>
+      )}
+    </Frame>
+  )
+}
+
+// ---------- spread cards: margin = output − inputs, with the quarter's nowcast (params: syms)
+type SpreadRow = { sym: string; last_reported?: string; last_gm?: number | null; quarter?: string; nowcast?: number | null; change?: number | null; partial?: boolean; spread_now?: number | null; spread_pct?: number | null; spread_yoy?: number | null; verdict?: string }
+export function ComSpread({ size, params }: WidgetProps) {
+  const q = useSource<{ as_of: string; rows: SpreadRow[] }>('com.spread')
+  const syms = (params?.syms ?? '').split(',').filter(Boolean)
+  const rows = (q.data?.rows ?? []).filter((r) => syms.includes(r.sym))
+  const SRC = 'invest spread board'
+  return (
+    <Frame title='Margins of the companies on this price' size={size} src={SRC} meta={q.meta} asOf={q.data?.as_of}>
+      {gate(q, SRC) ??
+        (!rows.length ? (
+          <NA why={t('no spread card for these companies')} />
+        ) : (
+          <div className='text-[11.5px]'>
+            <p className='px-3 pb-1 pt-2 text-ink-2'>
+              {t("Gross margin ≈ output price − input prices, from public series. The nowcast is the quarter's margin before the report; a card is only a cost map unless it beat \"same as last quarter\".")}
+            </p>
+            <table className='w-full'>
+              <thead>
+                <tr>
+                  <th className={th}>{t('Company')}</th>
+                  <th className={th}>{t('Last margin')}</th>
+                  <th className={th}>{t('Nowcast')}</th>
+                  <th className={th}>{t('Change')}</th>
+                  <th className={th} title={t('where the spread sits in its own history')}>{t('Spread pct')}</th>
+                  <th className={cn(th, '!text-left')}>{t('Card')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.sym} className='border-t border-desk-rule/50'>
+                    <td className={td}><Sym s={r.sym} /></td>
+                    <td className={td}>{r.last_gm != null ? pct(r.last_gm, 1, false) : '–'} <span className='text-ink-3'>{r.last_reported}</span></td>
+                    <td className={td}>{r.nowcast != null ? pct(r.nowcast, 1, false) : '–'} <span className='text-ink-3'>{r.quarter}{r.partial ? '*' : ''}</span></td>
+                    <td className={cn(td, r.change != null && signClass(r.change))}>{r.change != null ? `${r.change > 0 ? '+' : ''}${(r.change * 100).toFixed(1)}pt` : '–'}</td>
+                    <td className={td}><PctBar v={r.spread_pct} /></td>
+                    <td className={cn(td, '!text-left', r.verdict?.startsWith('useful') ? 'text-up' : 'text-ink-3')}>{t(r.verdict ?? '–')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className='px-3 py-1 text-[10.5px] text-ink-3'>* {t('quarter not over yet')}</p>
+          </div>
+        ))}
+    </Frame>
+  )
+}
+
+// ---------- oil: the chain oil → CPI → SBV → stocks, as measured
+type Oil = { as_of: string; wti: number; brent: number; wti_1m: number; wti_3m: number; wti_6m: number; brent_6m: number; pct: number; state: string; cpi_yoy: number; cpi_as_of: string; refi: number; lit: string[]; study: { L1: boolean; L2: boolean; L3: boolean; L4: boolean; L5: string[]; action: string }; watch: boolean }
+export function ComOil({ size }: WidgetProps) {
+  const q = useSource<Oil>('com.oil')
+  const SRC = 'invest oil board'
+  const o = q.data
+  const step = (ok: boolean, label: string, note: string) => (
+    <li className='flex gap-2'>
+      <span className={ok ? 'text-up' : 'text-ink-3'}>{ok ? '✓' : '✗'}</span>
+      <span><b className={ok ? 'text-ink' : 'text-ink-2'}>{t(label)}</b> <span className='text-ink-3'>{t(note)}</span></span>
+    </li>
+  )
+  return (
+    <Frame title='The oil chain' size={size} src={SRC} meta={q.meta} asOf={o?.as_of}>
+      {gate(q, SRC) ?? (
+        <div className='space-y-2 px-3 py-2 text-[11.5px] leading-relaxed'>
+          <div className='grid grid-cols-2 gap-x-4'>
+            <Kv k='WTI' v={`${num(o!.wti)} · 6m ${p1(o!.wti_6m)}`} />
+            <Kv k='Brent' v={`${num(o!.brent)} · 6m ${p1(o!.brent_6m)}`} />
+            <Kv k={t('VN CPI y/y')} v={`${pct(o!.cpi_yoy, 1, false)} (${o!.cpi_as_of.slice(0, 7)})`} />
+            <Kv k={t('SBV refi rate')} v={`${o!.refi}%`} />
+          </div>
+          <ul className='space-y-1'>
+            {step(o!.study.L1, 'Oil → VN CPI', 'measured: a 6-month oil move leads VN inflation')}
+            {step(o!.study.L2, 'CPI → SBV rate', 'measured: the SBV leans tighter after (2026 was the exception)')}
+            {step(o!.study.L3, 'Oil → VNINDEX', 'a slow, broad drag; much weaker since 2017')}
+            {step(o!.study.L4, 'Oil → listed margins', 'not shown: users lose what producers gain')}
+            {step(o!.study.L5.length > 0, 'Sector bets after a shock', 'none: by the time a shock shows, it is priced')}
+          </ul>
+          {o!.lit.length > 0 && o!.lit.map((l) => <p key={l} className='text-sym'>⚑ {l}</p>)}
+          <p className='border-t border-desk-rule pt-2 text-ink-2'>{t('What to watch is whether VN CPI breaks the 4.5% cap, more than the oil price itself.')}</p>
+        </div>
+      )}
+    </Frame>
+  )
+}
+
+// ---------- gold
+type GoldDriver = { driver: string; value: number | null; unit: string; as_of: string; chg: number | null; chg_span: string; measured: string; source: string; note: string }
+type GoldSignal = { code: string; name: string; on: boolean; side: string; text: string }
+type Gold = {
+  as_of: string; gold: number; chg: Record<string, number | null>; stretch_200d: number; off_high: number; gold_spx_corr60: number
+  vn: { sjc_sell: number; sjc_as_of: string; usdvnd: number; world_vnd: number; premium: number; prem_pct: number; buy_sell_spread: number }
+  drivers: GoldDriver[]; signals: GoldSignal[]; flows: { flow: string; value: number; level: number; as_of: string }[]
+  catalysts: { date: string; event: string; why: string }[]; lines: { prem_p90: number; prem_p10: number }
+}
+const GSRC = 'invest gold board'
+const useGold = () => useSource<Gold>('com.gold')
+const mVnd = (x: number) => `${(x / 1e6).toFixed(1)}M ₫`
+
+export function GoldVn({ size }: WidgetProps) {
+  const q = useGold()
+  const g = q.data
+  return (
+    <Frame title='Gold in Vietnam' size={size} src={GSRC} meta={q.meta} asOf={g?.vn.sjc_as_of}>
+      {gate(q, GSRC) ?? (
+        <div className='space-y-2 px-3 py-2 text-[11.5px] leading-relaxed'>
+          <Kv k={t('SJC gold (sell), per tael')} v={mVnd(g!.vn.sjc_sell)} />
+          <Kv k={t('World gold in VND, per tael')} v={mVnd(g!.vn.world_vnd)} />
+          <div>
+            <div className='flex items-baseline justify-between'>
+              <span className='text-ink-2'>{t('SJC premium')}</span>
+              <b className='text-[15px] text-sym'>{pct(g!.vn.premium, 1)}</b>
+            </div>
+            <div className='mt-1'><PctBar v={g!.vn.prem_pct} /></div>
+            <p className='text-[10.5px] text-ink-3'>
+              {t('usual range')} {pct(g!.lines.prem_p10, 0)} … {pct(g!.lines.prem_p90, 0)} · {t('buy/sell spread')} {pct(g!.vn.buy_sell_spread, 1, false)}
+            </p>
+          </div>
+          <p className='border-t border-desk-rule pt-2 text-ink-2'>
+            {t('A high premium means Vietnamese savers are hoarding gold: money that is not in deposits or stocks. Measured: the premium falls back toward normal over time, and it moves on its own, not with world gold.')}
+          </p>
+        </div>
+      )}
+    </Frame>
+  )
+}
+
+export function GoldSignals({ size }: WidgetProps) {
+  const q = useGold()
+  const g = q.data
+  return (
+    <Frame title='Gold signals' size={size} src={GSRC} meta={q.meta} asOf={g?.as_of}>
+      {gate(q, GSRC) ?? (
+        <div className='text-[11.5px]'>
+          <div className='grid grid-cols-2 gap-x-4 px-3 pt-2'>
+            <Kv k={t('From the high')} v={pct(g!.off_high, 1)} className={signClass(g!.off_high)} />
+            <Kv k={t('vs 200-day average')} v={pct(g!.stretch_200d, 1)} className={signClass(g!.stretch_200d)} />
+            <Kv k={t('12 months')} v={p1(g!.chg['12m'])} className={g!.chg['12m'] != null ? signClass(g!.chg['12m']!) : ''} />
+            <Kv k={t('Corr. with S&P (60d)')} v={g!.gold_spx_corr60.toFixed(2)} />
+          </div>
+          <ul className='space-y-1 px-3 py-2'>
+            {g!.signals.map((s, i) => (
+              <li key={i} className={cn('flex gap-2', !s.on && 'opacity-50')}>
+                <span className={cn('w-7 flex-none font-mono text-[10.5px]', s.on ? 'text-sym' : 'text-ink-3')}>{s.code}</span>
+                <span>
+                  <b className={s.on ? 'text-ink' : 'text-ink-2'}>{t(s.name)}</b> {s.on && <span className='text-sym'>· {t(s.side)}</span>}
+                  <div className='text-[10.5px] text-ink-3'>{s.text}</div>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Frame>
+  )
+}
+
+export function GoldDrivers({ size }: WidgetProps) {
+  const q = useGold()
+  const g = q.data
+  return (
+    <Frame title='What moves gold' size={size} src={GSRC} meta={q.meta} asOf={g?.as_of}>
+      {gate(q, GSRC) ?? (
+        <div className='text-[11.5px]'>
+          <table className='w-full'>
+            <thead>
+              <tr>
+                <th className={th}>{t('Driver')}</th>
+                <th className={th}>{t('Now')}</th>
+                <th className={th}>{t('Change')}</th>
+                <th className={cn(th, '!text-left')}>{t('Measured?')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g!.drivers.map((d) => (
+                <tr key={d.driver} className='border-t border-desk-rule/50' title={`${d.source}${d.note ? ' · ' + d.note : ''} · ${d.as_of}`}>
+                  <td className={td}>{t(d.driver)}</td>
+                  <td className={td}>{d.value == null ? '–' : `${num(d.value, 2)}${d.unit === '%' ? '%' : d.unit && d.unit !== 'index' ? ' ' + d.unit : ''}`}</td>
+                  <td className={td}>{d.chg == null ? '–' : d.chg_span.includes('pt') ? `${d.chg > 0 ? '+' : ''}${d.chg.toFixed(2)}pt` : p1(d.chg)} <span className='text-ink-3'>{d.chg_span.replace(' pt', '')}</span></td>
+                  <td className={cn(td, '!text-left', d.measured === 'measured' ? 'text-up' : 'text-ink-3')}>{t(d.measured)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className='border-t border-desk-rule px-3 py-2'>
+            <div className='mb-1 font-semibold text-ink'>{t('Central banks, last 12 months (tonnes)')}</div>
+            <div className='flex flex-wrap gap-x-3 text-ink-2'>
+              {g!.flows.filter((f) => /Central bank/.test(f.flow)).map((f) => (
+                <span key={f.flow}>{f.flow.replace('Central bank: ', '').replace(' (12m, t)', '')} <b className={signClass(f.value)}>{f.value > 0 ? '+' : ''}{f.value}</b></span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </Frame>
+  )
+}
+
+export function GoldDates({ size }: WidgetProps) {
+  const q = useGold()
+  return (
+    <Frame title='Gold dates ahead' size={size} src={GSRC} meta={q.meta}>
+      {gate(q, GSRC) ?? (
+        <ul className='space-y-1.5 px-3 py-2 text-[11.5px]'>
+          {q.data!.catalysts.slice(0, 8).map((c) => (
+            <li key={c.date + c.event}>
+              <span className='mr-2 font-mono text-[10.5px] text-sym'>{c.date}</span>
+              <span className='text-ink'>{c.event}</span>
+              <div className='text-[10.5px] text-ink-3'>{c.why}</div>
+            </li>
+          ))}
+        </ul>
+      )}
     </Frame>
   )
 }

@@ -9,3 +9,13 @@
 area: com
 sources:
   com.board: {args: commodity board, ttl: 1800, timeout: 180}
+  # oilchain.board(): the cached WTI and VN CPI / SBV panel and the study verdicts. Brent (BZ=F) is refreshed only when
+  # its cache is more than 3 days old (public Yahoo data, same rule as above). Not declared: study, record, grade.
+  com.oil: {args: oil board, ttl: 1800, timeout: 180}
+  # spread.board(): the spread cards (research/equity/spread/cards.yml), the fundamentals cache and commodity.daily(...,
+  # refresh=False): cache only. Not declared: study, record, grade, clock.
+  com.spread: {args: spread board, ttl: 1800, timeout: 180}
+  # gold.board(): inputs() reads the raw files the research loop downloads (state/equity/cache/macro/gold_raw/: World
+  # Bank, FRED, CFTC, IMF, SJC) and results.json; no fetch (that is `invest gold fetch`, not declared), no writes.
+  # Not declared: study, record, grade, fetch, event.
+  com.gold: {args: gold board, ttl: 1800, timeout: 180}

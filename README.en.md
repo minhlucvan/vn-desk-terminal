@@ -100,7 +100,7 @@ Every other screen, at a glance. Click an image for full size; details in [docs/
 | **Sectors** | `SEC` | Each sector's stance and why, its cycle, members against their own history, risks and the coming calendar. |
 | **Macro** | `MAC` | House view, regime, SBV and the Fed, the dong, world prices, the US–China trade clock, the policy register. |
 | **Liquidity** | `LIQ` | Where money sits and where it stops: money map, asset channels, SBV, banks and credit, margin, foreign flow, funds and ETFs. |
-| **Commodities** | `COM` | The commodity landscape (oil, gas, gold, metals, farm goods, freight) and one commodity at a time: price, the measured links to VN inflation, rates and stocks, and who in VN is exposed. Type `COM GOLD` or just `GOLD`. |
+| **Commodities** | `COM` | The commodity landscape (oil, gas, gold, metals, farm goods, freight) and one commodity at a time: price, the measured links to VN inflation, rates and stocks, and who in VN is exposed. One tab per commodity, each laid out for what matters about it (gold: SJC premium, real rates, central banks; oil: the chain to VN CPI and the SBV; steel: iron ore and the steelmakers' margins). Type `COM GOLD` or just `GOLD`. |
 | **Portfolio** | `PORT` | The book, risk budget and VaR, decisions, playbooks, treasury, futures, scorecard against the benchmarks. |
 | **Research** | `RES` | The pipeline from event to closed deal, theses ranked by EV, studies, hypotheses, facts, deal cases, inbox. |
 | **Reports** | `RPT` | Save any set of widgets as a report that re-reads the data when opened; print to PDF. |
