@@ -5,7 +5,19 @@
 
 # VND · VN Desk terminal
 
+**An open-source research terminal for Vietnam's stock market, run by an AI investment desk on Claude.**<br>
+Macro, the SBV and the dong, liquidity and money flow, sectors, company dossiers, commodities and gold, and an AI
+analyst that answers with sources. VNINDEX · HOSE · HNX · VN30 futures. Read-only, paper trading.
+
 </div>
+
+---
+
+## Who it's for
+
+| 🇻🇳 Vietnamese investors | 🌏 Investing in Vietnam from abroad | 🤖 Learning AI agents and Claude |
+|---|---|---|
+| See what moves VNINDEX, in one place: SBV policy, liquidity and margin, foreign flow, sector stories, company filings, in Vietnamese or English. | Vietnam's market explained in English: the policy game, the dong, who holds what, foreign ownership room, and every number with its source and date. | A working AI trading agent you can read end to end: Claude runs research, paper decisions, grading and self-improvement through skills, subagents and MCP tools. |
 
 ---
 
@@ -405,6 +417,48 @@ Then open http://127.0.0.1:5181. **No desk yet?** The terminal opens on a setup 
 connect yours, **have Claude Code build one** from the published [data contract](docs/DATA_CONTRACT.md) and
 [per-source JSON schemas](docs/schema), or have one run for you. Step by step: [docs/INSTALL.md](docs/INSTALL.md).
 Code layout: [docs/DEVELOPING.md](docs/DEVELOPING.md).
+
+## FAQ
+
+**What is VN Desk terminal?**
+An open-source, read-only web terminal for researching Vietnam's stock market (VNINDEX, HOSE, HNX, UPCoM and VN30
+index futures). It shows macro, State Bank of Vietnam (SBV) policy and the dong, liquidity and foreign money flow,
+sectors, company financials and filings, commodities and gold, and a paper portfolio, every number with its source and
+date.
+
+**Who runs the desk behind it?**
+An AI investment desk that Claude (Anthropic) runs every day: data, research, paper decisions, grading and its own
+improvement, with a human holding the risk limits and approvals. See [desk/README.en.md](desk/README.en.md).
+
+**Does it trade real money?**
+No. The desk trades on paper only and the terminal has no order path at all: no buy or sell button, endpoint or AI
+tool.
+
+**Can I ask it questions in plain language?**
+Yes. ASK is an AI analyst on Claude that answers in English or Vietnamese from the same read-only sources as the
+screens, keeps facts, the desk's view and its own read apart, and says what would change its mind. See the
+[real conversations](#ask-the-desk-eight-real-conversations).
+
+**Which AI tools can use its data?**
+Its tools are a standard MCP server, so Claude Code, Codex, or a DeepSeek model in any MCP-capable harness can use
+them, with the same read-only rules.
+
+**I live outside Vietnam. Can this help me understand the market?**
+Yes. The whole terminal and its docs are in English as well as Vietnamese, and it covers what foreign investors ask
+about: SBV policy and the dong, foreign flow and ownership room, funds and ETFs, and how policy shocks are priced. It is
+a research tool, not a broker.
+
+**I want to learn how AI agents trade. Where do I start?**
+Read [the desk](desk/README.en.md): how Claude runs two loops (research and operations), prices every deal by expected
+value, records each decision with odds and grades itself, and what its skills, subagents and MCP tools do
+([catalog](docs/CATALOG.md)). Then run the terminal and ask the AI analyst questions.
+
+**What does it need to run?**
+Python 3 with `uv` for the FastAPI server and Node.js for the React web app; see [Run it](#run-it). It reads a desk's
+data through a published [data contract](docs/DATA_CONTRACT.md), and Claude Code can build a desk from it.
+
+**Is this investment advice?**
+No. It is a research tool showing a simulated portfolio.
 
 ## Want a desk run by Claude?
 

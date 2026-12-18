@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use or refer to this software, please cite it as below."
+title: "VN Desk terminal: a read-only research terminal for Vietnam's stock market, run by an AI investment desk on Claude"
+type: software
+authors:
+  - alias: minhlucvan
+repository-code: "https://github.com/minhlucvan/vn-desk-terminal"
+abstract: >-
+  An open-source, read-only web terminal for researching Vietnam's stock market (VNINDEX, HOSE, HNX, VN30 futures):
+  macro, SBV policy and the dong, liquidity and money flow, sectors, company dossiers, commodities and gold, and an AI
+  analyst on Claude that answers with sources. It sits over a paper investment desk that Claude runs every day and has
+  no order path.
+keywords:
+  - Vietnam stock market
+  - VNINDEX
+  - investment research
+  - financial terminal
+  - AI agent
+  - Claude
+  - MCP
+  - paper trading

@@ -1,0 +1,32 @@
+# VN Desk terminal
+
+> An open-source, read-only research terminal for Vietnam's stock market (VNINDEX, HOSE, HNX, UPCoM, VN30 index
+> futures), run by an AI investment desk that Claude (Anthropic) operates every day on a paper portfolio. It shows
+> macro, State Bank of Vietnam (SBV) policy and the dong, liquidity and money flow, sectors, company dossiers,
+> commodities and gold, and an AI analyst (ASK) that answers with sources. It has no order path and trades nothing.
+
+Who it is for: Vietnamese investors; foreign investors who want to understand or invest in Vietnam's market; people
+learning how AI agents and Claude can run investment research and paper trading.
+
+Key facts:
+- Stack: FastAPI server (Python, uv) over the desk's read-only `invest --json` commands; React + TypeScript web app.
+- Every widget names its source command and as-of date; numbers come from tested libraries, never from the screen.
+- Areas: NEWS, CAL (calendar), EQ (company), MKT (market), SEC (sectors), MAC (macro), LIQ (liquidity), COM
+  (commodities, one tab per commodity incl. gold), PORT (paper portfolio), RES (research), RPT (reports), ASK (AI analyst).
+- The desk's tools are a standard MCP server (server/app/mcp_desk.py) usable from Claude Code, Codex or DeepSeek.
+- Read-only by design: the server runs only commands declared in server/sources/*.yml and refuses any that write,
+  order, record or fetch. Not investment advice.
+- Languages: Vietnamese and English (UI and docs).
+
+## Docs
+- [README (English)](https://github.com/minhlucvan/vn-desk-terminal/blob/main/README.en.md): what it is, a tour, the AI analyst with real conversations, how to run it
+- [README (Tiếng Việt)](https://github.com/minhlucvan/vn-desk-terminal/blob/main/README.md): the same in Vietnamese
+- [The desk behind it](https://github.com/minhlucvan/vn-desk-terminal/blob/main/desk/README.en.md): how Claude runs the investment desk (loops, pipeline, deal cases)
+- [Features](https://github.com/minhlucvan/vn-desk-terminal/blob/main/docs/FEATURES.md): every screen and widget
+- [Catalog](https://github.com/minhlucvan/vn-desk-terminal/blob/main/docs/CATALOG.md): the desk's commands, skills and agents
+- [Install](https://github.com/minhlucvan/vn-desk-terminal/blob/main/docs/INSTALL.md): step-by-step setup
+- [Data contract](https://github.com/minhlucvan/vn-desk-terminal/blob/main/docs/DATA_CONTRACT.md): the JSON each source returns; JSON schemas in docs/schema
+
+## Optional
+- [Developing](https://github.com/minhlucvan/vn-desk-terminal/blob/main/docs/DEVELOPING.md): code layout
+- [Building an area](https://github.com/minhlucvan/vn-desk-terminal/blob/main/docs/BUILDING_AN_AREA.md): how to add a screen

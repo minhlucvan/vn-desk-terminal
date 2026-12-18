@@ -5,7 +5,19 @@
 
 # VND · VN Desk terminal
 
+**Terminal nghiên cứu mã nguồn mở cho chứng khoán Việt Nam, do một desk đầu tư AI chạy trên Claude vận hành.**<br>
+Vĩ mô, NHNN và tỷ giá, thanh khoản và dòng tiền, ngành, hồ sơ doanh nghiệp, hàng hóa và vàng, cùng một trợ lý
+phân tích AI trả lời có dẫn nguồn. VNINDEX · HOSE · HNX · phái sinh VN30. Chỉ đọc, giao dịch giấy.
+
 </div>
+
+---
+
+## Dành cho ai
+
+| 🇻🇳 Nhà đầu tư Việt Nam | 🌏 Nhà đầu tư nước ngoài vào Việt Nam | 🤖 Người học về AI agent và Claude |
+|---|---|---|
+| Thấy điều gì đang đẩy VNINDEX, gom về một chỗ: chính sách NHNN, thanh khoản và margin, khối ngoại, câu chuyện ngành, công bố thông tin, bằng tiếng Việt. | Thị trường Việt Nam giải thích bằng tiếng Anh: cuộc chơi chính sách, tỷ giá, ai đang nắm cổ phiếu, room khối ngoại, con số nào cũng kèm nguồn và ngày. | Một AI agent đầu tư chạy thật, đọc được từ đầu đến cuối: Claude nghiên cứu, ra quyết định trên giấy, tự chấm điểm và tự cải tiến qua skill, subagent và công cụ MCP. |
 
 ---
 
@@ -405,6 +417,48 @@ Rồi mở http://127.0.0.1:5181. **Chưa có desk?** Terminal sẽ hiện màn 
 đã có, **để Claude Code dựng một desk** dựa trên [hợp đồng dữ liệu](docs/vi/DATA_CONTRACT.md) và
 [JSON schema của từng nguồn](docs/schema) (tiếng Anh), hoặc nhờ chúng tôi dựng và vận hành giúp. Hướng dẫn từng bước:
 [docs/vi/INSTALL.md](docs/vi/INSTALL.md). Cấu trúc mã nguồn: [docs/DEVELOPING.md](docs/DEVELOPING.md) (tiếng Anh).
+
+## Câu hỏi thường gặp
+
+**VN Desk terminal là gì?**
+Một terminal web mã nguồn mở, chỉ đọc, để nghiên cứu chứng khoán Việt Nam (VNINDEX, HOSE, HNX, UPCoM và phái sinh
+VN30). Nó hiển thị vĩ mô, chính sách của Ngân hàng Nhà nước (NHNN) và tỷ giá, thanh khoản và dòng tiền khối ngoại,
+ngành, báo cáo tài chính và công bố thông tin của doanh nghiệp, hàng hóa và vàng, cùng một danh mục giấy. Con số nào
+cũng kèm nguồn và ngày.
+
+**Ai vận hành desk phía sau?**
+Một desk đầu tư AI do Claude (Anthropic) vận hành hằng ngày: dữ liệu, nghiên cứu, quyết định trên giấy, tự chấm điểm và
+tự cải tiến. Con người giữ hạn mức rủi ro và quyền phê duyệt. Xem [desk/README.md](desk/README.md).
+
+**Nó có giao dịch tiền thật không?**
+Không. Desk chỉ giao dịch trên giấy, và terminal hoàn toàn không có đường đặt lệnh: không nút mua bán, không endpoint,
+không công cụ AI nào đặt lệnh được.
+
+**Có hỏi bằng tiếng Việt được không?**
+Được. ASK là trợ lý phân tích chạy trên Claude, trả lời bằng tiếng Việt hoặc tiếng Anh từ cùng các nguồn chỉ đọc như
+màn hình. Nó tách dữ kiện, quan điểm của desk và nhận định riêng, và nói điều gì sẽ làm nó đổi ý. Xem
+[các cuộc trò chuyện thật](#hỏi-desk-tám-cuộc-trò-chuyện-thật).
+
+**Công cụ AI nào dùng được dữ liệu của nó?**
+Các công cụ của desk là một máy chủ MCP chuẩn, nên Claude Code, Codex hoặc một mô hình DeepSeek trong bất kỳ môi trường
+hỗ trợ MCP nào đều dùng được, với cùng quy tắc chỉ đọc.
+
+**Tôi là người nước ngoài, công cụ này có giúp tôi hiểu thị trường Việt Nam không?**
+Có. Toàn bộ terminal và tài liệu có cả tiếng Anh, và bao quát những điều nhà đầu tư nước ngoài hay hỏi: chính sách
+NHNN và tỷ giá, dòng tiền và room khối ngoại, quỹ và ETF, và cách thị trường định giá các cú sốc chính sách. Đây là
+công cụ nghiên cứu, không phải công ty chứng khoán.
+
+**Tôi muốn học cách AI agent giao dịch. Bắt đầu từ đâu?**
+Đọc [phần desk](desk/README.md): Claude chạy hai vòng lặp (nghiên cứu và vận hành) ra sao, định giá mỗi deal bằng giá
+trị kỳ vọng thế nào, ghi mỗi quyết định kèm xác suất rồi tự chấm điểm, và các skill, subagent, công cụ MCP làm gì
+([danh mục](docs/vi/CATALOG.md)). Sau đó chạy terminal và đặt câu hỏi cho trợ lý phân tích AI.
+
+**Cần gì để chạy?**
+Python 3 với `uv` cho máy chủ FastAPI và Node.js cho ứng dụng web React; xem [Chạy thử](#chạy-thử). Terminal đọc dữ
+liệu của desk qua một [hợp đồng dữ liệu](docs/DATA_CONTRACT.md) đã công bố, và Claude Code có thể dựng một desk từ đó.
+
+**Đây có phải khuyến nghị đầu tư không?**
+Không. Đây là công cụ nghiên cứu, hiển thị một danh mục mô phỏng.
 
 ## Bạn muốn có một desk do Claude vận hành?
 
