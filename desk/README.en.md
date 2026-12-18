@@ -7,7 +7,16 @@
 
 # The Desk
 
-### An autonomous investment desk for Vietnam's market, run every day by Claude
+### An autonomous AI investment desk for Vietnam's stock market, run every day by Claude
+
+**Where [TradingAgents](https://github.com/TauricResearch/TradingAgents) answers the research question you type and [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) runs paper funds from investor agents, this desk runs a whole firm on its own, every day: research, priced deals, a risk gate, paper orders, grading and self-improvement.**
+
+<p align="center">
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/runs%20on-Claude%20Code-d97757?style=flat-square" alt="Runs on Claude Code" />
+  <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
+  <img src="https://img.shields.io/badge/paper-no%20broker%20connection-2ea44f?style=flat-square" alt="Paper only" />
+</p>
 
 `research → priced deals → decisions → paper orders → grading → self-improvement`
 
@@ -15,6 +24,10 @@
 
 **2,800+ knowledge notes** · **147 studies** ·
 **80 commands** · **25 skills, 5 specialist agents**
+
+<p align="center">
+  <a href="#in-30-seconds">In 30 seconds</a> · <a href="#where-it-sits-among-ai-trading-agents">Compared</a> · <a href="#ask-the-desk-nine-real-conversations">Ask the desk</a> · <a href="#showcase-six-real-answers">Showcase</a> · <a href="#how-it-runs-four-autonomous-loops">How it runs</a> · <a href="#research-an-honest-record-of-what-works-and-what-doesnt">Research record</a> · <a href="#get-a-desk-like-this">Get one</a>
+</p>
 
 </div>
 
@@ -36,6 +49,34 @@
 - **The proof so far.** Not returns (it's four weeks old) but output you can inspect: 13 priced deals, 120 company
   dossiers, 147 studies with verdicts, 66 pre-registered hypotheses, and every decision recorded with its EV and odds
   for later grading.
+
+## Where it sits among AI trading agents
+
+| | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | [OpenAlpha](https://github.com/alex2loop/openalpha) | **The Desk** |
+|---|---|---|---|---|
+| **Unit of work** | a research question you type | a paper fund with a mandate (strategies, capital, cadence, tickers) | a name you ask about | **the whole book, every day** |
+| **How it runs** | an interactive terminal agent, on request | you run each session, with an approval step; backtests over history | on your machine, on request and on a schedule | **four autonomous loops in Claude Code, with no one pressing enter** |
+| **The team** | a main agent with equity, macro, quant and risk agents, and skills (DCF, earnings reviews …) | investor agents | bull, bear, synthesizer, trader, risk, fact-checker | **research, operations, control and improvement loops, plus analyst, red-team and filings agents** |
+| **What it hands you** | a cited research answer, a PDF report | paper trades on a hash-chained ledger, equity curves vs a benchmark | entry, stop, take-profit and size | **priced deals (scenarios, EV, entry zone, kill lines), recorded decisions, a graded record** |
+| **Market** | what its data service covers | what Financial Datasets covers | VN and US stocks, crypto, gold | **Vietnam, from world macro to one company** |
+
+What the desk adds:
+
+- **Memory that compounds.** 2,800+ notes: a dossier per company, sector dossiers, facts with recheck dates, every
+  study and decision, read again on the next tick.
+- **Research with kill lines.** Each idea is a pre-registered hypothesis with a baseline and a kill line; 147 studies
+  carry a verdict, most of them "not supported", and those are kept.
+- **Playbooks promoted by evidence.** A deal type earns capital through a sequential test on forward results, and is
+  demoted or retired the same way.
+- **Every call graded.** Decisions are stored with EV and odds and scored later (calibration, Brier, regret), against
+  an index fund and a 60/40 book.
+- **It changes its own method**, one tested step at a time, with a pre-registered metric and a review date.
+
+These projects have different goals and each is good at its own; the descriptions are taken from their READMEs in
+December 2026.
+
+**A bad fit if** you want a bot that trades for you or a signal to copy: the desk never places a real order, and its
+most common answer is "not yet".
 
 ## The context: why Vietnam, why a machine
 

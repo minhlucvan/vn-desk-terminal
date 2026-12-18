@@ -5,7 +5,16 @@
 
 # The Desk
 
-### Desk đầu tư tự vận hành cho thị trường Việt Nam, Claude điều hành mỗi ngày
+### Desk đầu tư AI tự vận hành cho chứng khoán Việt Nam, Claude điều hành mỗi ngày
+
+**[TradingAgents](https://github.com/TauricResearch/TradingAgents) trả lời câu hỏi nghiên cứu bạn gõ, [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) chạy các quỹ giấy bằng agent nhà đầu tư; desk này tự vận hành cả một công ty, mỗi ngày: nghiên cứu, định giá thương vụ, cổng kiểm soát rủi ro, lệnh giả lập, chấm điểm và tự cải tiến.**
+
+<p align="center">
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/runs%20on-Claude%20Code-d97757?style=flat-square" alt="Runs on Claude Code" />
+  <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
+  <img src="https://img.shields.io/badge/paper-no%20broker%20connection-2ea44f?style=flat-square" alt="Paper only" />
+</p>
 
 `nghiên cứu → định giá thương vụ → quyết định → lệnh giả lập → chấm điểm → tự cải tiến`
 
@@ -13,6 +22,10 @@
 
 **2.800+ ghi chú** · **147 nghiên cứu** ·
 **80 lệnh** · **25 skill, 5 agent chuyên trách**
+
+<p align="center">
+  <a href="#đọc-nhanh-trong-30-giây">30 giây</a> · <a href="#desk-đứng-ở-đâu-giữa-các-ai-agent-đầu-tư">So sánh</a> · <a href="#hỏi-desk-chín-cuộc-trò-chuyện-thật">Hỏi desk</a> · <a href="#trình-diễn-sáu-câu-trả-lời-thật">Trình diễn</a> · <a href="#cách-vận-hành-bốn-vòng-lặp-tự-động">Vận hành</a> · <a href="#nghiên-cứu-ghi-chép-trung-thực-cái-gì-hiệu-quả-cái-gì-không">Hồ sơ nghiên cứu</a> · <a href="#sở-hữu-một-desk-như-thế-này">Sở hữu một desk</a>
+</p>
 
 </div>
 
@@ -38,6 +51,33 @@
 - **Bằng chứng đến nay.** Chưa phải lợi nhuận (desk mới chạy bốn tuần), mà là những thứ bạn tự kiểm tra được: 13 thương
   vụ đã định giá, 120 hồ sơ doanh nghiệp, 147 nghiên cứu có kết luận, 66 giả thuyết đăng ký trước, và quyết định nào
   cũng được ghi lại kèm EV và xác suất để chấm điểm sau.
+
+## Desk đứng ở đâu giữa các AI agent đầu tư
+
+| | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | [OpenAlpha](https://github.com/alex2loop/openalpha) | **The Desk** |
+|---|---|---|---|---|
+| **Đơn vị công việc** | câu hỏi nghiên cứu bạn gõ | một quỹ giấy theo điều lệ (chiến lược, vốn, nhịp chạy, mã) | mã bạn hỏi | **cả danh mục, mỗi ngày** |
+| **Cách chạy** | agent tương tác trong terminal, khi được hỏi | bạn chạy từng phiên, có bước duyệt; backtest trên dữ liệu quá khứ | trên máy bạn, khi được hỏi và theo lịch | **bốn vòng lặp tự động trong Claude Code, không cần ai bấm Enter** |
+| **Đội ngũ** | một agent chính cùng các agent cổ phiếu, vĩ mô, định lượng và rủi ro, kèm skill (DCF, đánh giá kết quả kinh doanh …) | các agent nhà đầu tư | lạc quan, bi quan, tổng hợp, trader, rủi ro, kiểm chứng | **vòng nghiên cứu, vận hành, kiểm soát và cải tiến, cùng các agent phân tích, red team và đọc BCTC** |
+| **Thứ bạn nhận** | câu trả lời nghiên cứu có dẫn nguồn, báo cáo PDF | lệnh giấy trên sổ cái chuỗi băm, đường vốn so với chuẩn | điểm mua, cắt lỗ, chốt lời và khối lượng | **thương vụ có định giá (kịch bản, EV, vùng mua, điều kiện hủy), quyết định được ghi lại, hồ sơ chấm điểm** |
+| **Thị trường** | phạm vi dịch vụ dữ liệu của họ | phạm vi của Financial Datasets | cổ phiếu Việt Nam và Mỹ, crypto, vàng | **Việt Nam, từ vĩ mô thế giới đến một doanh nghiệp** |
+
+Những gì desk có thêm:
+
+- **Trí nhớ tích lũy.** Hơn 2.800 ghi chú: hồ sơ từng doanh nghiệp, hồ sơ ngành, dữ kiện có ngày kiểm tra lại, mọi
+  nghiên cứu và quyết định, được đọc lại ở lượt chạy sau.
+- **Nghiên cứu có ngưỡng hủy.** Mỗi ý tưởng là một giả thuyết đăng ký trước, có mốc so sánh và ngưỡng hủy; 147 nghiên
+  cứu đều có kết luận, phần lớn là "không được xác nhận", và vẫn được giữ lại.
+- **Playbook được nâng hạng bằng bằng chứng.** Một loại thương vụ chỉ được cấp vốn khi qua kiểm định tuần tự trên kết
+  quả thực tế, và bị hạ hạng hay loại bỏ theo cùng cách.
+- **Nhận định nào cũng được chấm điểm.** Quyết định lưu kèm EV và xác suất, chấm lại sau (độ hiệu chuẩn, Brier, mức hối
+  tiếc), so với quỹ chỉ số và danh mục 60/40.
+- **Tự thay đổi phương pháp của mình**, từng bước một có kiểm định, với thước đo đăng ký trước và ngày xem lại.
+
+Mỗi dự án có mục tiêu riêng và đều làm tốt việc của mình; mô tả lấy từ README của họ vào tháng 12/2026.
+
+**Không hợp với bạn nếu** bạn cần một bot giao dịch thay bạn hay một tín hiệu để làm theo: desk không bao giờ đặt lệnh
+thật, và câu trả lời thường gặp nhất của nó là "chưa phải lúc".
 
 ## Vì sao là Việt Nam, vì sao cần một cỗ máy
 

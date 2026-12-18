@@ -1,7 +1,7 @@
 <h1 align="center">VN Desk terminal</h1>
 
 <p align="center">
-  <strong>A Bloomberg-style research terminal for Vietnam's stock market, with an AI investment desk behind it that Claude runs every day: like <a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a>, but running for months on a graded paper book instead of one trade at a time.</strong><br/>
+  <strong>A Bloomberg-style research terminal for Vietnam's stock market, with an AI investment desk behind it that Claude runs every day: research, priced deals and paper decisions, every call graded.</strong><br/>
   Macro, the SBV and the dong, liquidity and money flow, sectors, company dossiers, commodities and gold, and an AI analyst that cites every number. VNINDEX · HOSE · HNX · VN30 futures.
 </p>
 
@@ -578,11 +578,12 @@ value, records each decision with odds and grades itself, and what its skills, s
 Python 3 with `uv` for the FastAPI server and Node.js for the React web app; see [Run it](#run-it). It reads a desk's
 data through a published [data contract](docs/DATA_CONTRACT.md), and Claude Code can build a desk from it.
 
-**How is it different from TradingAgents or OpenAlpha?**
-[TradingAgents](https://github.com/TauricResearch/TradingAgents) is a research framework in which LLM agents debate one
-trade; [OpenAlpha](https://github.com/alex2loop/openalpha) is an assistant you install that hands you entry, stop and
+**How is it different from TradingAgents, ai-hedge-fund or OpenAlpha?**
+[TradingAgents](https://github.com/TauricResearch/TradingAgents) is a terminal research agent that answers finance questions
+with cited sources; [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) runs paper funds from investor agents; [OpenAlpha](https://github.com/alex2loop/openalpha) is an assistant you install that hands you entry, stop and
 size. VN Desk terminal is a read-only research terminal over a desk that runs continuously on Vietnam's market: it shows
-the picture from macro to company with sources, plus the desk's graded record, and gives no trade plan.
+the picture from macro to company with sources, plus the desk's graded record, and gives no trade plan. A full comparison
+is in [the desk's README](desk/README.en.md#where-it-sits-among-ai-trading-agents).
 
 **Is it free? What is the licence?**
 Yes. The code is open source under the [MIT licence](LICENSE): use, change and share it freely. Market data comes from

@@ -1,7 +1,7 @@
 <h1 align="center">VN Desk terminal</h1>
 
 <p align="center">
-  <strong>Terminal nghiên cứu chứng khoán Việt Nam theo kiểu Bloomberg, phía sau là một desk đầu tư AI do Claude vận hành mỗi ngày: giống <a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a>, nhưng chạy liên tục nhiều tháng trên một danh mục giấy có chấm điểm, thay vì từng lệnh một.</strong><br/>
+  <strong>Terminal nghiên cứu chứng khoán Việt Nam theo kiểu Bloomberg, phía sau là một desk đầu tư AI do Claude vận hành mỗi ngày: nghiên cứu, định giá thương vụ, quyết định trên giấy, nhận định nào cũng được chấm điểm.</strong><br/>
   Vĩ mô, NHNN và tỷ giá, thanh khoản và dòng tiền, ngành, hồ sơ doanh nghiệp, hàng hóa và vàng, cùng một trợ lý phân tích AI dẫn nguồn mọi con số. VNINDEX · HOSE · HNX · phái sinh VN30.
 </p>
 
@@ -579,11 +579,12 @@ trị kỳ vọng thế nào, ghi mỗi quyết định kèm xác suất rồi t
 Python 3 với `uv` cho máy chủ FastAPI và Node.js cho ứng dụng web React; xem [Chạy thử](#chạy-thử). Terminal đọc dữ
 liệu của desk qua một [hợp đồng dữ liệu](docs/DATA_CONTRACT.md) đã công bố, và Claude Code có thể dựng một desk từ đó.
 
-**Khác gì TradingAgents hay OpenAlpha?**
-[TradingAgents](https://github.com/TauricResearch/TradingAgents) là khung nghiên cứu, trong đó các agent LLM tranh luận về
-một lệnh; [OpenAlpha](https://github.com/alex2loop/openalpha) là trợ lý bạn cài về máy, đưa ra điểm mua, điểm cắt lỗ và
+**Khác gì TradingAgents, ai-hedge-fund hay OpenAlpha?**
+[TradingAgents](https://github.com/TauricResearch/TradingAgents) là agent nghiên cứu trong terminal, trả lời câu hỏi tài chính
+kèm nguồn; [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) chạy các quỹ giấy bằng agent nhà đầu tư; [OpenAlpha](https://github.com/alex2loop/openalpha) là trợ lý bạn cài về máy, đưa ra điểm mua, điểm cắt lỗ và
 khối lượng. VN Desk terminal là terminal nghiên cứu chỉ đọc, đặt trên một desk chạy liên tục trên thị trường Việt Nam:
 nó cho thấy bức tranh từ vĩ mô đến doanh nghiệp kèm nguồn, cùng hồ sơ chấm điểm của desk, và không đưa kế hoạch giao dịch.
+Bảng so sánh đầy đủ ở [README của desk](desk/README.md#desk-đứng-ở-đâu-giữa-các-ai-agent-đầu-tư).
 
 **Có miễn phí không? Giấy phép là gì?**
 Có. Mã nguồn mở theo [giấy phép MIT](LICENSE): được dùng, sửa và chia sẻ tự do. Dữ liệu thị trường lấy từ các nguồn công
