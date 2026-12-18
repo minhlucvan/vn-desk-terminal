@@ -18,6 +18,8 @@ analyst that answers with sources. VNINDEX · HOSE · HNX · VN30 futures. Read-
 | 🇻🇳 Vietnamese investors | 🌏 Investing in Vietnam from abroad | 🤖 Learning AI agents and Claude |
 |---|---|---|
 | See what moves VNINDEX, in one place: SBV policy, liquidity and margin, foreign flow, sector stories, company filings, in Vietnamese or English. | Vietnam's market explained in English: the policy game, the dong, who holds what, foreign ownership room, and every number with its source and date. | A working AI trading agent you can read end to end: Claude runs research, paper decisions, grading and self-improvement through skills, subagents and MCP tools. |
+| **📊 Portfolio managers** | **🏦 Fund managers** | **🔎 Equity analysts** |
+| Exposure that follows the evidence: posture by layer, one risk budget with VaR and factor risk, every decision a priced choice set (cash, buy, wait, trim, switch) graded later against the model and the benchmarks. | A desk run like an open-ended fund: unit NAV, deposits and withdrawals that never count as performance, a treasury ladder for idle cash, the monthly house view and allocation, playbooks with caps, a scorecard against an index fund and 60/40. | A dossier per company that accumulates for years: financials against its own history, a forensic filings pack, valuation and what the price implies, supply chain, holders, links, and a blue-team / red-team deal case before any thesis. |
 
 ---
 
@@ -447,6 +449,13 @@ them, with the same read-only rules.
 Yes. The whole terminal and its docs are in English as well as Vietnamese, and it covers what foreign investors ask
 about: SBV policy and the dong, foreign flow and ownership room, funds and ETFs, and how policy shocks are priced. It is
 a research tool, not a broker.
+
+**I'm a portfolio manager, fund manager or equity analyst. What would I use?**
+PMs: the PORT screens (book, risk budget and VaR, decisions as priced choice sets, playbooks, scorecard) and MAC HOUSE
+for the house view and target exposure. Fund managers: the same plus the treasury ladder, the monthly allocation and
+the benchmark scorecard; the desk itself runs a fund layer with unit NAV. Analysts: EQ (overview, financials,
+valuation, filings, holders, relations, supply chain, risk, thesis, dossier), SEC for sector dossiers, and ASK for a
+sourced first pass on any name. It informs decisions and never places one.
 
 **I want to learn how AI agents trade. Where do I start?**
 Read [the desk](desk/README.en.md): how Claude runs two loops (research and operations), prices every deal by expected

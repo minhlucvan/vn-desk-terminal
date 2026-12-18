@@ -5,8 +5,10 @@
 > macro, State Bank of Vietnam (SBV) policy and the dong, liquidity and money flow, sectors, company dossiers,
 > commodities and gold, and an AI analyst (ASK) that answers with sources. It has no order path and trades nothing.
 
-Who it is for: Vietnamese investors; foreign investors who want to understand or invest in Vietnam's market; people
-learning how AI agents and Claude can run investment research and paper trading.
+Who it is for: Vietnamese investors; foreign investors who want to understand or invest in Vietnam's market; portfolio
+managers (risk budget, VaR, priced decisions, benchmarks); fund managers (unit NAV, allocation, treasury, scorecard);
+equity analysts (company dossiers, forensic filings, valuation, red-team deal cases); and people learning how AI agents
+and Claude can run investment research and paper trading.
 
 Key facts:
 - Stack: FastAPI server (Python, uv) over the desk's read-only `invest --json` commands; React + TypeScript web app.

@@ -18,6 +18,8 @@ phân tích AI trả lời có dẫn nguồn. VNINDEX · HOSE · HNX · phái si
 | 🇻🇳 Nhà đầu tư Việt Nam | 🌏 Nhà đầu tư nước ngoài vào Việt Nam | 🤖 Người học về AI agent và Claude |
 |---|---|---|
 | Thấy điều gì đang đẩy VNINDEX, gom về một chỗ: chính sách NHNN, thanh khoản và margin, khối ngoại, câu chuyện ngành, công bố thông tin, bằng tiếng Việt. | Thị trường Việt Nam giải thích bằng tiếng Anh: cuộc chơi chính sách, tỷ giá, ai đang nắm cổ phiếu, room khối ngoại, con số nào cũng kèm nguồn và ngày. | Một AI agent đầu tư chạy thật, đọc được từ đầu đến cuối: Claude nghiên cứu, ra quyết định trên giấy, tự chấm điểm và tự cải tiến qua skill, subagent và công cụ MCP. |
+| **📊 Quản lý danh mục** | **🏦 Quản lý quỹ** | **🔎 Chuyên viên phân tích cổ phiếu** |
+| Tỷ trọng đi theo bằng chứng: tỷ trọng cổ phiếu theo từng lớp, một ngân sách rủi ro chung với VaR và rủi ro nhân tố, mỗi quyết định là một tập phương án có định giá (giữ tiền, mua, chờ, chốt bớt, đổi mã) và được chấm lại so với mô hình và chuẩn so sánh. | Desk vận hành như một quỹ mở: NAV trên mỗi chứng chỉ quỹ, tiền nộp và rút không bao giờ bị tính là hiệu quả đầu tư, bậc thang tiền gửi cho tiền nhàn rỗi, quan điểm và phân bổ hằng tháng, playbook có hạn mức, bảng điểm so với quỹ chỉ số và danh mục 60/40. | Mỗi doanh nghiệp một hồ sơ tích lũy qua nhiều năm: số liệu tài chính so với lịch sử của chính nó, bộ phân tích pháp y báo cáo tài chính, định giá và kỳ vọng mà giá đang hàm ý, chuỗi cung ứng, cổ đông, quan hệ, và hồ sơ deal phản biện hai phía (blue team / red team) trước mọi luận điểm. |
 
 ---
 
@@ -447,6 +449,14 @@ hỗ trợ MCP nào đều dùng được, với cùng quy tắc chỉ đọc.
 Có. Toàn bộ terminal và tài liệu có cả tiếng Anh, và bao quát những điều nhà đầu tư nước ngoài hay hỏi: chính sách
 NHNN và tỷ giá, dòng tiền và room khối ngoại, quỹ và ETF, và cách thị trường định giá các cú sốc chính sách. Đây là
 công cụ nghiên cứu, không phải công ty chứng khoán.
+
+**Tôi là người quản lý danh mục, quản lý quỹ hoặc chuyên viên phân tích. Tôi sẽ dùng gì?**
+Quản lý danh mục: các màn PORT (danh mục, ngân sách rủi ro và VaR, quyết định dưới dạng tập phương án có định giá,
+playbook, bảng điểm) và MAC HOUSE cho quan điểm thị trường và tỷ trọng mục tiêu. Quản lý quỹ: như trên, cộng bậc thang
+tiền gửi, phân bổ hằng tháng và bảng điểm so với chuẩn; bản thân desk có lớp quỹ với NAV trên mỗi chứng chỉ quỹ. Chuyên
+viên phân tích: EQ (tổng quan, tài chính, định giá, công bố thông tin, cổ đông, quan hệ, chuỗi cung ứng, rủi ro, luận
+điểm, hồ sơ), SEC cho hồ sơ ngành, và ASK để có bản đọc nhanh có dẫn nguồn về bất kỳ mã nào. Công cụ hỗ trợ ra quyết
+định và không bao giờ tự đặt lệnh.
 
 **Tôi muốn học cách AI agent giao dịch. Bắt đầu từ đâu?**
 Đọc [phần desk](desk/README.md): Claude chạy hai vòng lặp (nghiên cứu và vận hành) ra sao, định giá mỗi deal bằng giá
