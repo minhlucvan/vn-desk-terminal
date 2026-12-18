@@ -58,7 +58,7 @@ company → your book**. It reads like an analyst who shows their work:
 | ![Market overview](docs/screens/mkt-ovr.jpg) **MKT OVR: the market at a glance.** Indices, VNINDEX daily chart, a heatmap of the universe, breadth, foreign flow, up/down and a factor-ranked watchlist. | ![Company overview](docs/screens/eq-des.jpg) **EQ FPT DES: a company in one screen.** Profile, 1-year price, key figures against their own 5-year history, flags, peers, who owns it and the desk's view, with its EV. |
 | ![Asset channels](docs/screens/liq-chan.jpg) **LIQ CHAN: where the money is going.** Deposits, gold, the dollar, bonds and stocks, each ranked by money flow against its own history, with a one-line answer and a 10-year heatmap. | ![House view](docs/screens/mac-house.jpg) **MAC HOUSE: the house view.** Six legs scored −2…+2 (external, policy, economy, liquidity, sentiment, valuation) over three horizons, scenarios with odds and triggers, a sector map and the target in stocks. |
 | ![Bank supply chain](docs/screens/eq-chn.jpg) **EQ MBB CHN: a bank's money chain.** Funding, spread, asset quality, capital, the path from interest to profit, and valuation history, in a module built for banks. | ![Relationship map](docs/screens/eq-rel.jpg) **EQ MBB REL: who moves with whom.** Ownership, group, shared-holder and supply-chain links as a graph, with a measured "when it takes news" cascade for each linked name. |
-| **PORT DEC: decisions as priced choice sets.** Every alternative (cash, buy, wait, trim, switch) with EV, a stress case and fill odds, then the record: chosen vs the model's best, regret and calibration. | **ASK: an analyst that shows its work** ([eight real conversations](#ask-the-desk-eight-real-conversations)). Ask in English or Vietnamese. Answers come from the same sources as the screens, with live widgets in the reply, and facts, the desk's view and its own read kept apart. |
+| **PORT DEC: decisions as priced choice sets.** Every alternative (cash, buy, wait, trim, switch) with EV, a stress case and fill odds, then the record: chosen vs the model's best, regret and calibration. | **ASK: an analyst that shows its work** ([nine real conversations](#ask-the-desk-nine-real-conversations)). Ask in English or Vietnamese. Answers come from the same sources as the screens, with live widgets in the reply, and facts, the desk's view and its own read kept apart. |
 
 **[See every area, with screenshots → docs/FEATURES.md](docs/FEATURES.md)**
 
@@ -140,10 +140,10 @@ sources as the screens, and it can:
 - search the web for news, kept apart from the desk's own numbers;
 - save a conversation and turn its widgets into a **report**.
 
-### Ask the desk: eight real conversations
+### Ask the desk: nine real conversations
 
 Excerpts (shortened, translated from Vietnamese) of real `/ask` answers on 2026-12-17, one per kind of question:
-manifesto, risk, macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
+manifesto, risk, financial statements, macro, what-if, history, cause and effect, sector, company. Every answer has the same shape: **the bottom line
 first**, numbers with their source command and date, **the base rate before the story**, **the desk's view** kept
 apart from **the assistant's read**, then **what would change it**. The assistant is read-only, and it points out
 where the desk's own numbers disagree.
@@ -228,6 +228,68 @@ where the desk's own numbers disagree.
 > funding cost still rising; VNINDEX into 1,330–1,410 (the margin-call zone, an estimate); a break of −20% from the peak
 > (it cuts both ways: support came all 5 times before, +10.6% six months later); the risk gauge going to emergency.
 > **Easing** when foreigners buy net 5 sessions running and 20/120-session liquidity goes above 1.
+</details>
+
+<details>
+<summary><b>📑 Financial statements · "Read MWG's Q3 2026 statements like a seasoned equity analyst"</b></summary>
+
+**The prompt** (copy it and swap the ticker):
+
+```text
+Read MWG's Q3 2026 financial statements like a seasoned equity analyst:
+(1) earnings quality: operating cash flow vs profit, working capital, receivables, inventory, capitalised costs;
+(2) signs of window dressing (Beneish, accruals, related-party deals, one-off income);
+(3) the balance sheet and debt service; (4) expectations vs reality, and what the price implies;
+(5) what changed vs the desk's earlier view; (6) three questions I should ask management. Source every number.
+```
+
+The assistant read 17 sources: `invest` numbers, MWG's dossier in the vault, the OCR'd digest of the filing, the
+forensic risk card, and the press.
+
+> **Bottom line:** Q3 profit is **real but not yet cash**. Operating cash flow (CFO) was −531bn in the quarter against
+> 3,521bn of net profit, and Beneish is RED. Profit to the parent grew only +75% against +97% consolidated, because
+> after the Dien May Xanh IPO part of the profit belongs to minority holders.
+>
+> | Earnings quality | Value |
+> |---|---|
+> | Q3 CFO | **−531bn** (a year earlier +2,776bn) |
+> | CFO / net profit, 12 months | **0.22** (flag: "under 70%") |
+> | Inventory growing faster than sales | +17pts; inventory days 75.5 (Q2: 73.0) |
+> | Receivables | not swelling: cash is tied up in inventory, not in credit |
+> | P/E vs P/CF | P/E at the 0th percentile of 5 years, P/CF at the 89th |
+>
+> **Flags to open up:**
+> - Beneish −1.20, above 95% of peers. The assistant's read: sales +28% and a rising gross margin push two of its
+>   components up mechanically, so it is a flag to check, not proof of manipulation.
+> - Some "soft" profit sits inside operating profit: 1,162bn of financial income (mostly deposit interest) and gains
+>   from cheaply bought inventory.
+> - The DMX IPO went straight to equity, not through the P&L: equity +65%, so ROE and D/E after Q3 don't compare with
+>   earlier quarters.
+> - Financial-support commitments and loan guarantees for Bach Hoa Xanh (October, November). With 14% minorities in
+>   DMX, transfer prices between subsidiaries now move MWG shareholders' profit directly.
+> - A **restatement notice of 29 Oct** the desk has not read yet: the assistant raises it as a check.
+>
+> **The balance sheet is not the weak spot:** 32tn net cash, current ratio 1.83, interest cover 9.3×. The risk is
+> deposit income falling as rates fall.
+>
+> **What the price implies:** at an exit P/E of 12 it needs EPS growth of 4.1% a year, so the market treats **the 2026
+> margin as durable**. The desk thinks the margin is at a cyclical peak: normalised to 4.5%, value is only ~52–62k.
+>
+> **What changed:** on 8 Dec the desk had MWG on WATCH (EV +25% over 2 years). After a red-team review on 15 Dec it
+> **closed the deal before buying**: the margin holds cheap-inventory gains, DMX minorities take ~1.7tn a year, and VAT
+> returns to 10% in 2027. The statements didn't change; the reading did, from "cheap P/E" to "peak margin, with profit
+> shared with minorities".
+>
+> **Three questions for management:**
+> 1. Of the 21.4% gross margin, how many points come from cheaply bought stock and how many are structural? Does 10%
+>    VAT from 2027 go into prices or into the margin?
+> 2. Why was CFO negative in a record-profit quarter? Which chain holds the inventory, what is the year-end target, and
+>    what did the 29 Oct restatement correct?
+> 3. What are the transfer-pricing and cost-allocation rules between DMX, BHX and the parent? How large is the support
+>    for BHX? Is Q3's lower admin cost (992bn) a provision release?
+>
+> **What would change the view:** Q4 statements (~12 Feb 2027) with CFO/net profit above 0.6 and a net margin held
+> above 5% after 10% VAT would upgrade it; falling electronics sales with rising inventory would rule it out.
 </details>
 
 <details>
@@ -439,7 +501,7 @@ tool.
 **Can I ask it questions in plain language?**
 Yes. ASK is an AI analyst on Claude that answers in English or Vietnamese from the same read-only sources as the
 screens, keeps facts, the desk's view and its own read apart, and says what would change its mind. See the
-[real conversations](#ask-the-desk-eight-real-conversations).
+[real conversations](#ask-the-desk-nine-real-conversations).
 
 **Which AI tools can use its data?**
 Its tools are a standard MCP server, so Claude Code, Codex, or a DeepSeek model in any MCP-capable harness can use

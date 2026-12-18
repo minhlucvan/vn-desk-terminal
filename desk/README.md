@@ -75,11 +75,11 @@ một lệnh tính ra số, một nguồn và một ngày.
 | Ai đang nắm mã này, nếu họ bán thì sao? | Quỹ, ETF, tự doanh; số phiên cần để thoát hàng nếu quỹ bị rút tiền | `holders who` · `holders stress` |
 | Mình đang sai ở đâu? | Mọi quyết định được chấm điểm: độ chuẩn của xác suất, mức hối tiếc, so với quỹ chỉ số | `grade` · `improve` |
 
-Hoặc chỉ cần hỏi bằng tiếng Việt, như tám cuộc trò chuyện dưới đây.
+Hoặc chỉ cần hỏi bằng tiếng Việt, như chín cuộc trò chuyện dưới đây.
 
-## Hỏi desk: tám cuộc trò chuyện thật
+## Hỏi desk: chín cuộc trò chuyện thật
 
-Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: tuyên ngôn, rủi ro, vĩ mô, giả định,
+Trích (rút gọn) từ các câu trả lời thật của trợ lý `/ask` ngày 17/12/2026, mỗi câu một kiểu câu hỏi: tuyên ngôn, rủi ro, báo cáo tài chính, vĩ mô, giả định,
 lịch sử, chuỗi nhân quả, ngành, doanh nghiệp. Câu trả lời nào cũng đi theo một khuôn: **kết luận trước**, số liệu kèm
 lệnh nguồn và ngày, **tần suất lịch sử trước câu chuyện**, **quan điểm của desk** tách khỏi **nhận định của trợ lý**,
 rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ ra chỗ số liệu của desk còn vênh nhau.
@@ -164,6 +164,67 @@ rồi **điều gì sẽ làm đổi ý**. Trợ lý chỉ đọc và tự chỉ
 > quý 4 còn tăng; VNINDEX vào vùng 1.330–1.410 (vùng giải chấp, ước lượng); thủng −20% từ đỉnh (cắt cả hai chiều: 5
 > lần trước đều có hỗ trợ, 6 tháng sau +10,6%); risk gauge chuyển sang emergency. **Hạ nhiệt** khi khối ngoại mua ròng 5
 > phiên liền và thanh khoản 20/120 phiên vượt 1.
+</details>
+
+<details>
+<summary><b>📑 Báo cáo tài chính · "Đọc BCTC quý 3/2026 của MWG như một chuyên viên phân tích dày dạn"</b></summary>
+
+**Câu hỏi** (chép nguyên để dùng với mã khác):
+
+```text
+Đọc báo cáo tài chính quý 3/2026 của MWG như một chuyên viên phân tích cổ phiếu dày dạn:
+(1) chất lượng lợi nhuận: dòng tiền kinh doanh so với lợi nhuận, vốn lưu động, phải thu, tồn kho, chi phí vốn hóa;
+(2) dấu hiệu làm đẹp số liệu (Beneish, accruals, giao dịch bên liên quan, thu nhập bất thường);
+(3) bảng cân đối và khả năng trả nợ; (4) kỳ vọng so với thực tế và giá đang hàm ý điều gì;
+(5) điều gì thay đổi so với nhận định trước của desk; (6) ba câu tôi nên hỏi ban lãnh đạo. Số nào cũng kèm nguồn.
+```
+
+Trợ lý đọc 17 nguồn: số liệu `invest`, hồ sơ MWG trong vault, bản digest BCTC đã OCR, thẻ rủi ro pháp y, và báo chí.
+
+> **Kết luận:** lợi nhuận quý 3 là **thật nhưng chưa thành tiền**. Dòng tiền kinh doanh (CFO) quý âm 531 tỷ trong khi
+> lãi sau thuế 3.521 tỷ, và Beneish ở mức RED. Lãi thuộc công ty mẹ chỉ +75% so với +97% của lãi hợp nhất, vì sau IPO
+> Điện Máy Xanh một phần lãi thuộc cổ đông thiểu số.
+>
+> | Chất lượng lợi nhuận | Giá trị |
+> |---|---|
+> | CFO quý 3 | **−531 tỷ** (cùng kỳ +2.776 tỷ) |
+> | CFO / lãi ròng 12 tháng | **0,22** (cờ "dưới 70%") |
+> | Tồn kho tăng nhanh hơn doanh thu | +17 điểm %; số ngày tồn kho 75,5 (quý 2: 73,0) |
+> | Phải thu | không phình ra: tiền bị giữ ở tồn kho, không ở công nợ |
+> | P/E so với P/CF | P/E ở phân vị 0% trong 5 năm, P/CF ở phân vị 89% |
+>
+> **Dấu hiệu cần mở ra kiểm tra:**
+> - Beneish −1,20, cao hơn 95% nhóm so sánh. Nhận định của trợ lý: doanh thu +28% và biên gộp tăng đẩy hai cấu phần
+>   của chỉ số lên một cách cơ học, nên đây là cờ cần kiểm tra, chưa phải bằng chứng gian lận.
+> - Một phần lãi "mềm" nằm trong lãi hoạt động: thu nhập tài chính 1.162 tỷ (chủ yếu lãi tiền gửi) và lãi từ hàng
+>   tồn kho giá rẻ.
+> - IPO Điện Máy Xanh đi thẳng vào vốn chủ, không qua lãi lỗ: vốn chủ +65%, nên ROE và D/E sau quý 3 không so trực
+>   tiếp với các quý trước được.
+> - Cam kết hỗ trợ tài chính và bảo lãnh vay cho Bách Hóa Xanh (tháng 10 và 11). Từ khi DMX có 14% cổ đông thiểu số,
+>   giá chuyển giao giữa các công ty con ảnh hưởng thẳng tới lãi của cổ đông MWG.
+> - Một bản **đính chính BCTC ngày 29/10** desk chưa đọc nội dung: trợ lý tự nêu ra là việc cần kiểm tra.
+>
+> **Bảng cân đối không phải điểm yếu:** tiền ròng 32 nghìn tỷ, thanh toán ngắn hạn 1,83, khả năng trả lãi 9,3 lần.
+> Rủi ro nằm ở thu nhập lãi tiền gửi sẽ giảm khi lãi suất giảm.
+>
+> **Giá đang hàm ý:** với P/E thoát 12, cần EPS tăng 4,1%/năm; tức là thị trường coi **biên lợi nhuận 2026 là bền
+> vững**. Desk thì cho rằng biên đang ở đỉnh chu kỳ: chuẩn hóa về 4,5% thì giá trị chỉ khoảng 52–62 nghìn đồng.
+>
+> **Thay đổi so với nhận định trước:** ngày 8/12 desk để WATCH (EV +25% trong 2 năm). Sau phản biện red team ngày 15/12,
+> desk **đóng deal trước khi mua**: biên có chứa lãi hàng tồn kho giá rẻ, cổ đông thiểu số DMX lấy khoảng 1,7 nghìn tỷ
+> mỗi năm, và VAT trở lại 10% từ 2027. BCTC không đổi; cách đọc nó đã đổi, từ "P/E rẻ" sang "biên đỉnh chu kỳ, cộng phần
+> lãi bị chia cho cổ đông thiểu số".
+>
+> **Ba câu nên hỏi ban lãnh đạo:**
+> 1. Trong biên gộp 21,4%, bao nhiêu điểm đến từ hàng nhập giá rẻ, bao nhiêu là biên cấu trúc? VAT 10% từ 2027 đi vào
+>    giá bán hay vào biên?
+> 2. Vì sao CFO âm trong quý lãi kỷ lục? Tồn kho dồn ở chuỗi nào, mục tiêu cuối năm bao nhiêu, và bản đính chính 29/10
+>    sửa gì?
+> 3. Nguyên tắc giá chuyển giao và phân bổ chi phí giữa DMX, BHX và công ty mẹ là gì? Cam kết hỗ trợ cho BHX quy mô bao
+>    nhiêu? Chi phí quản lý quý 3 giảm còn 992 tỷ có phải do hoàn nhập dự phòng không?
+>
+> **Điều gì đổi nhận định:** BCTC quý 4 (khoảng 12/2/2027) cho CFO/lãi ròng trên 0,6 và biên ròng giữ trên 5% sau VAT
+> 10% thì nâng hạng; doanh thu điện máy giảm mà tồn kho vẫn tăng thì tránh xa.
 </details>
 
 <details>
