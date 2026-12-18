@@ -8,6 +8,7 @@
 <p align="center"><strong>🇬🇧 English</strong> &bull; <strong><a href="README.md">🇻🇳 Tiếng Việt</a></strong></p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
   <img src="https://img.shields.io/github/last-commit/minhlucvan/vn-desk-terminal?style=flat-square" alt="Last commit" />
   <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
   <img src="https://img.shields.io/badge/AI-Claude%20·%20MCP-d97757?style=flat-square" alt="Claude and MCP" />
@@ -582,6 +583,10 @@ data through a published [data contract](docs/DATA_CONTRACT.md), and Claude Code
 trade; [OpenAlpha](https://github.com/alex2loop/openalpha) is an assistant you install that hands you entry, stop and
 size. VN Desk terminal is a read-only research terminal over a desk that runs continuously on Vietnam's market: it shows
 the picture from macro to company with sources, plus the desk's graded record, and gives no trade plan.
+
+**Is it free? What is the licence?**
+Yes. The code is open source under the [MIT licence](LICENSE): use, change and share it freely. Market data comes from
+its own public sources, under their terms.
 
 **Is this investment advice?**
 No. It is a research tool showing a simulated portfolio.

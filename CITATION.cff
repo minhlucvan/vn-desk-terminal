@@ -4,6 +4,7 @@ title: "VN Desk terminal: a read-only research terminal for Vietnam's stock mark
 type: software
 authors:
   - alias: minhlucvan
+license: MIT
 repository-code: "https://github.com/minhlucvan/vn-desk-terminal"
 abstract: >-
   An open-source, read-only web terminal for researching Vietnam's stock market (VNINDEX, HOSE, HNX, VN30 futures):

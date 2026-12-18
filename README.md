@@ -8,6 +8,7 @@
 <p align="center"><strong>🇻🇳 Tiếng Việt</strong> &bull; <strong><a href="README.en.md">🇬🇧 English</a></strong></p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
   <img src="https://img.shields.io/github/last-commit/minhlucvan/vn-desk-terminal?style=flat-square" alt="Last commit" />
   <img src="https://img.shields.io/badge/market-Vietnam%20·%20HOSE%20·%20HNX-da251d?style=flat-square" alt="Vietnam market" />
   <img src="https://img.shields.io/badge/AI-Claude%20·%20MCP-d97757?style=flat-square" alt="Claude and MCP" />
@@ -583,6 +584,10 @@ liệu của desk qua một [hợp đồng dữ liệu](docs/DATA_CONTRACT.md) �
 một lệnh; [OpenAlpha](https://github.com/alex2loop/openalpha) là trợ lý bạn cài về máy, đưa ra điểm mua, điểm cắt lỗ và
 khối lượng. VN Desk terminal là terminal nghiên cứu chỉ đọc, đặt trên một desk chạy liên tục trên thị trường Việt Nam:
 nó cho thấy bức tranh từ vĩ mô đến doanh nghiệp kèm nguồn, cùng hồ sơ chấm điểm của desk, và không đưa kế hoạch giao dịch.
+
+**Có miễn phí không? Giấy phép là gì?**
+Có. Mã nguồn mở theo [giấy phép MIT](LICENSE): được dùng, sửa và chia sẻ tự do. Dữ liệu thị trường lấy từ các nguồn công
+khai, theo điều khoản của từng nguồn.
 
 **Đây có phải khuyến nghị đầu tư không?**
 Không. Đây là công cụ nghiên cứu, hiển thị một danh mục mô phỏng.

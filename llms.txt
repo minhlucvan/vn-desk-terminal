@@ -23,6 +23,7 @@ Key facts:
 - Read-only by design: the server runs only commands declared in server/sources/*.yml and refuses any that write,
   order, record or fetch. Not investment advice.
 - Languages: Vietnamese and English (UI and docs).
+- License: MIT.
 
 ## Docs
 - [README (English)](https://github.com/minhlucvan/vn-desk-terminal/blob/main/README.en.md): what it is, a tour, the AI analyst with real conversations, how to run it
