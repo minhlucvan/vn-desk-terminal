@@ -6,6 +6,7 @@ import { useDeskStatus, useSource, useTickers, type Agenda } from '@/data/api'
 import { SetupScreen } from './Setup'
 import { AREA, AREAS, groupWord } from '@/nav/catalog'
 import { setGroup, useGroup } from '@/areas/sec/widgets'
+import { setCommodity, useCommodity } from '@/areas/com/widgets'
 import { parseCommand, targetPath, type Target } from '@/nav/command'
 import { search, type Hit, type Kind } from '@/nav/search'
 import { AREA_WIDGETS } from '@/areas'
@@ -36,6 +37,7 @@ export function Shell({ area, fn, sym, page }: Target & { page?: React.ReactNode
   const go = (t: Target, remember = true) => {
     if (remember) pushRecent(t)
     if (t.group) setGroup(t.group)
+    if (t.com) setCommodity(t.com)
     nav({ to: targetPath(t) })
   }
 
@@ -126,7 +128,8 @@ function CommandLine(props: {
   const [v, setV] = useState('')
   const [msg, setMsg] = useState<{ text: string; bad: boolean } | null>(null)
   const group = useGroup()
-  const current = area === 'EQ' ? `EQ ${sym} ${fn}` : area === 'SEC' && fn !== 'BRD' ? `SEC ${groupWord(group)} ${fn}` : `${area} ${fn}`
+  const com = useCommodity()
+  const current = area === 'EQ' ? `EQ ${sym} ${fn}` : area === 'SEC' && fn !== 'BRD' ? `SEC ${groupWord(group)} ${fn}` : area === 'COM' && fn === 'DES' ? `COM ${com.toUpperCase()}` : `${area} ${fn}`
   return (
     <header className='flex h-11 flex-none items-center gap-3 border-b border-desk-rule px-3'>
       <form

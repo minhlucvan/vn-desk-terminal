@@ -310,6 +310,37 @@ def series(name: str, days: int = 1100) -> dict:
                                   "age_s": round(time.time() - f.stat().st_mtime), "ttl": 3600, "stale": False, "refreshing": False}}
 
 
+# ---- the commodity study (research/equity/commodity/results.json) joined with its registry (registry.yml): per
+# commodity the pre-registered signs, the VN producers / users / sectors, and every measured link as the study wrote it.
+# Read-only file reads; the study itself is run by the desk (`invest commodity study`), never from here.
+@app.get("/api/commodity-study")
+def commodity_study() -> dict:
+    import yaml
+
+    d = runner.DESK_ROOT / "research" / "equity" / "commodity"
+    res, reg = d / "results.json", d / "registry.yml"
+    if not res.exists() or not reg.exists():
+        raise HTTPException(404, "the desk has no commodity study (invest commodity study)")
+    r = json.loads(res.read_text())
+    rg = yaml.safe_load(reg.read_text()) or {}
+    out = {}
+    for k, c in rg.items():
+        v = (r.get("commodities") or {}).get(k) or {}
+        out[k] = {
+            "key": k, "name": c.get("name"), "ticker": c.get("ticker"), "group": c.get("group"),
+            "predicted": {m: c.get(m, 0) for m in ("cpi", "sbv", "us3m", "vni", "fx", "vn10y")},
+            "producers": c.get("producers") or [], "users": c.get("users") or [], "sectors": c.get("sectors") or {},
+            "from": v.get("from"), "thr": v.get("thr"), "macro": v.get("macro") or {}, "stocks": v.get("stocks") or {},
+            "sector_tests": v.get("sectors") or {}, "margins": v.get("margins") or {},
+        }
+    stamp = max(res.stat().st_mtime, reg.stat().st_mtime)
+    data = {"as_of": r.get("as_of"), "bar_t": r.get("bar_t"), "summary": r.get("summary") or {}, "actions": r.get("actions") or [],
+            "commodities": out}
+    return {"data": data, "meta": {"source": "commodity-study", "cmd": "research/equity/commodity results.json + registry.yml",
+                                   "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": 3600, "stale": False,
+                                   "refreshing": False}}
+
+
 # ---- a bank's quarterly book from the desk's fundamentals cache (state/equity/cache/fundamentals/SYM.json, Vietcap IQ),
 # read-only. Ratios are the vendor's TTM ratios as given, except that costs the vendor stores as negatives (cost of
 # funding, cost/income, loan-loss cover, provisions/loans) are shown positive and a CAR of 0 (not reported) as null.

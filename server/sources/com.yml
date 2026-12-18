@@ -1,0 +1,11 @@
+# Commodity area (COM BRD, COM DES). Checked in the desk's code (2026-12-18).
+# commodity.board(): the registry (research/equity/commodity/registry.yml), the study results (results.json) and each
+# commodity's cached Yahoo daily series (state/equity/cache/macro/yahoo_*.parquet). Like the desk's other world
+# series, daily() refreshes a public Yahoo series only when its cache is more than 3 days old (public data under the
+# desk's research-data rule, with a commodity_sources.json entry); the research loop keeps the caches fresh, so a read
+# normally touches the cache only. Not declared: `study` (writes results.json), `record` (appends commodity.jsonl).
+# The study detail per commodity (links, baskets, margins) comes from GET /api/commodity-study, which reads
+# results.json and registry.yml as files.
+area: com
+sources:
+  com.board: {args: commodity board, ttl: 1800, timeout: 180}

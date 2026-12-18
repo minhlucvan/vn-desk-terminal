@@ -100,6 +100,7 @@ Các màn hình còn lại. Bấm vào ảnh để xem kích thước đầy đ�
 | **Ngành** | `SEC` | Quan điểm từng ngành và lý do, chu kỳ, các mã trong ngành so với lịch sử của chính chúng, rủi ro và sự kiện sắp tới. |
 | **Vĩ mô** | `MAC` | Quan điểm tổng thể, trạng thái thị trường, NHNN và Fed, tỷ giá, giá hàng hoá thế giới, đồng hồ thương mại Mỹ–Trung, sổ theo dõi chính sách. |
 | **Thanh khoản** | `LIQ` | Tiền đang nằm ở đâu và tắc ở đâu: bản đồ dòng tiền, các kênh tài sản, NHNN, ngân hàng và tín dụng, margin, khối ngoại, quỹ và ETF. |
+| **Hàng hóa** | `COM` | Toàn cảnh hàng hóa (dầu, khí, vàng, kim loại, nông sản, cước vận tải) và từng mặt hàng: giá, các mắt xích đã đo tới lạm phát, lãi suất và cổ phiếu Việt Nam, và ai ở Việt Nam chịu tác động. Gõ `COM GOLD` hoặc chỉ `VANG`. |
 | **Danh mục** | `PORT` | Danh mục, ngân sách rủi ro và VaR, quyết định, playbook, ngân quỹ, phái sinh, bảng điểm so với chuẩn so sánh. |
 | **Nghiên cứu** | `RES` | Pipeline từ sự kiện đến thương vụ đã đóng, luận điểm xếp theo EV, nghiên cứu, giả thuyết, dữ kiện, hồ sơ lập luận thương vụ, hộp việc. |
 | **Báo cáo** | `RPT` | Lưu bất kỳ nhóm widget nào thành báo cáo, mở ra là số liệu tự cập nhật; in được ra PDF. |

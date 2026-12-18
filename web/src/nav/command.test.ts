@@ -20,6 +20,13 @@ describe('parseCommand', () => {
     expect(go('CAL POL')).toEqual({ area: 'CAL', fn: 'POL', sym: undefined })
     expect(go('liq flow')).toEqual({ area: 'LIQ', fn: 'FLOW', sym: undefined })
   })
+  it('commodities: COM <WORD>, a bare commodity word, never a ticker', () => {
+    expect(go('COM GOLD')).toEqual({ area: 'COM', fn: 'DES', com: 'gold' })
+    expect(go('vang')).toEqual({ area: 'COM', fn: 'DES', com: 'gold' })
+    expect(go('COM DES OIL')).toEqual({ area: 'COM', fn: 'DES', com: 'oil' })
+    expect(go('COM')).toEqual({ area: 'COM', fn: 'BRD', sym: undefined })
+    expect(go('HPG')).toEqual({ area: 'EQ', fn: 'DES', sym: 'HPG' })
+  })
   it('bare area opens its first function', () => {
     expect(go('PORT')).toEqual({ area: 'PORT', fn: 'BOOK', sym: undefined })
   })

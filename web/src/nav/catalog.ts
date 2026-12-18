@@ -24,6 +24,7 @@ export const AREAS: Area[] = [
   { code: 'SEC', name: 'Sectors', group: 'data', fns: f('BRD:Board;DES:Overview;CTX:Context and story;CYC:Cycle and chain;RISK:Risks and catalysts;LOG:Stocks and log') },
   { code: 'MAC', name: 'Macro', group: 'data', fns: f('OVR:Overview;HOUSE:House view;REG:Regime;SBV:SBV and rates;FX:Currency;WORLD:World;TRADE:China and US;POL:Policy, world to VN') },
   { code: 'LIQ', name: 'Liquidity', group: 'data', fns: f('MAP:Money map;CHAN:Asset channels;WORLD:World;SBV:SBV and FX;BANK:Banks;MRGN:Margin;FLOW:Foreign flow;FUND:Funds and ETFs') },
+  { code: 'COM', name: 'Commodities', group: 'data', fns: f('BRD:Landscape;DES:One commodity') },
   { code: 'PORT', name: 'Portfolio', group: 'data', fns: f('BOOK:Book;DEALS:Deals;RISK:Risk;DEC:Decisions;PB:Playbooks;TSY:Treasury;FUT:Futures;SCORE:Scorecard') },
   { code: 'RES', name: 'Research', group: 'data', fns: f('PIPE:Pipeline;THS:Theses;PB:Playbooks;STUDY:Studies;HYP:Hypotheses;FACT:Facts;CASE:Cases;INBOX:Inbox') },
   { code: 'RPT', name: 'Reports', group: 'bottom', fns: f('BOOK:Book report;WDG:Widgets') },
@@ -63,6 +64,18 @@ export function findGroup(word: string): string | undefined {
 }
 /** The short word shown for a group (BANK, STEEL, OIL …). */
 export const groupWord = (g: string) => (words(g)[0] === 'DOMESTIC' ? words(g)[1] : words(g)[0])
+
+// COM: the commodities the desk tracks (research/equity/commodity/registry.yml keys), and short words for the command
+// line (`COM GOLD`, `GOLD`, `VANG`, `DAU`).
+export const COMMODITIES = ['oil', 'natgas', 'gold', 'copper', 'steel', 'ironore', 'rice', 'sugar', 'cotton', 'corn', 'soy', 'wheat', 'coffee', 'freight', 'broad']
+const COMMODITY_ALIAS: Record<string, string> = {
+  OIL: 'oil', WTI: 'oil', CRUDE: 'oil', DAU: 'oil', GAS: 'natgas', NATGAS: 'natgas', GOLD: 'gold', VANG: 'gold',
+  COPPER: 'copper', DONG: 'copper', STEEL: 'steel', HRC: 'steel', IRONORE: 'ironore', IRON: 'ironore', QUANGSAT: 'ironore',
+  RICE: 'rice', GAO: 'rice', SUGAR: 'sugar', DUONG: 'sugar', COTTON: 'cotton', BONG: 'cotton', CORN: 'corn', NGO: 'corn',
+  SOY: 'soy', SOYBEAN: 'soy', WHEAT: 'wheat', COFFEE: 'coffee', CAPHE: 'coffee', FREIGHT: 'freight', BROAD: 'broad', DBC: 'broad',
+}
+/** A typed word → one commodity key, or undefined. */
+export const findCommodity = (word: string) => COMMODITY_ALIAS[word.toUpperCase().replace(/[^A-Z]/g, '')]
 
 export const DEFAULT_TICKER = 'FPT'
 export const HOME = { area: 'PORT', fn: 'BOOK' }
