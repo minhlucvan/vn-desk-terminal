@@ -32,7 +32,12 @@ không phải một mã "phím hàng".
   nghiên cứu, không phải khuyến nghị đầu tư.
 
 <p align="center">
-  <a href="#xem-nó-chạy">Xem nó chạy</a> · <a href="#dành-cho-ai">Dành cho ai</a> · <a href="#-do-claude-vận-hành">Desk</a> · <a href="#hỏi-desk-chín-cuộc-trò-chuyện-thật">Hỏi desk</a> · <a href="#chạy-thử">Chạy thử</a> · <a href="#câu-hỏi-thường-gặp">Hỏi đáp</a> · <a href="docs/vi/CATALOG.md">Danh mục</a>
+  <a href="https://vn-desk-terminal.vercel.app"><img src="https://img.shields.io/badge/D%C3%B9ng%20th%E1%BB%AD%20b%E1%BA%A3n%20demo-kh%C3%B4ng%20c%E1%BA%A7n%20c%C3%A0i-2ea44f?style=for-the-badge" alt="Dùng thử bản demo, không cần cài" /></a><br/>
+  <sub>Bản chụp tĩnh của terminal: thị trường, vĩ mô, thanh khoản, hàng hóa, ngành và doanh nghiệp. Không gồm danh mục và trợ lý AI.</sub>
+</p>
+
+<p align="center">
+  <a href="https://vn-desk-terminal.vercel.app">Bản demo</a> · <a href="#xem-nó-chạy">Xem nó chạy</a> · <a href="#dành-cho-ai">Dành cho ai</a> · <a href="#-do-claude-vận-hành">Desk</a> · <a href="#hỏi-desk-chín-cuộc-trò-chuyện-thật">Hỏi desk</a> · <a href="#chạy-thử">Chạy thử</a> · <a href="#câu-hỏi-thường-gặp">Hỏi đáp</a> · <a href="docs/vi/CATALOG.md">Danh mục</a>
 </p>
 
 ## Xem nó chạy

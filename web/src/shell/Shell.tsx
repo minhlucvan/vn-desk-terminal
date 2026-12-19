@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useDeskStatus, useSource, useTickers, type Agenda } from '@/data/api'
 import { SetupScreen } from './Setup'
-import { AREA, AREAS, groupWord } from '@/nav/catalog'
+import { AREA, AREAS, groupWord, HOME } from '@/nav/catalog'
+import { DEMO } from '@/demo/demo'
+import { DemoBanner } from '@/demo/DemoPanel'
 import { setGroup, useGroup } from '@/areas/sec/widgets'
 import { parseCommand, targetPath, type Target } from '@/nav/command'
 import { search, type Hit, type Kind } from '@/nav/search'
@@ -71,6 +73,7 @@ export function Shell({ area, fn, sym, page }: Target & { page?: React.ReactNode
     <div className='flex h-full bg-desk-bg text-ink'>
       <Rail area={area} sym={sym} />
       <div className='relative flex min-w-0 flex-1 flex-col'>
+        {DEMO && <DemoBanner />}
         <CommandLine inputRef={inputRef} area={area} fn={fn} sym={sym} onGo={go} />
         <FunctionBar area={area} fn={fn} sym={sym} />
         {blank ? <SetupScreen status={desk.data} /> : page ?? <ScreenView area={area} fn={fn} sym={sym} />}
@@ -86,7 +89,7 @@ function Rail({ area, sym }: { area: string; sym?: string }) {
   let prev: string | undefined
   return (
     <nav className='flex w-[68px] flex-none flex-col border-r border-desk-rule bg-desk-rail py-2'>
-      <Link to='/$area/$fn' params={{ area: 'PORT', fn: 'BOOK' }} className='pb-3 text-center text-[13px] font-bold'>
+      <Link to='/$area/$fn' params={{ area: HOME.area, fn: HOME.fn }} className='pb-3 text-center text-[13px] font-bold'>
         VN<span className='text-fn'>D</span>
       </Link>
       {AREAS.map((x) => {

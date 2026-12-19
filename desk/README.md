@@ -24,7 +24,7 @@
 **80 lệnh** · **25 skill, 5 agent chuyên trách**
 
 <p align="center">
-  <a href="#đọc-nhanh-trong-30-giây">30 giây</a> · <a href="#desk-đứng-ở-đâu-giữa-các-ai-agent-đầu-tư">So sánh</a> · <a href="#hỏi-desk-chín-cuộc-trò-chuyện-thật">Hỏi desk</a> · <a href="#trình-diễn-sáu-câu-trả-lời-thật">Trình diễn</a> · <a href="#cách-vận-hành-bốn-vòng-lặp-tự-động">Vận hành</a> · <a href="#nghiên-cứu-ghi-chép-trung-thực-cái-gì-hiệu-quả-cái-gì-không">Hồ sơ nghiên cứu</a> · <a href="#sở-hữu-một-desk-như-thế-này">Sở hữu một desk</a>
+  <a href="https://vn-desk-terminal.vercel.app">Bản demo</a> · <a href="#đọc-nhanh-trong-30-giây">30 giây</a> · <a href="#desk-đứng-ở-đâu-giữa-các-ai-agent-đầu-tư">So sánh</a> · <a href="#hỏi-desk-chín-cuộc-trò-chuyện-thật">Hỏi desk</a> · <a href="#trình-diễn-sáu-câu-trả-lời-thật">Trình diễn</a> · <a href="#cách-vận-hành-bốn-vòng-lặp-tự-động">Vận hành</a> · <a href="#nghiên-cứu-ghi-chép-trung-thực-cái-gì-hiệu-quả-cái-gì-không">Hồ sơ nghiên cứu</a> · <a href="#sở-hữu-một-desk-như-thế-này">Sở hữu một desk</a>
 </p>
 
 </div>

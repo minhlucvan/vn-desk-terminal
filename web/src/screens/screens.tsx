@@ -8,6 +8,8 @@ import type { Screen } from './types'
 import { WIDGETS, WidgetView } from '@/widgets/registry'
 import { Frame } from '@/widgets/frame'
 import { Chat } from '@/features/Chat'
+import { DEMO } from '@/demo/demo'
+import { DemoAsk } from '@/demo/DemoPanel'
 import { Reports } from '@/features/Reports'
 import { t } from '@/lib/i18n'
 
@@ -20,7 +22,7 @@ export function screenKey(area: string, fn: string) {
 export function ScreenView({ area, fn, sym }: { area: string; fn: string; sym?: string }) {
   if (area === 'RPT' && fn === 'WDG') return <WidgetCatalogue />
   if (area === 'RPT' && fn === 'BOOK') return <Reports />
-  if (area === 'ASK') return <Chat />
+  if (area === 'ASK') return DEMO ? <DemoAsk /> : <Chat />
   const s = SCREENS[screenKey(area, fn)]
   if (!s) return <Planned area={area} fn={fn} />
   return (

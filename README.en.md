@@ -31,7 +31,12 @@ date. It is for investors, analysts and portfolio managers who want the reasonin
   investment advice.
 
 <p align="center">
-  <a href="#see-it-in-action">See it in action</a> · <a href="#who-its-for">Who it's for</a> · <a href="#-run-by-claude">The desk</a> · <a href="#a-tour-in-eight-screens">Tour</a> · <a href="#ask-the-desk-nine-real-conversations">Ask the desk</a> · <a href="#run-it">Run it</a> · <a href="#faq">FAQ</a> · <a href="docs/CATALOG.md">Catalog</a>
+  <a href="https://vn-desk-terminal.vercel.app"><img src="https://img.shields.io/badge/Try%20the%20live%20demo-no%20install-2ea44f?style=for-the-badge" alt="Try the live demo, no install" /></a><br/>
+  <sub>A static snapshot of the terminal: market, macro, liquidity, commodities, sectors and companies. The book and the AI analyst are left out.</sub>
+</p>
+
+<p align="center">
+  <a href="https://vn-desk-terminal.vercel.app">Live demo</a> · <a href="#see-it-in-action">See it in action</a> · <a href="#who-its-for">Who it's for</a> · <a href="#-run-by-claude">The desk</a> · <a href="#a-tour-in-eight-screens">Tour</a> · <a href="#ask-the-desk-nine-real-conversations">Ask the desk</a> · <a href="#run-it">Run it</a> · <a href="#faq">FAQ</a> · <a href="docs/CATALOG.md">Catalog</a>
 </p>
 
 ## See it in action

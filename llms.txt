@@ -27,6 +27,7 @@ Key facts:
 - License: MIT.
 
 ## Docs
+- [Live demo](https://vn-desk-terminal.vercel.app): a static snapshot of the terminal (no install; the book and the AI analyst are left out)
 - [README (English)](https://github.com/minhlucvan/vn-desk-terminal/blob/main/README.en.md): what it is, a tour, the AI analyst with real conversations, how to run it
 - [README (Tiếng Việt)](https://github.com/minhlucvan/vn-desk-terminal/blob/main/README.md): the same in Vietnamese
 - [The desk behind it](https://github.com/minhlucvan/vn-desk-terminal/blob/main/desk/README.en.md): how Claude runs the investment desk (loops, pipeline, deal cases)

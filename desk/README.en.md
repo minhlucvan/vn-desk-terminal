@@ -26,7 +26,7 @@
 **80 commands** · **25 skills, 5 specialist agents**
 
 <p align="center">
-  <a href="#in-30-seconds">In 30 seconds</a> · <a href="#where-it-sits-among-ai-trading-agents">Compared</a> · <a href="#ask-the-desk-nine-real-conversations">Ask the desk</a> · <a href="#showcase-six-real-answers">Showcase</a> · <a href="#how-it-runs-four-autonomous-loops">How it runs</a> · <a href="#research-an-honest-record-of-what-works-and-what-doesnt">Research record</a> · <a href="#get-a-desk-like-this">Get one</a>
+  <a href="https://vn-desk-terminal.vercel.app">Live demo</a> · <a href="#in-30-seconds">In 30 seconds</a> · <a href="#where-it-sits-among-ai-trading-agents">Compared</a> · <a href="#ask-the-desk-nine-real-conversations">Ask the desk</a> · <a href="#showcase-six-real-answers">Showcase</a> · <a href="#how-it-runs-four-autonomous-loops">How it runs</a> · <a href="#research-an-honest-record-of-what-works-and-what-doesnt">Research record</a> · <a href="#get-a-desk-like-this">Get one</a>
 </p>
 
 </div>

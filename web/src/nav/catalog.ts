@@ -1,6 +1,8 @@
 // Areas and functions of the terminal (DESIGN_DASHBOARD_UI.md §3). DESIGN_TERMINAL.md owns the
 // catalogue; these codes are the navigation it adopted. Change them there first.
 
+import { DEMO, DEMO_POLICY } from '@/demo/demo'
+
 export type Fn = { code: string; name: string }
 export type Area = { code: string; name: string; fns: Fn[]; group: 'top' | 'data' | 'bottom' }
 
@@ -31,7 +33,7 @@ const COMMODITY_ALIAS: Record<string, string> = {
 /** A typed word → one commodity key, or undefined. */
 export const findCommodity = (word: string) => COMMODITY_ALIAS[word.toUpperCase().replace(/[^A-Z]/g, '')]
 
-export const AREAS: Area[] = [
+const ALL_AREAS: Area[] = [
   { code: 'ASK', name: 'Ask', group: 'top', fns: f('CHAT:Chat') },
   { code: 'NEWS', name: 'News', group: 'data', fns: f('TOP:Top;MY:My book;CO:By company;MACRO:Macro;FIL:Filings;THEME:Themes') },
   { code: 'CAL', name: 'Calendar', group: 'data', fns: f('WEEK:Agenda;POL:Policy;EARN:Results;IDX:Index reviews;EXP:Expiries') },
@@ -50,6 +52,14 @@ export const AREAS: Area[] = [
   { code: 'RES', name: 'Research', group: 'data', fns: f('PIPE:Pipeline;THS:Theses;PB:Playbooks;STUDY:Studies;HYP:Hypotheses;FACT:Facts;CASE:Cases;INBOX:Inbox') },
   { code: 'RPT', name: 'Reports', group: 'bottom', fns: f('BOOK:Book report;WDG:Widgets') },
 ]
+
+// The public demo hides the book, the research workflow and reports (src/demo/policy.json).
+export const AREAS: Area[] = DEMO
+  ? ALL_AREAS.filter((a) => !DEMO_POLICY.hide_areas.includes(a.code)).map((a) => ({
+      ...a,
+      fns: a.fns.filter((x) => !DEMO_POLICY.hide_fns.includes(`${a.code} ${x.code}`)),
+    }))
+  : ALL_AREAS
 
 export const AREA = Object.fromEntries(AREAS.map((a) => [a.code, a])) as Record<string, Area>
 
@@ -87,4 +97,4 @@ export function findGroup(word: string): string | undefined {
 export const groupWord = (g: string) => (words(g)[0] === 'DOMESTIC' ? words(g)[1] : words(g)[0])
 
 export const DEFAULT_TICKER = 'FPT'
-export const HOME = { area: 'PORT', fn: 'BOOK' }
+export const HOME = DEMO ? { area: 'MKT', fn: 'OVR' } : { area: 'PORT', fn: 'BOOK' }

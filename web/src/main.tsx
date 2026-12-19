@@ -6,6 +6,9 @@ import { AREA, DEFAULT_TICKER, HOME } from '@/nav/catalog'
 import { Shell } from '@/shell/Shell'
 import { PipePage } from '@/areas/res/pipeitem'
 import '@/styles/index.css'
+import { DEMO, installDemoFetch } from '@/demo/demo'
+
+if (DEMO) installDemoFetch()
 
 // Routes: /AREA/FN for the areas, /EQ/FN/SYM for a company.
 const rootRoute = createRootRoute({ component: () => <Outlet /> })
@@ -32,6 +35,9 @@ const areaFn = createRoute({
 const company = createRoute({
   getParentRoute: () => rootRoute,
   path: '/EQ/$fn/$sym',
+  beforeLoad: ({ params }) => {
+    if (!AREA.EQ.fns.some((f) => f.code === params.fn.toUpperCase())) throw redirect({ to: `/EQ/DES/${params.sym.toUpperCase()}` })
+  },
   component: function CompanyScreen() {
     const { fn, sym } = company.useParams()
     return <Shell area='EQ' fn={fn.toUpperCase()} sym={sym.toUpperCase()} />
@@ -42,6 +48,9 @@ const company = createRoute({
 const pipeItem = createRoute({
   getParentRoute: () => rootRoute,
   path: '/RES/PIPE/$id',
+  beforeLoad: () => {
+    if (!AREA.RES) throw redirect({ to: `/${HOME.area}/${HOME.fn}` })
+  },
   component: function PipeItemScreen() {
     const { id } = pipeItem.useParams()
     return <Shell area='RES' fn='PIPE' page={<PipePage id={id} />} />

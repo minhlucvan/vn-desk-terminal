@@ -3,6 +3,7 @@
 // { data, meta }. Widgets show `data` as given (formatting only) and its source line from `meta`.
 // If the API is down, sources without params fall back to public/fixtures/<name>.json.
 import { useQuery } from '@tanstack/react-query'
+import { DEMO } from '@/demo/demo'
 
 export type Meta = {
   source: string
@@ -33,7 +34,7 @@ export async function fetchSource<T>(name: string, params?: Params): Promise<Env
     }
     throw new Error((await r.json().catch(() => ({}))).detail ?? `${name}: HTTP ${r.status}`)
   } catch (e) {
-    if (params && Object.values(params).some((v) => v !== undefined)) throw e
+    if (DEMO || (params && Object.values(params).some((v) => v !== undefined))) throw e
     const f = await fetch(`/fixtures/${name}.json`)
     if (!f.ok) throw e
     const data = (await f.json()) as T

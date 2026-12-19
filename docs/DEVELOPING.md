@@ -48,3 +48,19 @@ cd web && npm install && npm run dev     # http://127.0.0.1:5181 (proxies /api t
 - shadcn-admin components (MIT): see `web/NOTICE`.
 - lightweight-charts (Apache-2.0; its attribution logo shows on price charts) and ECharts (Apache-2.0).
 - react-markdown and remark-gfm (MIT).
+
+## The public demo
+
+`https://vn-desk-terminal.vercel.app` is a static build of the terminal over a recorded snapshot, with no server and
+no desk. `web/src/demo/policy.json` says what it hides and which API calls are never recorded (the book, deals,
+theses, the research workflow, chats, the vault). To refresh it:
+
+```bash
+cd server && DEMO_RECORD_DIR=/tmp/demo-rec uv run uvicorn app.main:app --port 8766        # recording API
+cd web && TERMINAL_PORT=5182 API_URL=http://127.0.0.1:8766 npx vite --bypass-lock         # a web app on it
+python3 scripts/demo/urls.py > /tmp/urls.txt && scripts/demo/crawl.sh /tmp/urls.txt        # visit every demo screen
+python3 scripts/demo/build.py /tmp/demo-rec    # ranges, build, sanitize, leak scan (exits 1 on any finding)
+cd web/dist-demo && npx vercel deploy --prod
+```
+
+The snapshot is desk data and is never committed.
