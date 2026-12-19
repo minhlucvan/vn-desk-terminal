@@ -77,3 +77,30 @@ sources:
       playbooks.registry(): yaml.safe_load of desk/equity/playbooks.yml, no writes. Used for the futures rules'
       text on MKT FUT (`invest fut plan` is not declared: futures.mark -> last_price -> futures.daily(live=True)
       fetches DNSE 1m bars, and futures.ensure runs DDL on the ledger).
+  # MKT RCP (added 2026-12-19, vn30f-desk docs/RECAP.md P4). Read-only checked: recap day/top/week/month/range read the
+  # price, foreign and macro caches and journal files; they write only with --note (never declared here). `recap
+  # signals` reads journal/equity/recap_signals.jsonl and research/equity/recap/backfill.json. NOT declared: `recap
+  # record|grade|backfill` (they write).
+  mkt.recap.day:
+    args: "recap day --date={date} -n {n}"
+    params: {date: id, n: int}
+    defaults: {n: 12}
+    ttl: 900
+    timeout: 120
+    note: one session (default the last), point in time from the cache; the ranked "what mattered" list and sections
+  mkt.recap.week:
+    args: "recap week --week={week}"
+    params: {week: id}
+    ttl: 900
+    timeout: 180
+    note: an ISO week (default the last session's), aggregated from the days
+  mkt.recap.month:
+    args: "recap month --month={month}"
+    params: {month: id}
+    ttl: 1800
+    timeout: 240
+    note: a month with the month's plan next to what happened
+  mkt.recap.signals:
+    args: "recap signals"
+    ttl: 1800
+    note: the flag scoreboard, forward ledger first, then the exploratory replay

@@ -19,6 +19,7 @@ import {
   MktUpDown,
   MktWatchlist,
 } from './widgets'
+import { RecapGroups, RecapNames, RecapSignals, RecapTop, RecapWindowView } from './recap'
 
 const W = (id: string, name: string, shows: string, params: string, fedBy: string, home: string, C: WidgetEntry['C']): WidgetEntry => ({ id, name, shows, params, fedBy, home, C })
 
@@ -39,6 +40,11 @@ export const widgets: WidgetEntry[] = [
   W('mkt.dist', '3-month returns', 'every stock\'s 3-month return, best to worst', '–', 'invest screen --top 400', 'MKT BRD', MktDist),
   W('mkt.futrules', 'Futures rules', 'each VN30F1M playbook rule as text', '–', 'invest playbook list', 'MKT FUT', MktFutRules),
   W('mkt.screen', 'Screener', 'factor screen by sector, subsector, liquidity', 'sector, subsector, min_adv, top', 'invest screen', 'MKT SCR', MktScreen),
+  W('mkt.recap.top', 'Recap: what mattered', 'a session ranked by surprise x relevance, with tape and breadth', 'date', 'invest recap day', 'MKT RCP', RecapTop),
+  W('mkt.recap.groups', 'Recap: groups', 'groups by move and share of traded value vs 60 sessions', 'date', 'invest recap day', 'MKT RCP', RecapGroups),
+  W('mkt.recap.names', 'Recap: unusual names', 'names beyond their own sigmas, with volume and flags', 'date', 'invest recap day', 'MKT RCP', RecapNames),
+  W('mkt.recap.window', 'Recap: week or month', 'the window day by day and its best items', 'zoom (week|month), week, month', 'invest recap week|month', 'MKT RCP', RecapWindowView),
+  W('mkt.recap.signals', 'Recap: signals', 'the flag scoreboard, forward then replay', '–', 'invest recap signals', 'MKT RCP', RecapSignals),
   W('mkt.na', 'Not available', 'a pane that has no read-only source yet', 'pane', '—', 'MKT SEC', MktNA),
 ]
 
@@ -95,6 +101,16 @@ export const screens: Record<string, Screen> = {
       L('mkt.na', '9 / 13', '1 / 3', { pane: 'f1m' }),
       L('mkt.na', '9 / 13', '3 / 5', { pane: 'basis' }),
       L('mkt.futrules', '1 / 13', '5 / 7'),
+    ],
+  },
+  'MKT RCP': {
+    src: 'invest recap day, week, signals',
+    cells: () => [
+      L('mkt.recap.top', '1 / 6', '1 / 5'),
+      L('mkt.recap.groups', '6 / 10', '1 / 4'),
+      L('mkt.recap.window', '10 / 13', '1 / 7', { zoom: 'week' }),
+      L('mkt.recap.names', '6 / 10', '4 / 7'),
+      L('mkt.recap.signals', '1 / 6', '5 / 7'),
     ],
   },
   'MKT SCR': {
