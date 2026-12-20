@@ -1,6 +1,7 @@
 import { L, type Screen, type WidgetEntry } from '@/screens/types'
 import { ChnCustomers, ChnDemand, ChnDrivers, ChnInputs, ChnSells, ChnSignals } from './chn'
-import { BankCapital, BankChain, BankFunding, BankIncome, BankQuality, BankSpread, BankUpstream, BankValuation, BANKS } from './bank'
+import { BankCapital, BankChain, BankFunding, BankIncome, BankQuality, BankSpread, BankUpstream, BankValuation } from './bank'
+import { ChnFrame, VinBridge, VinKpis, VinMap, VinProfit, VinSotp, VinWeight } from './addon'
 import { ChnContext, ChnMargin, ChnPeers, ChnPosition, ChnPrices } from './chn2'
 import { DealCatalysts, DealChart, DealDossier, DealFundamentals, DealLog, DealThesis } from './deal'
 import { NoteList, NoteLog, NotePage, NoteYours } from './note'
@@ -47,6 +48,13 @@ export const widgets: WidgetEntry[] = [
   w('eq.chn.margin', 'Margin history', 'gross, EBIT and net margin by quarter; revenue and gross profit', 'vault SYM Financials', 'EQ CHN', ChnMargin),
   w('eq.chn.peers', 'Peers on the chain', 'the other chain cards with their tree scores and fired signals', 'invest chain watch --no-news', 'EQ CHN', ChnPeers),
   w('eq.chn.context', 'Imbalances, policies and cases', "the chain's imbalances and lessons, policies touching the name, linked cases", 'vault chain note, invest policy register, vault cases', 'EQ CHN', ChnContext),
+  w('eq.chn.frame', 'Supply chain + add-ons', 'the CHN layout for the symbol, with the add-on frameworks that apply (strip; a panel where one is built)', 'addons.for_symbol over knowledge/frameworks/*.md', 'EQ CHN', ChnFrame),
+  w('eq.addon.vin.map', 'Add-on Vingroup: group map', 'members, who owns what share and when; measured ownership links', 'vault frameworks/Vingroup.md, invest links show VIC', 'EQ CHN', VinMap),
+  w('eq.addon.vin.bridge', 'Add-on Vingroup: cash bridge', 'VHM presale cash in, VinFast burn out, net new loans as the plug; quarters and years', 'invest cashflow VHM|VIC, vault frameworks/Vingroup.md', 'EQ CHN', VinBridge),
+  w('eq.addon.vin.profit', 'Add-on Vingroup: profit quality', 'VIC gross profit vs financial and other income', 'fundamentals cache VIC (Vietcap IQ)', 'EQ CHN', VinProfit),
+  w('eq.addon.vin.sotp', 'Add-on Vingroup: sum of the parts', 'low / mid / high vs the market cap and the inputs that move it', 'vault VIC Valuation.md, frameworks/Vingroup.md', 'EQ CHN', VinSotp),
+  w('eq.addon.vin.kpis', 'Add-on Vingroup: kill KPIs', 'kill KPIs and signposts, the VIC-GROUP chain stage, the playbook line', 'vault frameworks/Vingroup.md, invest risk chains, playbooks.yml', 'EQ CHN', VinKpis),
+  w('eq.addon.vin.weight', 'Add-on Vingroup: index weight', 'VIC and the family in HOSE and VN30', 'vault VIC Risks.md', 'EQ CHN', VinWeight),
   w('eq.risk.dims', 'Risk by dimension', '13 dimensions, worst-side percentile', 'invest risk stocks --sym', 'EQ RISK', RiskDims),
   w('eq.risk.measures', 'Risk measures', 'each metric vs peers and own history', 'invest risk stocks --sym', 'EQ RISK', RiskMeasures),
   w('eq.risk.flags', 'Risk flags', 'RED, AMBER, moving, radar', 'invest risk stocks --sym', 'EQ RISK', RiskFlags),
@@ -85,30 +93,10 @@ export const screens: Record<string, Screen> = {
     ],
   },
   'EQ CHN': {
-    src: 'vault chain + SYM notes, invest chain watch --no-news, macro and price cache, invest thesis show, invest policy register; banks: fundamentals cache, invest policy board',
-    cells: (s) =>
-      s && BANKS.has(s)
-        ? [
-            L('eq.chn.bank.chain', '1 / 4', '1 / 3', p(s)),
-            L('eq.chn.bank.upstream', '4 / 9', '1 / 3', p(s)),
-            L('eq.chn.bank.spread', '9 / 13', '1 / 3', p(s)),
-            L('eq.chn.bank.funding', '1 / 5', '3 / 5', p(s)),
-            L('eq.chn.bank.quality', '5 / 9', '3 / 5', p(s)),
-            L('eq.chn.bank.capital', '9 / 13', '3 / 5', p(s)),
-            L('eq.chn.bank.income', '1 / 5', '5 / 7', p(s)),
-            L('eq.chn.bank.valuation', '5 / 9', '5 / 7', p(s)),
-            L('eq.chn.drivers', '9 / 13', '5 / 7', p(s)),
-          ]
-        : [
-      L('eq.chn.position', '1 / 5', '1 / 3', p(s)),
-      L('eq.chn.prices', '5 / 13', '1 / 3', p(s)),
-      L('eq.chn.demand', '1 / 5', '3 / 5', p(s)),
-      L('eq.chn.margin', '5 / 9', '3 / 5', p(s)),
-      L('eq.chn.signals', '9 / 13', '3 / 5', p(s)),
-      L('eq.chn.peers', '1 / 4', '5 / 7', p(s)),
-      L('eq.chn.drivers', '4 / 8', '5 / 7', p(s)),
-      L('eq.chn.context', '8 / 13', '5 / 7', p(s)),
-        ],
+    src: 'vault chain + SYM notes, invest chain watch --no-news, macro and price cache, invest thesis show, invest policy register; banks: fundamentals cache, invest policy board; add-ons: knowledge/frameworks (addons.for_symbol), Vingroup: vault notes, invest cashflow, invest risk chains',
+    // One frame widget lays out the common CHN panes (bank or chain layout) and, when an add-on applies, its strip and
+    // panel (addon.tsx). The common layout itself lives in addon.tsx `commonChn`.
+    cells: (s) => [L('eq.chn.frame', '1 / 13', '1 / 7', p(s))],
   },
   'EQ RISK': {
     src: 'invest risk stocks --sym, vault SYM Risks',

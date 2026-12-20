@@ -21,3 +21,6 @@ sources:
   # chainwatch.watch(news=False) without --record: signal cards, maps and cached macro series (all present in the cache;
   # macro_data.load / views.world would sync only if a cache file were missing). The chain parser needs its own --json.
   eq.chn.watch:    {args: "chain watch --no-news --json", ttl: 3600, timeout: 300}
+  # riskchains.board() without --study / --record / --grade: chains.yml + odds.yml + cached series and event lists
+  # (checked 2026-12-20: the writes in riskchains.py are only in study() and record()). EQ CHN add-on: VIC-GROUP stage.
+  eq.addon.chains: {args: "risk chains", ttl: 3600, timeout: 300}

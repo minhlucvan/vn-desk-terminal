@@ -13,10 +13,11 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import PlainTextResponse, StreamingResponse
 
-from . import ask as ask_mod, ask_cc, chats, demo_record, genui, registry, runner
+from . import addons, ask as ask_mod, ask_cc, chats, demo_record, genui, registry, runner
 
 app = FastAPI(title="VN Desk terminal API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 demo_record.install(app)  # no-op unless DEMO_RECORD_DIR is set
+app.include_router(addons.router)  # EQ CHN add-on frameworks (Vingroup panel; others link to their note)
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 REPORTS = DATA / "reports"
