@@ -1,0 +1,13 @@
+# Money-flow map area (MAP RIVER, GLOBE, CITY, CLOCK, RADAR). Each source checked read-only in the desk's code
+# (2026-12-20). Most of the map reuses other areas' sources (liq.*, mac.*, com.*, mkt.*, eq.*). Not declared:
+# `invest world study` (writes research/equity/world_trade_results.json: the map reads that file through
+# /api/flowmap-history instead), `invest crowd market` (writes market_results.json), `invest regimes study` (writes a
+# dated results file), `invest house show` (rewrites macro_matrix.parquet), `invest transition fetch|record|mark|add`.
+area: map
+sources:
+  # radar.board(): radar.yml + cached series (S&P 500, VIX, USD/JPY ...), the sector panel; no write, no fetch.
+  map.radar:  {args: risk radar, ttl: 3600, timeout: 300}
+  # riskchains.board(): chains.yml + odds.yml + cached series and event lists; study / record / grade are not passed.
+  map.chains: {args: risk chains, ttl: 3600, timeout: 300}
+  # transition.board(): framework.yml, marks and points jsonl, the METR file and cached FRED series; no record.
+  map.ai:     {args: transition board, ttl: 3600, timeout: 300}

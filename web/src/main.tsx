@@ -32,6 +32,15 @@ const areaFn = createRoute({
     return <Shell area={area.toUpperCase()} fn={fn.toUpperCase()} />
   },
 })
+// /AREA alone opens the area's first function.
+const areaHome = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/$area',
+  beforeLoad: ({ params }) => {
+    const a = AREA[params.area.toUpperCase()]
+    throw redirect({ to: a ? `/${a.code}/${a.fns[0].code}` : `/${HOME.area}/${HOME.fn}` })
+  },
+})
 const company = createRoute({
   getParentRoute: () => rootRoute,
   path: '/EQ/$fn/$sym',
@@ -57,7 +66,7 @@ const pipeItem = createRoute({
   },
 })
 
-const router = createRouter({ routeTree: rootRoute.addChildren([index, areaFn, company, pipeItem]) })
+const router = createRouter({ routeTree: rootRoute.addChildren([index, areaHome, areaFn, company, pipeItem]) })
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } })
 
 createRoot(document.getElementById('root')!).render(

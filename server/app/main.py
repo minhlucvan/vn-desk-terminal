@@ -392,3 +392,48 @@ def bankbook(sym: str) -> dict:
                      "income": lines("income_statement", _BANK_IS, lab.get("income_statement", {}))},
             "meta": {"source": "bankbook", "cmd": f"fundamentals cache {sym}.json (Vietcap IQ)", "computed_at": f.stat().st_mtime,
                      "age_s": round(time.time() - f.stat().st_mtime), "ttl": 3600, "stale": False, "refreshing": False}}
+
+
+# ---- history behind the money-flow map (MAP area): the desk's monthly macro matrix since 2007
+# (state/equity/cache/research/macro_matrix.parquet: Merrill Lynch clock phase, OECD CLIs, refi, turnover, FX, world
+# risk), the US OECD CLI cache, and the world-trade study's quadrant record (research/equity/world_trade_results.json).
+# Read-only file reads; nothing is computed here but the US CLI 3-month change, which the matrix lacks.
+_MATRIX_COLS = ("clock", "cli_CHN_3m", "cli_G20_3m", "refi", "turnover", "usdvnd_6m", "dxy_3m", "eem_6m", "us_3m", "trend",
+                "score", "vni", "drawdown", "breadth", "vn_policy", "oil_6m", "copper_6m")
+
+
+@app.get("/api/flowmap-history")
+def flowmap_history() -> dict:
+    import pyarrow.parquet as pq
+
+    mx = runner.DESK_ROOT / "state" / "equity" / "cache" / "research" / "macro_matrix.parquet"
+    us = runner.DESK_ROOT / "state" / "equity" / "cache" / "macro" / "CLI_USA.parquet"
+    wt = runner.DESK_ROOT / "research" / "equity" / "world_trade_results.json"
+    if not mx.exists():
+        raise HTTPException(404, "the desk has no macro matrix (invest monthly build)")
+    t = pq.read_table(mx)
+    cols = t.column_names
+    idx = "date" if "date" in cols else "__index_level_0__"
+    dates = [str(d)[:7] for d in t.column(idx).to_pylist()]
+    data = {c: t.column(c).to_pylist() for c in _MATRIX_COLS if c in cols}
+    us_cli: dict[str, float] = {}
+    if us.exists():
+        u = pq.read_table(us)
+        ui = "date" if "date" in u.column_names else "__index_level_0__"
+        ud, uv = [str(d)[:7] for d in u.column(ui).to_pylist()], u.column("value").to_pylist()
+        for i in range(3, len(uv)):
+            if uv[i] is not None and uv[i - 3] is not None:
+                us_cli[ud[i]] = round(uv[i] - uv[i - 3], 4)
+    rows = []
+    for i, m in enumerate(dates):
+        r = {"m": m, "cli_USA_3m": us_cli.get(m)}
+        for c, v in data.items():
+            r[c] = None if (isinstance(v[i], float) and v[i] != v[i]) else v[i]
+        rows.append(r)
+    w = json.loads(wt.read_text()) if wt.exists() else {}
+    stamp = max(f.stat().st_mtime for f in (mx, us, wt) if f.exists())
+    out = {"months": rows, "clock_stats": w.get("clock") or {}, "baskets": (w.get("baskets") or {}).get("quadrant_excess") or {},
+           "basket_members": (w.get("baskets") or {}).get("members") or {}, "world_as_of": (w.get("board") or {}).get("quadrant")}
+    return {"data": out, "meta": {"source": "flowmap-history", "cmd": "macro_matrix.parquet + CLI_USA + world_trade_results.json",
+                                  "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": 3600, "stale": False,
+                                  "refreshing": False}}

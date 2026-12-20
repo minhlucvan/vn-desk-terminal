@@ -1,6 +1,6 @@
 {
   "_comment": "Public demo (vite --mode demo). What is hidden and which API calls are never recorded or served. The book, deals, theses, research workflow and anything that marks a holding stay out. Read by server/app/demo_record.py and web/src/demo/demo.ts.",
-  "hide_areas": ["PORT", "RES", "RPT"],
+  "hide_areas": ["PORT", "RES", "RPT", "MAP"],
   "hide_fns": ["NEWS MY", "EQ DEAL", "EQ NOTE"],
   "deny_sources": ["book", "deals", "health", "agenda", "rank", "eq.des.theses", "eq.val.thesis", "eq.deal2.card", "eq.deal2.thesis",
                    "eq.fil.rank", "news.rank", "cal.treasury", "mac.alloc", "mac.plan"],
