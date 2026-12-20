@@ -16,18 +16,30 @@ export type Shock = { key: string; col: string; op: string; line: number; name: 
 type Month = { m: string; vni: number | null; heat: number | null; heat3: number | null; pct: Record<string, number | null>; raw: Record<string, number | null>; shocks: string[] }
 type Episode = { shock: string; m: string; value: number | null; heat_before: number | null; heat_full_before: number | null; state: 'hot' | 'cold' | null; during: number | null; after: number | null; path: (number | null)[] }
 type Summ = { n: number; n_after: number; during: number | null; after: number | null; fell10: number | null; path: (number | null)[] }
-export type StockRow = { sym: string; sector: string; heat: number; mom: number; stretch: number; crowd: number; dd: number; adv_bn: number; d20: number; p: Record<string, number> }
+export type StockRow = { sym: string; sector: string; heat: number; mom: number; stretch: number; crowd: number; dd: number; adv_bn: number; d20: number; p: Record<string, number>
+  fam?: Record<string, number | null>; accel?: number | null; fp60?: number; ceil20?: number
+  V?: { v: number | null; pb_own: number | null; pe_own: number | null; bank: boolean }
+  F?: { f: number | null; foreign_share: number | null; room_used: number | null; locks2y: number | null; margin_list: string }
+  ctx?: { news14: number; filings14: number; f20: number | null; f60: number | null } }
 type SplitRow = { hot_after: number | null; cold_after: number | null; hot_during: number | null; cold_during: number | null; episodes: { m: string; n_stocks: number; hot_after: number | null; cold_after: number | null; hot_during: number | null; cold_during: number | null }[] }
 export type HeatData = {
   months: Month[]; parts: Part[]; shocks: Shock[]; episodes: Episode[]; split: Record<string, { hot: Summ; cold: Summ }>
   baseline: { months: number; after: number | null; fell10: number | null; path: (number | null)[] }; lag: number; after: number
   lev_as_of: string | null; rules: Record<string, string>
-  stocks: { rows: StockRow[]; as_of?: string; rule?: string }
+  stocks: { rows: StockRow[]; as_of?: string; rule?: string; feed_from?: string; framework?: string; families?: { key: string; name: string; what: string; evidence?: string }[] }
   stock_split: Record<string, SplitRow> & { baseline_spread?: number | null; from?: string; to?: string; rule?: string; error?: string }
+  stock_impact?: StockImpact
 }
 type StockHist = { sym: string; sector: string; error?: string; rule: string
-  months: { m: string; close: number | null; xs: number | null; own: number | null; pct: Record<string, number | null>; raw: Record<string, number | null> }[]
-  episodes: { shock: string; m: string; xs_before: number | null; own_before: number | null; during: number | null; after: number | null }[] }
+  months: { m: string; close: number | null; xs: number | null; own: number | null; fam?: Record<string, number | null>; V?: number | null; pct: Record<string, number | null>; raw: Record<string, number | null> }[]
+  episodes: { shock: string; m: string; xs_before: number | null; own_before: number | null; during: number | null; after: number | null }[]
+  impact?: { shock: string; d0: string; h: number | null; dd60: number | null; d20: number | null; rec: boolean | null }[] }
+export type ImpactType = { name: string; n: number; ic_dd60?: number; t_dd60?: number | null; halves_dd60?: (number | null)[]; ic_d20?: number; t_d20?: number | null; ic_rec?: number; t_rec?: number | null
+  hot_dd60?: number | null; mid_dd60?: number | null; cold_dd60?: number | null; hot_d20?: number | null; mid_d20?: number | null; cold_d20?: number | null; hot_rec?: number | null; mid_rec?: number | null; cold_rec?: number | null }
+export type StockImpact = { types: Record<string, ImpactType>; order: string[]; rule: string; gaps: string[] }
+export const NEEDLE: Record<string, string> = { dxy: '$ DXY', eem: 'E EEM', spx: 'S S&P', chn: 'C China', vni: 'V VNINDEX fall', fwave: 'F foreign wave', all: 'all needles' }
+/** The framework's bar for one shock type: IC < 0, t <= -2, the same sign in both halves, >= 8 events. */
+export const meetsBar = (x?: ImpactType) => !!x && (x.ic_dd60 ?? 0) < 0 && (x.t_dd60 ?? 0) <= -2 && x.n >= 8 && (x.halves_dd60 ?? []).every((h) => h != null && h < 0)
 
 export const HOT = '#ef5350', COLD = '#4c8dff', BASE = '#8b919c'
 export const SHOCK_GLYPH: Record<string, string> = { dxy: '$', eem: 'E', spx: 'S', chn: 'C' }
@@ -60,6 +72,15 @@ export function heatColor(p: number | null | undefined): string {
   const [a, ca] = stops[i], [b, cb] = stops[i + 1]
   const k = (x - a) / (b - a)
   const c = ca.map((v, j) => Math.round(v + (cb[j] - v) * k))
+  return `rgb(${c[0]},${c[1]},${c[2]})`
+}
+export const FAM_HIST: [string, string][] = [['price', 'A price'], ['crowd', 'B money'], ['footprint', 'C footprints']]
+/** Foreign net buying share of traded value: selling red, buying green (context, not heat). */
+export function flowColor(v: number | null | undefined): string {
+  if (v == null || Number.isNaN(v)) return '#22262e'
+  const k = Math.min(1, Math.abs(v) / 0.15)
+  const a = [40, 44, 52], b = v >= 0 ? [38, 166, 154] : [239, 83, 80]
+  const c = a.map((x, i) => Math.round(x + (b[i] - x) * k))
   return `rgb(${c[0]},${c[1]},${c[2]})`
 }
 export const pp = (p: number | null | undefined) => (p == null ? '–' : `p${Math.round(p * 100)}`)
@@ -408,7 +429,7 @@ function StockHeat({ d }: { d: HeatData }) {
     <div className='grid h-full grid-cols-[minmax(0,1fr)_420px]'>
       <div className='flex min-h-0 flex-col'>
         <Headline q='Which stocks are hot, and which sectors?' a={<>{sectors[0]?.s ?? '–'} <span className='text-[13px] font-normal text-ink-2'>{t('runs hottest')} · {sectors.at(-1)?.s} {t('coldest')}</span></>}
-          sub={t('Each tile is a liquid stock ranked against all others today: price momentum 12m, stretch above its 200-day average and crowd (20-day traded value vs its year). Click a tile for its history.')}>
+          sub={t('Each tile is a liquid stock coloured by H, its heat ranked against all others today: A price extension, B money attention, C footprints. Price paid (V) and fragility (F) are kept apart, in the hover card and on EQ HEAT. Click a tile for its history.')}>
           <Stat v={`${Math.round(hotShare * 100)}%`} k='stocks above p80' color={HOT} />
           <Stat v={pp(mkt.heat3)} k='market heat' color={heatColor(mkt.heat3)} />
           <Stat v={rows.length} k='liquid names' />
@@ -429,7 +450,7 @@ function StockHeat({ d }: { d: HeatData }) {
                 <div className='flex min-w-0 flex-wrap gap-[3px]'>
                   {xs.map((r) => (
                     <button key={r.sym} onClick={() => setSym(r.sym)}
-                      onMouseMove={(e) => tipAt(e, { title: `${r.sym} · ${r.sector}`, rows: [['heat (rank)', pp(r.heat)], ['12m return', `${pc(r.mom)} (${pp(r.p.mom)})`], ['vs 200-day average', `${pc(r.stretch)} (${pp(r.p.stretch)})`], ['crowd 20d / 250d', `${r.crowd?.toFixed(2)} (${pp(r.p.crowd)})`], ['from 52-week high', pc(r.dd)], ['20 sessions', pc(r.d20)], ['traded value', `${r.adv_bn} bn/day`]], src: 'price cache', asOf: d.stocks.as_of })}
+                      onMouseMove={(e) => tipAt(e, { title: `${r.sym} · ${r.sector}`, rows: [['H heat (rank)', pp(r.heat)], ['A price / B money / C footprints', `${pp(r.fam?.price)} / ${pp(r.fam?.crowd)} / ${pp(r.fam?.footprint)}`], ['V price paid (own 5y)', pp(r.V?.v)], ['F fragility', `${pp(r.F?.f)} (foreign ${r.F?.foreign_share == null ? '–' : Math.round(r.F.foreign_share * 100) + '%'})`], ['context: news / filings 14d', `${r.ctx?.news14 ?? '–'} / ${r.ctx?.filings14 ?? '–'}`], ['context: foreign net 20d', pc(r.ctx?.f20)], ['traded value', `${r.adv_bn} bn/day`]], src: 'price cache', asOf: d.stocks.as_of })}
                       className={cn('h-6 w-[46px] rounded-sm font-mono text-[10px] font-semibold text-white/90 transition-transform hover:scale-110', sym === r.sym && 'ring-2 ring-[#e8a33d]')}
                       style={{ background: heatColor(r.heat), opacity: 0.55 + 0.45 * Math.min(1, Math.log10(1 + r.adv_bn) / 2) }}>
                       {r.sym}
@@ -478,7 +499,7 @@ function StockHeat({ d }: { d: HeatData }) {
   )
 }
 
-export function StockPanel({ sym, shocks, now, tall }: { sym: string; shocks: Shock[]; now?: StockRow; tall?: boolean }) {
+export function StockPanel({ sym, now, tall }: { sym: string; shocks?: Shock[]; now?: StockRow; tall?: boolean }) {
   const s = useStockHeat(sym)
   const [ref, { w }] = useSize<HTMLDivElement>({ w: 300, h: 100 })
   const [hov, setHov] = useState<number | null>(null)
@@ -486,11 +507,23 @@ export function StockPanel({ sym, shocks, now, tall }: { sym: string; shocks: Sh
   if (s.isLoading) return <div className='grid h-full place-items-center text-[12px] text-ink-3'>{t('loading')} {sym} …</div>
   if (!d || d.error) return <div className='p-3 text-[12px] text-ink-3'>{sym}: {d?.error ?? String(s.error ?? '')}</div>
   const ms = d.months.filter((m) => m.close != null)
-  const n = ms.length, L = 54, R = 8, H = tall ? 230 : 110
+  const n = ms.length, L = tall ? 104 : 54, R = 8, H = tall ? 210 : 110
   const x = (i: number) => L + (i / Math.max(1, n - 1)) * (w - L - R)
   const step = (w - L - R) / Math.max(1, n - 1)
   const cs = ms.map((m) => m.close!), lo = Math.min(...cs), hi = Math.max(...cs)
-  const y = (v: number) => 56 + H - ((Math.log(v) - Math.log(lo)) / Math.max(1e-9, Math.log(hi) - Math.log(lo))) * H
+  // strips on top: the combined heat vs the market and vs itself; tall: its families and foreign flow (context)
+  const strips: { k: string; label: string; col: (m: (typeof ms)[number]) => string; bold?: boolean }[] = [
+    { k: 'x', label: 'vs market', col: (m) => heatColor(m.xs), bold: true },
+    { k: 'o', label: 'vs itself', col: (m) => heatColor(m.own), bold: true },
+    ...(tall ? [
+      ...FAM_HIST.map(([fk, nm]) => ({ k: fk, label: nm, col: (m: (typeof ms)[number]) => heatColor(m.fam?.[fk]) })),
+      { k: 'v', label: 'V price paid', col: (m: (typeof ms)[number]) => heatColor(m.V) },
+      { k: 's', label: 'F foreign share', col: (m: (typeof ms)[number]) => heatColor(m.raw.foreign_share == null ? null : Math.min(1, m.raw.foreign_share / 0.49)) },
+      { k: 'f', label: 'foreign flow (ctx)', col: (m: (typeof ms)[number]) => flowColor(m.raw.f20) },
+    ] : []),
+  ]
+  const SH = tall ? 11 : 12, T = strips.length * (SH + 3) + 14
+  const y = (v: number) => T + H - ((Math.log(v) - Math.log(lo)) / Math.max(1e-9, Math.log(hi) - Math.log(lo))) * H
   const cur = hov != null ? ms[hov] : ms[n - 1]
   return (
     <div className='flex min-h-0 flex-1 flex-col overflow-auto px-3 py-2 text-[11.5px]'>
@@ -500,11 +533,16 @@ export function StockPanel({ sym, shocks, now, tall }: { sym: string; shocks: Sh
       </div>
       <div ref={ref} className='relative mt-1' onMouseLeave={() => setHov(null)}
         onMouseMove={(e) => { const r = ref.current!.getBoundingClientRect(); setHov(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - L) / (w - L - R)) * (n - 1))))) }}>
-        <svg width={w} height={56 + H + 18} className='block'>
-          <text x='0' y='12' fontSize='10' fill='#8b919c'>{t('vs market')}</text>
-          {ms.map((m, i) => <rect key={'x' + m.m} x={x(i) - step / 2} y='4' width={step + 0.4} height='12' fill={heatColor(m.xs)} />)}
-          <text x='0' y='30' fontSize='10' fill='#8b919c'>{t('vs itself')}</text>
-          {ms.map((m, i) => <rect key={'o' + m.m} x={x(i) - step / 2} y='22' width={step + 0.4} height='12' fill={heatColor(m.own)} />)}
+        <svg width={w} height={T + H + 18} className='block'>
+          {strips.map((st, k) => {
+            const yy = 4 + k * (SH + 3) + (k >= 2 ? 6 : 0)
+            return (
+              <g key={st.k}>
+                <text x='0' y={yy + SH - 2} fontSize={st.bold ? 10 : 9} fill={st.bold ? '#c9ced8' : '#8b919c'}>{t(st.label)}</text>
+                {ms.map((m, i) => <rect key={st.k + m.m} x={x(i) - step / 2} y={yy} width={step + 0.4} height={SH} fill={st.col(m)} />)}
+              </g>
+            )
+          })}
           <polyline points={ms.map((m, i) => `${x(i)},${y(m.close!)}`).join(' ')} fill='none' stroke='#c9ced8' strokeWidth='1.3' />
           {d.episodes.map((e, k) => {
             const i = ms.findIndex((m) => m.m === e.m)
@@ -512,8 +550,8 @@ export function StockPanel({ sym, shocks, now, tall }: { sym: string; shocks: Sh
             const col = e.xs_before == null ? '#666c78' : e.xs_before >= 2 / 3 ? HOT : e.xs_before <= 1 / 3 ? COLD : '#8b919c'
             return <g key={k}><circle cx={x(i)} cy={y(ms[i].close!)} r='4.5' fill='#13161b' stroke={col} strokeWidth='1.5' /><text x={x(i)} y={y(ms[i].close!) + 2.6} fontSize='6.5' textAnchor='middle' fill={col} fontWeight='700'>{SHOCK_GLYPH[e.shock]}</text></g>
           })}
-          {ms.filter((m) => m.m.endsWith('-01') && +m.m.slice(0, 4) % 3 === 0).map((m) => { const i = ms.indexOf(m); return <text key={m.m} x={x(i)} y={56 + H + 14} fontSize='9.5' fill='#666c78' textAnchor='middle'>{m.m.slice(0, 4)}</text> })}
-          {hov != null && <line x1={x(hov)} x2={x(hov)} y1='2' y2={56 + H} stroke='#e8a33d' />}
+          {ms.filter((m) => m.m.endsWith('-01') && +m.m.slice(0, 4) % 3 === 0).map((m) => { const i = ms.indexOf(m); return <text key={m.m} x={x(i)} y={T + H + 14} fontSize='9.5' fill='#666c78' textAnchor='middle'>{m.m.slice(0, 4)}</text> })}
+          {hov != null && <line x1={x(hov)} x2={x(hov)} y1='2' y2={T + H} stroke='#e8a33d' />}
         </svg>
       </div>
       <div className='grid grid-cols-4 gap-1 border-y border-desk-rule py-1 text-center'>
@@ -522,18 +560,19 @@ export function StockPanel({ sym, shocks, now, tall }: { sym: string; shocks: Sh
         <div><div style={{ color: heatColor(cur.own) }}>{pp(cur.own)}</div><div className='text-[9.5px] text-ink-3'>{t('vs itself')}</div></div>
         <div><div className='font-mono'>{pc(cur.raw.mom)}</div><div className='text-[9.5px] text-ink-3'>{t('12m return')}</div></div>
       </div>
-      <b className='pt-2 text-[12px]'>{t('This stock around the market’s shocks')}</b>
-      <div className='text-[10.5px] text-ink-3'>{t('its heat 3 months before (vs market), its return in the 3 months to the shock and in the 6 after')}</div>
+      <b className='pt-2 text-[12px]'>{t('This stock when a needle came')}</b>
+      <div className='text-[10.5px] text-ink-3'>{t('its heat H at the month end before, then vs VNINDEX: the worst drop in 60 sessions, the first 20 sessions, and whether it was back by session 120')}</div>
       <table className='mt-1 w-full text-[10.5px]'>
-        <thead className='text-ink-3'><tr><th className='text-left font-normal'>{t('shock')}</th><th className='text-left font-normal'>{t('month')}</th><th className='font-normal'>{t('heat')}</th><th className='text-right font-normal'>{t('during')}</th><th className='text-right font-normal'>{t('6m after')}</th></tr></thead>
+        <thead className='text-ink-3'><tr><th className='text-left font-normal'>{t('needle')}</th><th className='text-left font-normal'>{t('day 0')}</th><th className='font-normal'>H</th><th className='text-right font-normal'>{t('max drop 60s')}</th><th className='text-right font-normal'>{t('20s')}</th><th className='text-right font-normal'>{t('back by 120s')}</th></tr></thead>
         <tbody>
-          {d.episodes.slice().reverse().map((e, k) => (
+          {(d.impact ?? []).slice().reverse().map((e, k) => (
             <tr key={k} className='border-t border-desk-rule/40'>
-              <td className='text-ink-2'>{SHOCK_GLYPH[e.shock]} {shocks.find((s) => s.key === e.shock)?.name.split(' ')[0]}</td>
-              <td className='font-mono text-ink-3'>{e.m}</td>
-              <td className='text-center font-mono' style={{ color: heatColor(e.xs_before) }}>{pp(e.xs_before)}</td>
-              <td className='text-right font-mono'>{pc(e.during)}</td>
-              <td className='text-right font-mono' style={{ color: e.after == null ? undefined : e.after >= 0 ? '#26a69a' : '#ef5350' }}>{pc(e.after)}</td>
+              <td className='text-ink-2'>{t(NEEDLE[e.shock] ?? e.shock)}</td>
+              <td className='font-mono text-ink-3'>{e.d0}</td>
+              <td className='text-center font-mono' style={{ color: heatColor(e.h) }}>{pp(e.h)}</td>
+              <td className='text-right font-mono' style={{ color: e.dd60 == null ? undefined : e.dd60 <= -0.15 ? '#ef5350' : e.dd60 <= -0.07 ? '#e8a33d' : undefined }}>{pc(e.dd60)}</td>
+              <td className='text-right font-mono'>{pc(e.d20)}</td>
+              <td className='text-right'>{e.rec == null ? '–' : e.rec ? <span className='text-[#26a69a]'>{t('yes')}</span> : <span className='text-[#ef5350]'>{t('no')}</span>}</td>
             </tr>
           ))}
         </tbody>

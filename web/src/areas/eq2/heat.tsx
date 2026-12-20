@@ -6,7 +6,7 @@ import { Link } from '@tanstack/react-router'
 import { Frame } from '@/widgets/frame'
 import type { WidgetProps } from '@/screens/types'
 import { t } from '@/lib/i18n'
-import { HOT, StockPanel, heatColor, pp, useHeat, word } from '@/areas/map/heat'
+import { HOT, NEEDLE, StockPanel, flowColor, heatColor, meetsBar, pp, useHeat, word } from '@/areas/map/heat'
 import { pc } from '@/areas/map/kit'
 import { gate, NA, symOf } from './common'
 
@@ -18,7 +18,7 @@ export function HeatHistory({ size, params }: WidgetProps) {
   const g = gate(h, SRC)
   return (
     <Frame title='Heat history and shocks' size={size} src={`${SRC} · /api/heat/stock/${sym}`}
-      head={<span className='text-[10.5px] text-[#e8a33d]'>{t('exploratory, context only')}</span>}>
+      head={<span className='text-[10.5px] text-[#e8a33d]'>{t('survivors only, exploratory: not a test')}</span>}>
       {g ?? (h.data ? <div className='h-full overflow-auto'><StockPanel sym={sym} shocks={h.data.shocks} now={h.data.stocks.rows.find((r) => r.sym === sym)} tall /></div> : null)}
     </Frame>
   )
@@ -36,17 +36,35 @@ export function HeatToday({ size, params }: WidgetProps) {
   const peers = d.stocks.rows.filter((r) => r.sector === row.sector).sort((a, b) => b.heat - a.heat)
   const rank = peers.findIndex((r) => r.sym === sym) + 1
   const mkt = d.months.at(-1)!
-  const parts: [string, string, number | undefined, string][] = [
-    ['Price momentum', '12-month return', row.p.mom, pc(row.mom)],
-    ['Stretch', 'vs its 200-day average', row.p.stretch, pc(row.stretch)],
-    ['Crowd', '20 / 250-session traded value', row.p.crowd, row.crowd?.toFixed(2)],
+  const fam = row.fam ?? {}
+  const n = (v: number | null | undefined, d = 2) => (v == null ? '–' : v.toFixed(d))
+  const ev = Object.fromEntries((d.stocks.families ?? []).map((f) => [f.key, f.evidence ?? '']))
+  const families: { k: string; name: string; measures: [string, string][] }[] = [
+    { k: 'price', name: 'A Price extension', measures: [['12-1 month return', pc(row.mom)], ['vs 200-day average', pc(row.stretch)], ['from 52-week high', pc(row.dd)]] },
+    { k: 'crowd', name: 'B Money attention', measures: [['traded value 20 / 250', n(row.crowd)], ['5 / 20', n(row.accel)]] },
+    { k: 'footprint', name: 'C Footprints', measures: [['footprint days, 60 sessions', String(row.fp60 ?? '–')], ['ceiling closes, 20 sessions', String(row.ceil20 ?? '–')]] },
   ]
+  const V = row.V, Fr = row.F, cx = row.ctx
+  const pct = (v: number | null | undefined) => (v == null ? '–' : `${Math.round(v * 100)}%`)
+  const Bar = ({ p, color }: { p: number | null | undefined; color: string }) => (
+    <div className='relative my-0.5 h-1.5 rounded-full bg-[#1a1e26]'>{p != null && <div className='absolute inset-y-0 left-0 rounded-full' style={{ width: `${p * 100}%`, background: color }} />}</div>
+  )
+  const Axis = ({ title, sub, p, color, children, dashed }: { title: string; sub: string; p?: number | null; color?: string; children: React.ReactNode; dashed?: boolean }) => (
+    <div className={`rounded border px-1.5 py-1 ${dashed ? 'border-dashed border-desk-rule' : 'border-desk-rule/60'}`}>
+      <div className='flex items-baseline gap-1'><span className='flex-none whitespace-nowrap font-semibold text-ink'>{t(title)}</span><span className='truncate text-[10px] text-ink-3'>{t(sub)}</span>
+        {p !== undefined && <span className='ml-auto w-9 flex-none text-right font-mono' style={{ color }}>{pp(p)}</span>}</div>
+      {p !== undefined && <Bar p={p} color={color ?? '#8b919c'} />}
+      <div className='flex flex-wrap gap-x-3 text-[10.5px]'>{children}</div>
+    </div>
+  )
+  const M = ({ k, v, c }: { k: string; v: string; c?: string }) => <span><span className='text-ink-3'>{t(k)}</span> <span className='font-mono text-ink-2' style={{ color: c }}>{v}</span></span>
+
   return (
-    <Frame title='Heat today' size={size} src={SRC} asOf={d.stocks.as_of}>
+    <Frame title='Heat today' size={size} src={SRC} asOf={d.stocks.as_of} head={<span className='text-[10.5px] text-ink-3'>{d.stocks.framework}</span>}>
       <div className='flex h-full flex-col gap-2 overflow-auto p-2 text-[11.5px]'>
         <div className='flex items-end gap-3'>
           <div>
-            <div className='text-[10px] uppercase tracking-wide text-ink-3'>{t('vs all liquid stocks')}</div>
+            <div className='text-[10px] uppercase tracking-wide text-ink-3'>{t('H heat vs all liquid stocks')}</div>
             <div className='text-[26px] font-semibold leading-none' style={{ color: heatColor(row.heat) }}>{pp(row.heat)}</div>
             <div className='text-ink-2'>{t(word(row.heat))}</div>
           </div>
@@ -56,13 +74,32 @@ export function HeatToday({ size, params }: WidgetProps) {
             <div className='text-ink-3'>{t(row.sector)}</div>
           </div>
         </div>
-        {parts.map(([name, what, p, raw]) => (
-          <div key={name} title={t(what)}>
-            <div className='flex items-baseline gap-1'><span className='text-ink'>{t(name)}</span><span className='text-[10px] text-ink-3'>{t(what)}</span>
-              <span className='ml-auto font-mono text-ink-2'>{raw}</span><span className='w-9 text-right font-mono' style={{ color: heatColor(p) }}>{pp(p)}</span></div>
-            <div className='relative h-1.5 rounded-full bg-[#1a1e26]'>{p != null && <div className='absolute inset-y-0 left-0 rounded-full' style={{ width: `${p * 100}%`, background: heatColor(p) }} />}</div>
-          </div>
-        ))}
+        <div className='text-[10px] uppercase tracking-wide text-ink-3'>{t('H: three families, each ranked against all liquid stocks, equal weights')}</div>
+        {families.map((fm) => {
+          const p = fam[fm.k]
+          return (
+            <div key={fm.k} title={ev[fm.k]} className='rounded border border-desk-rule/50 px-1.5 py-1'>
+              <div className='flex items-baseline gap-1'><span className='flex-none whitespace-nowrap font-semibold text-ink'>{t(fm.name)}</span><span className='truncate text-[10px] text-ink-3'>{t(ev[fm.k] ?? '')}</span>
+                <span className='ml-auto w-9 flex-none text-right font-mono' style={{ color: heatColor(p) }}>{pp(p)}</span></div>
+              <Bar p={p} color={heatColor(p)} />
+              <div className='flex flex-wrap gap-x-3 text-[10.5px]'>{fm.measures.map(([k, v]) => <M key={k} k={k} v={v} />)}</div>
+            </div>
+          )
+        })}
+        <Downside d={d} h={row.heat} />
+        <div className='pt-1 text-[10px] uppercase tracking-wide text-ink-3'>{t('separate axes, never blended into H')}</div>
+        <Axis title='V Price paid' sub={V?.bank ? 'vs its own 5 years; banks PB only' : 'vs its own 5 years (expensive = high)'} p={V?.v ?? null} color='#b48ead'>
+          <M k='PB percentile' v={pp(V?.pb_own)} />{!V?.bank && <M k='PE percentile' v={pp(V?.pe_own)} />}<M k='implied growth' v={t('gap')} />
+        </Axis>
+        <Axis title='F Fragility' sub='who could be forced to sell; rank vs liquid stocks' p={Fr?.f ?? null} color='#e8a33d'>
+          <M k='foreign incl. ETF share' v={pct(Fr?.foreign_share)} /><M k='room used' v={pct(Fr?.room_used)} /><M k='floor-lock days, 2 years' v={String(Fr?.locks2y ?? '–')} />
+          <M k='margin list' v={t(Fr?.margin_list ?? 'unknown')} /><M k='fund clusters, days to clear' v={t('gap')} />
+        </Axis>
+        <Axis title='Context' sub='shown, not scored' dashed>
+          <M k='news, 14 days' v={String(cx?.news14 ?? '–')} /><M k='filings' v={String(cx?.filings14 ?? '–')} />
+          <M k='foreign net, 20 sessions' v={pc(cx?.f20)} c={flowColor(cx?.f20)} /><M k='60 sessions' v={pc(cx?.f60)} c={flowColor(cx?.f60)} />
+          <span className='w-full text-[10px] text-ink-3'>{t('feed since')} {d.stocks.feed_from ?? '–'}; {t('foreign flow sign is ambiguous')}</span>
+        </Axis>
         <div className='grid grid-cols-3 gap-1 border-y border-desk-rule py-1 text-center'>
           <div><div className='font-mono'>{pc(row.dd)}</div><div className='text-[9.5px] text-ink-3'>{t('from 52-week high')}</div></div>
           <div><div className='font-mono'>{pc(row.d20)}</div><div className='text-[9.5px] text-ink-3'>{t('20 sessions')}</div></div>
@@ -87,5 +124,40 @@ export function HeatToday({ size, params }: WidgetProps) {
         </div>
       </div>
     </Frame>
+  )
+}
+
+/** The heat as a downside line (FRAMEWORK §0, §5 4a): if a needle comes, how hard names in this H tercile were hit. */
+function Downside({ d, h }: { d: NonNullable<ReturnType<typeof useHeat>['data']>; h: number }) {
+  const im = d.stock_impact
+  if (!im) return null
+  const tn = h >= 2 / 3 ? 'hot' : h <= 1 / 3 ? 'cold' : 'mid'
+  const key = (m: string) => `${tn}_${m}` as 'hot_dd60'
+  return (
+    <div className='rounded border border-[#ef5350]/40 bg-[#ef5350]/5 px-1.5 py-1 text-[10.5px]'>
+      <div className='flex items-baseline gap-1'><span className='flex-none whitespace-nowrap font-semibold text-ink'>{t('If a needle comes')}</span>
+        <span className='truncate text-[10px] text-ink-3'>{t('names in this H tercile')} ({t(tn)}) {t('vs VNINDEX; survivors only, exploratory; not a buy or sell cue')}</span></div>
+      <table className='mt-0.5 w-full'>
+        <thead className='text-ink-3'><tr><th className='text-left font-normal'>{t('needle')}</th><th className='text-right font-normal'>n</th><th className='text-right font-normal'>{t('this tercile, max drop 60s')}</th><th className='text-right font-normal'>{t('hot / cold')}</th><th className='text-right font-normal'>IC (t)</th><th className='text-right font-normal'>{t('back by 120s')}</th></tr></thead>
+        <tbody>
+          {im.order.map((k) => {
+            const x = im.types[k]
+            if (!x || !x.n) return null
+            const ok = meetsBar(x)
+            return (
+              <tr key={k} className={k === 'all' ? 'border-t border-desk-rule/60 text-ink-2' : ''}>
+                <td className='text-ink-2'>{t(NEEDLE[k] ?? x.name)}{ok && <span className='ml-1 rounded bg-[#e8a33d]/20 px-1 text-[9px] text-[#e8a33d]' title={t('IC < 0, t <= -2, same sign in both halves, >= 8 events: meets the bar on survivors; still exploratory')}>{t('bar met')}</span>}</td>
+                <td className='text-right font-mono text-ink-3'>{x.n}</td>
+                <td className='text-right font-mono' style={{ color: (x[key('dd60')] ?? 0) <= -0.1 ? '#ef5350' : undefined }}>{pc(x[key('dd60')])}</td>
+                <td className='text-right font-mono'><span style={{ color: HOT }}>{pc(x.hot_dd60, 0)}</span> / <span className='text-[#4c8dff]'>{pc(x.cold_dd60, 0)}</span></td>
+                <td className='text-right font-mono' style={{ color: ok ? '#e8a33d' : undefined }}>{x.ic_dd60 == null ? '–' : `${x.ic_dd60.toFixed(2)} (${x.t_dd60 ?? '–'})`}</td>
+                <td className='text-right font-mono'>{x[key('rec') as 'hot_rec'] == null ? '–' : `${Math.round((x[key('rec') as 'hot_rec'] ?? 0) * 100)}%`}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      <div className='pt-0.5 text-[10px] text-ink-3'>{t('IC = rank correlation of H with the drop, per event, averaged; below 0 means hotter names fell deeper. Sector and company needles: not measured yet.')}</div>
+    </div>
   )
 }

@@ -170,7 +170,7 @@ def market() -> dict:
                   for k, c, s, n, w in MARKET_PARTS + LEV_PARTS],
         "shocks": [{"key": k, "col": c, "op": o, "line": l, "name": n, "what": w} for k, c, o, l, n, w in SHOCKS],
         "episodes": episodes, "split": split, "baseline": baseline, "lag": LAG, "after": AFTER,
-        "lev_as_of": lev_asof, "stocks": stocks_now(), "stock_split": stock_split(flag, idx),
+        "lev_as_of": lev_asof, "stocks": stocks_now(), "stock_split": stock_split(flag, idx), "stock_impact": stock_impact(),
         "rules": {
             "percentile": f"point in time: each month ranked among the months up to it (needs {MIN_MONTHS}; leverage quarterly, needs 8)",
             "heat3": "mean percentile of momentum, stretch and crowd (the exploratory split's heat)",
@@ -183,34 +183,131 @@ def market() -> dict:
 
 
 # --------------------------------------------------------------------------- stock level
+# research/equity/heat/FRAMEWORK.md (draft, inbox Q-20261220-19): three axes, never blended into one score.
+#   H heat: families A price extension, B money attention, C footprints; each measure a cross-section rank among liquid
+#     names (20-day traded value >= 1bn VND), a family the mean of its ranks, H the equal-weight mean of the families
+#     present (needs 2 of 3), re-ranked. Equal weights: no weights have been measured.
+#   V price paid: PB and PE (earnings > 0) percentile in the stock's own last 5 years; banks PB only. Own PB did not
+#     separate outcomes in the crowd study, so it is its own axis.
+#   F fragility: foreign (incl. ETF) ownership share; the 2-year floor-lock count. Fund clusters, days to clear
+#     disclosed funds and margin-list status are gaps here (margin list: unknown, not guessed).
+# Context, not scored: news and filings counts (the feed starts 2026-12-11), foreign net flow (sign ambiguous).
+FAMILIES = [
+    ("price", "A Price extension", "12-1 month return, % above the 200-day average, close / 52-week high", "context (momentum reversed in the stockopp test)"),
+    ("crowd", "B Money attention", "traded value 20 / 250 sessions (as crowd.py) and 5 / 20 sessions", "20/250 a measured lean (crowd study +4.5 pts 6m, t 1.8); 5/20 lore"),
+    ("footprint", "C Footprints", "rumour-rule footprint days in 60 sessions (+4% on 3x the 60-day median value) and ceiling closes in 20", "footprints an operator-approved rule (pre-catalyst study); ceiling closes lore"),
+]
+CEIL = {"HSX": 0.07, "HOSE": 0.07, "HNX": 0.10, "UPCOM": 0.15}
+NEWS_SOURCES = {"cafef-news", "news", "vietstock"}
+
+
+def _board_lines(cols, off: float) -> pd.Series:
+    from desk.equity import data
+    lst = data.listing()
+    return pd.Series({c: CEIL.get(str((lst.get(c) or {}).get("board") or "HSX").upper(), 0.07) - off for c in cols})
+
+
+def _daily_parts(C: pd.DataFrame, V: pd.DataFrame) -> dict:
+    from desk.equity import rumour
+    r1 = C.pct_change(fill_method=None)
+    med = V.rolling(60, min_periods=40).median().shift(1)
+    fp = (r1 >= rumour.FP_RET) & (V >= rumour.FP_VOL_X * med) & (med >= rumour.FP_MIN_ADV)
+    ceil = r1.ge(_board_lines(C.columns, 0.005), axis=1)
+    return {
+        "close": C,
+        "mom": C.shift(21) / C.shift(250) - 1,
+        "stretch": C / C.rolling(200, min_periods=180).mean() - 1,
+        "high": C / C.rolling(252, min_periods=200).max() - 1,
+        "crowd": V.rolling(20, min_periods=15).mean() / V.rolling(250, min_periods=200).mean(),
+        "accel": V.rolling(5, min_periods=4).mean() / V.rolling(20, min_periods=15).mean(),
+        "fp60": fp.astype(float).rolling(60, min_periods=20).sum(),
+        "ceil20": ceil.astype(float).rolling(20, min_periods=10).sum(),
+        "adv": V.rolling(20, min_periods=15).mean(),
+    }
+
+
+def _own_roll_pct(D: pd.DataFrame, win: int = 60, min_n: int = 24) -> pd.DataFrame:
+    """Each value's percentile in the stock's own trailing window (point in time)."""
+    A = D.to_numpy(dtype=float)
+    out = np.full(A.shape, np.nan)
+    for j in range(A.shape[1]):
+        col = A[:, j]
+        for i in range(A.shape[0]):
+            v = col[i]
+            if np.isnan(v):
+                continue
+            w = col[max(0, i - win + 1): i + 1]
+            w = w[~np.isnan(w)]
+            if len(w) < min_n:
+                continue
+            out[i, j] = ((w < v).sum() + 0.5 * ((w == v).sum() - 1)) / (len(w) - 1)
+    return pd.DataFrame(out, index=D.index, columns=D.columns)
+
+
+_VAL = None
+
+
+def _val_own() -> dict:
+    """V by month: PB and PE (earnings > 0) percentile in each stock's own last 60 months; banks PB only."""
+    global _VAL
+    if _VAL is None:
+        from desk.equity import data, macro_matrix as mm
+        Cap, E, B, _ = mm.valuation_panel()
+        idx = pd.to_datetime(Cap.index).to_period("M")
+        pb = (Cap / B).where(B > 0)
+        pe = (Cap / E).where(E > 0)
+        pb.index = pe.index = idx
+        pbp, pep = _own_roll_pct(pb), _own_roll_pct(pe)
+        banks = [c for c in pep.columns if data.sector_of(c) == "Banks"]
+        pep[banks] = np.nan
+        v = pd.concat([pbp.stack(future_stack=True).rename("pb"), pep.stack(future_stack=True).rename("pe")], axis=1).mean(axis=1).unstack()
+        _VAL = {"pb": pbp, "pe": pep, "v": v.reindex(columns=pbp.columns)}
+    return _VAL
+
+
+def _heat(P: dict, live: pd.DataFrame) -> dict:
+    """H: cross-section ranks of A, B, C among the live names, the mean of the families present (>= 2), re-ranked."""
+    rk = lambda D: D.where(live).rank(axis=1, pct=True)  # noqa: E731
+    fam = {
+        "price": (rk(P["mom"]) + rk(P["stretch"]) + rk(P["high"])) / 3,
+        "crowd": (rk(P["crowd"]) + rk(P["accel"])) / 2,
+        "footprint": rk(P["fp60"] + P["ceil20"]),
+    }
+    stack = np.stack([f.to_numpy(dtype=float) for f in fam.values()])
+    n = (~np.isnan(stack)).sum(axis=0)
+    with np.errstate(all="ignore"):
+        tot = np.nansum(stack, axis=0)
+    mean = np.where(n >= 2, tot / np.maximum(n, 1), np.nan)
+    return {"families": fam, "combined": pd.DataFrame(mean, index=live.index, columns=live.columns).rank(axis=1, pct=True)}
+
+
+_FR = None
+
+
 def _stock_frames():
+    """Monthly frames from the long HOSE panel (2012 on; survivors only), with A/B/C and H."""
+    global _FR
+    if _FR is not None:
+        return _FR
     from desk.equity.cycles import _panel
     C, V = _panel()
-    C.index = pd.to_datetime(C.index)
-    V.index = pd.to_datetime(V.index)
+    C.index, V.index = pd.to_datetime(C.index), pd.to_datetime(V.index)
     C, V = C[~C.index.duplicated()], V[~V.index.duplicated()]
+    D = _daily_parts(C, V)
     me = C.resample("ME").last().index
     me = me[me <= C.index[-1] + pd.offsets.MonthEnd(0)]
-    pick = lambda D: D.reindex(D.index.union(me)).ffill().reindex(me)  # noqa: E731
-    v20, v250 = V.rolling(20, min_periods=15).mean(), V.rolling(250, min_periods=200).mean()
-    F = {
-        "close": pick(C),
-        "mom": pick(C / C.shift(250) - 1),
-        "stretch": pick(C / C.rolling(200, min_periods=180).mean() - 1),
-        "crowd": pick(v20 / v250),
-        "adv": pick(v20),
-    }
+    pick = lambda X: X.reindex(X.index.union(me)).ffill().reindex(me)  # noqa: E731
+    F = {k: pick(v) for k, v in D.items()}
     for k in F:
         F[k].index = F[k].index.to_period("M")
+    hm = _heat(F, F["adv"] >= 1e9)
+    F["fam"], F["combined"] = hm["families"], hm["combined"]
+    _FR = F
     return F
 
 
 def _xs_heat(F) -> pd.DataFrame:
-    """Each month, each stock's cross-section percentile of momentum, stretch and crowd, averaged, re-ranked."""
-    live = F["adv"] >= 1e9
-    parts = [F[k].where(live).rank(axis=1, pct=True) for k in ("mom", "stretch", "crowd")]
-    m = (parts[0] + parts[1] + parts[2]) / 3
-    return m.rank(axis=1, pct=True)
+    return F["combined"]
 
 
 def stock_split(flag: pd.DataFrame, idx) -> dict:
@@ -267,14 +364,57 @@ def stock_split(flag: pd.DataFrame, idx) -> dict:
     return out
 
 
+
+def _feed_counts(days: int = 14) -> tuple[dict, dict, str | None]:
+    from desk.equity import journal_dir
+    p = journal_dir() / "disclosures.jsonl"
+    news, fil, first = {}, {}, None
+    if not p.exists():
+        return news, fil, None
+    cut = (pd.Timestamp.today().normalize() - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+    for line in p.open():
+        try:
+            x = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        seen = str(x.get("seen") or "")[:10]
+        if seen and (first is None or seen < first):
+            first = seen
+        d = str(x.get("date") or "")[:10]
+        if d < cut or not x.get("symbol"):
+            continue
+        srcs = {x.get("source")} | set(x.get("sources") or [])
+        tgt = news if srcs & NEWS_SOURCES else fil
+        tgt[x["symbol"]] = tgt.get(x["symbol"], 0) + 1
+    return news, fil, first
+
+
+def _foreign(sym: str) -> pd.DataFrame | None:
+    from desk.equity import data
+    p = data.cache("foreign", f"{sym}.parquet")
+    if not p.exists():
+        return None
+    f = pd.read_parquet(p)
+    f.index = pd.to_datetime(f.index)
+    return f[~f.index.duplicated()]
+
+
+def _locks_2y(df: pd.DataFrame, sym: str) -> int | None:
+    from desk.equity import exitliq
+    try:
+        return int(exitliq.locked_days(df, exitliq._band(sym)).tail(504).sum())
+    except Exception:                              # noqa: BLE001
+        return None
+
+
 def stocks_now() -> dict:
-    """Today's stock heat across the universe, from the fresh price cache (cross-section percentiles)."""
+    """Today's H (A/B/C), V and F across the liquid universe, with context lines (fresh price cache)."""
     from desk.equity import data
     try:
         syms = data.universe()
     except Exception:                              # noqa: BLE001
         return {"rows": []}
-    rows, asof = [], None
+    C, V, bars = {}, {}, {}
     for s in syms:
         p = data.cache("prices", f"{s}.parquet")
         if not p.exists():
@@ -282,50 +422,107 @@ def stocks_now() -> dict:
         df = pd.read_parquet(p)
         if len(df) < 260:
             continue
-        c, v = df["close"].astype(float), (df["close"] * df["volume"]).astype(float)
-        adv = v.tail(20).mean()
-        if not adv or adv < 1e9:
-            continue
-        ma = c.tail(200).mean()
-        v250 = v.tail(250).mean()
-        asof = max(asof or "", str(df.index[-1])[:10])
-        rows.append({"sym": s, "sector": data.sector_of(s), "mom": c.iloc[-1] / c.iloc[-251] - 1, "stretch": c.iloc[-1] / ma - 1,
-                     "crowd": adv / v250 if v250 else None, "dd": c.iloc[-1] / c.tail(252).max() - 1, "adv": adv, "d20": c.iloc[-1] / c.iloc[-21] - 1})
-    if not rows:
+        df = df[~df.index.duplicated()]
+        bars[s] = df
+        C[s], V[s] = df["close"].astype(float), (df["close"] * df["volume"]).astype(float)
+    if not C:
         return {"rows": []}
-    D = pd.DataFrame(rows).set_index("sym")
-    for k in ("mom", "stretch", "crowd"):
-        D[f"p_{k}"] = D[k].rank(pct=True)
-    D["heat"] = D[["p_mom", "p_stretch", "p_crowd"]].mean(axis=1).rank(pct=True)
-    out = [{"sym": s, "sector": r["sector"], "heat": _f(r["heat"], 3), "mom": _f(r["mom"]), "stretch": _f(r["stretch"]),
-            "crowd": _f(r["crowd"], 3), "dd": _f(r["dd"]), "adv_bn": _f(r["adv"] / 1e9, 1), "d20": _f(r["d20"]),
-            "p": {k: _f(r[f"p_{k}"], 3) for k in ("mom", "stretch", "crowd")}} for s, r in D.iterrows()]
-    return {"rows": out, "as_of": asof, "rule": "liquid universe (>= 1bn VND/day): heat = cross-section rank of the mean "
-            "percentile of momentum 12m, stretch vs 200d, crowd 20/250 traded value"}
+    C, V = pd.DataFrame(C).sort_index().tail(400), pd.DataFrame(V).sort_index().tail(400)
+    P = _daily_parts(C, V)
+    last = {k: v.iloc[[-1]] for k, v in P.items()}
+    live = last["adv"] >= 1e9
+    hm = _heat(last, live)
+    H, fam = hm["combined"].iloc[0], {k: v.iloc[0] for k, v in hm["families"].items()}
+    try:
+        val = _val_own()
+        vrow = {k: val[k].iloc[-1] for k in ("pb", "pe", "v")}
+    except Exception:                              # noqa: BLE001
+        vrow = None
+    news, fil, feed_from = _feed_counts()
+    names = list(live.columns[live.iloc[0].to_numpy()])
+    fr = {}
+    for s in names:
+        f = _foreign(s)
+        lim = f["f_limit"].iloc[-1] if f is not None and len(f) else None
+        f60 = f.tail(60) if f is not None else None
+        fr[s] = {"share": _f(f["f_own"].iloc[-1]) if f is not None and len(f) else None,
+                 "room_used": _f(f["f_own"].iloc[-1] / lim) if lim else None,
+                 "f20": _f(f60["f_net_matched"].tail(20).sum() / f60["value"].tail(20).sum()) if f60 is not None and f60["value"].tail(20).sum() else None,
+                 "f60": _f(f60["f_net_matched"].sum() / f60["value"].sum()) if f60 is not None and f60["value"].sum() else None,
+                 "locks2y": _locks_2y(bars[s], s)}
+    share = pd.Series({s: fr[s]["share"] for s in names}, dtype=float).rank(pct=True)
+    locks = pd.Series({s: fr[s]["locks2y"] for s in names}, dtype=float).rank(pct=True)
+    Fx = pd.concat([share, locks], axis=1).mean(axis=1)
+    rows = []
+    for s in names:
+        if pd.isna(H.get(s)):
+            continue
+        g = lambda k: last[k].iloc[0].get(s)  # noqa: E731
+        c = C[s].dropna()
+        pb = _f(vrow["pb"].get(s), 3) if vrow else None
+        pe = _f(vrow["pe"].get(s), 3) if vrow else None
+        rows.append({
+            "sym": s, "sector": data.sector_of(s), "heat": _f(H[s], 3),
+            "fam": {k: _f(v.get(s), 3) for k, v in fam.items()},
+            "mom": _f(g("mom")), "stretch": _f(g("stretch")), "dd": _f(g("high")), "crowd": _f(g("crowd"), 3),
+            "accel": _f(g("accel"), 3), "fp60": int(g("fp60") or 0), "ceil20": int(g("ceil20") or 0),
+            "V": {"v": _f(vrow["v"].get(s), 3) if vrow else None, "pb_own": pb, "pe_own": pe, "bank": data.sector_of(s) == "Banks"},
+            "F": {"f": _f(Fx.get(s), 3), "foreign_share": fr[s]["share"], "room_used": fr[s]["room_used"], "locks2y": fr[s]["locks2y"],
+                  "margin_list": "unknown"},
+            "ctx": {"news14": news.get(s, 0), "filings14": fil.get(s, 0), "f20": fr[s]["f20"], "f60": fr[s]["f60"]},
+            "adv_bn": _f(g("adv") / 1e9, 1), "d20": _f(c.iloc[-1] / c.iloc[-21] - 1) if len(c) > 21 else None,
+            "p": {"mom": _f(fam["price"].get(s), 3), "stretch": _f(fam["price"].get(s), 3), "crowd": _f(fam["crowd"].get(s), 3)},
+        })
+    return {"rows": rows, "as_of": str(C.index[-1])[:10], "feed_from": feed_from,
+            "families": [{"key": k, "name": n, "what": w, "evidence": e} for k, n, w, e in FAMILIES],
+            "framework": "research/equity/heat/FRAMEWORK.md (draft, Q-20261220-19)",
+            "rule": "H = equal-weight mean of A/B/C cross-section ranks (needs 2), re-ranked; V and F are separate axes; "
+                    "news, filings and foreign flow are context, not scored"}
 
 
 def stock(sym: str) -> dict:
-    """One stock's heat by month vs its own history, and how it did around each market shock."""
+    """One stock's H by month (vs the market and vs itself), A/B/C, V, foreign share, and its record around shocks."""
+    from desk.equity import data
     F = _stock_frames()
     if sym not in F["close"].columns:
-        return {"sym": sym, "error": "not in the long HOSE price panel"}
-    H = _xs_heat(F)[sym]
-    own = {k: pit_pct(F[k][sym].astype(float)) for k in ("mom", "stretch", "crowd")}
-    own_heat = (own["mom"] + own["stretch"] + own["crowd"]) / 3
+        return {"sym": sym, "error": "not in the long HOSE price panel (2012 on, HOSE names)"}
+    H = F["combined"][sym]
+    own_parts = {k: pit_pct(F[k][sym].astype(float)) for k in ("mom", "stretch", "crowd")}
+    own_parts["footprint"] = pit_pct((F["fp60"][sym] + F["ceil20"][sym]).astype(float))
+    OP = pd.concat(own_parts.values(), axis=1)
+    own_heat = OP.mean(axis=1, skipna=True).where(OP.notna().sum(axis=1) >= 3)
     c = F["close"][sym]
-    months = [{"m": str(p), "close": _f(c.iloc[i], 1), "xs": _f(H.iloc[i], 3), "own": _f(own_heat.iloc[i], 3),
-               "pct": {k: _f(own[k].iloc[i], 3) for k in own}, "raw": {k: _f(F[k][sym].iloc[i]) for k in ("mom", "stretch", "crowd")}}
-              for i, p in enumerate(c.index)]
-    from desk.equity import data
+    try:
+        val = _val_own()
+        vser = {k: val[k][sym] if sym in val[k].columns else None for k in ("pb", "pe", "v")}
+    except Exception:                              # noqa: BLE001
+        vser = {"pb": None, "pe": None, "v": None}
+    fx, fs = {}, {}
+    f = _foreign(sym)
+    if f is not None:
+        r = (f["f_net_matched"].rolling(20, min_periods=10).sum() / f["value"].rolling(20, min_periods=10).sum()).resample("ME").last()
+        fx = {str(k.to_period("M")): _f(v) for k, v in r.items()}
+        fs = {str(k.to_period("M")): _f(v) for k, v in f["f_own"].resample("ME").last().items()}
+    gv = lambda k, p: (None if vser[k] is None else _f(vser[k].get(p), 3))  # noqa: E731
+    months = []
+    for i, p in enumerate(c.index):
+        months.append({
+            "m": str(p), "close": _f(c.iloc[i], 1), "xs": _f(H.iloc[i], 3), "own": _f(own_heat.iloc[i], 3),
+            "fam": {k: _f(v[sym].iloc[i], 3) for k, v in F["fam"].items()},
+            "V": gv("v", p), "pct": {k: _f(v.iloc[i], 3) for k, v in own_parts.items()},
+            "raw": {"mom": _f(F["mom"][sym].iloc[i]), "stretch": _f(F["stretch"][sym].iloc[i]), "crowd": _f(F["crowd"][sym].iloc[i], 3),
+                    "fp60": _f(F["fp60"][sym].iloc[i], 0), "ceil20": _f(F["ceil20"][sym].iloc[i], 0),
+                    "pb_own": gv("pb", p), "pe_own": gv("pe", p), "foreign_share": fs.get(str(p)), "f20": fx.get(str(p))},
+        })
     M = pd.read_parquet(data.cache("research", "macro_matrix.parquet"))
     M.index = pd.to_datetime(M.index).to_period("M")
     pos = {p: i for i, p in enumerate(c.index)}
     eps = []
     for k, col, op, line, name, _ in SHOCKS:
         x = M[col].astype(float)
-        f = ((x >= line) if op == ">=" else (x <= line)) & x.notna()
+        fl = ((x >= line) if op == ">=" else (x <= line)) & x.notna()
         for i, p in enumerate(M.index):
-            if not f.iloc[i] or (i > 0 and f.iloc[i - 1]) or p not in pos:
+            if not fl.iloc[i] or (i > 0 and fl.iloc[i - 1]) or p not in pos:
                 continue
             j = pos[p]
             if j < LAG:
@@ -333,9 +530,180 @@ def stock(sym: str) -> dict:
             a = c.iloc[j + AFTER] / c.iloc[j] - 1 if j + AFTER < len(c) else np.nan
             eps.append({"shock": k, "m": str(p), "xs_before": _f(H.iloc[j - LAG], 3), "own_before": _f(own_heat.iloc[j - LAG], 3),
                         "during": _f(c.iloc[j] / c.iloc[j - LAG] - 1), "after": _f(a)})
-    from desk.equity import data as d2
-    return {"sym": sym, "sector": d2.sector_of(sym), "months": months, "episodes": eps,
-            "rule": "xs = rank among liquid HOSE names that month; own = mean point-in-time percentile of the stock's own momentum, stretch, crowd"}
+    return {"sym": sym, "sector": data.sector_of(sym), "months": months, "episodes": eps, "impact": stock_impact_record(sym),
+            "families": [{"key": k, "name": n, "what": w, "evidence": e} for k, n, w, e in FAMILIES],
+            "rule": "survivors only, exploratory: the long HOSE panel has no delisted names, so this history is not a test. "
+                    "xs = H ranked among liquid HOSE names that month (A/B/C); own = mean of the stock's own percentiles "
+                    "of the same measures; V and foreign share shown apart"}
+
+
+# --------------------------------------------------------------------------- impact (FRAMEWORK §0, §5 step 4a)
+# Heat is the bubble, a shock the needle (operator 2026-12-20). A good heat signal predicts how hard a needle hits a
+# name: per shock event, the rank correlation across liquid names between pre-shock H and the impact (max drawdown
+# in 60 sessions and the first-20-session move, both excess to VNINDEX; recovery = back at the pre-shock level vs
+# VNINDEX after 120 sessions), averaged over events with t across events. Market shocks only here: sector and
+# company needles are gaps. Survivors only (long HOSE panel), exploratory.
+IMPACT_EXTRA = [("vni", "VNINDEX -7% in 10 sessions", "the market's own fast fall (first day over the line, 60-session gap)"),
+                ("fwave", "Foreign selling wave", "120-session foreign net at or below its expanding 20th percentile (invest liquidity foreign), wave start, 120-session gap")]
+
+
+def _vni_daily() -> pd.Series:
+    from desk.equity.cycles import long_daily
+    v = long_daily("VNINDEX")["close"]
+    v.index = pd.to_datetime(v.index)
+    return v[~v.index.duplicated()].sort_index()
+
+
+def _gap_starts(trig: pd.Series, gap: int) -> list:
+    out, last = [], None
+    for i, (d, x) in enumerate(trig.items()):
+        if x and (last is None or i - last >= gap):
+            out.append(d)
+            last = i
+    return out
+
+
+def impact_events(index: pd.DatetimeIndex) -> list[tuple[str, pd.Timestamp]]:
+    """Shock events as (type, day 0). Monthly shocks: day 0 = the last session before the onset month."""
+    from desk.equity import data
+    ev = []
+    M = pd.read_parquet(data.cache("research", "macro_matrix.parquet"))
+    M.index = pd.to_datetime(M.index).to_period("M")
+    per = index.to_period("M")
+    for k, col, op, line, _, _ in SHOCKS:
+        x = M[col].astype(float)
+        f = ((x >= line) if op == ">=" else (x <= line)) & x.notna()
+        for i, p in enumerate(M.index):
+            if f.iloc[i] and not (i > 0 and f.iloc[i - 1]):
+                prev = index[per == p - 1]
+                if len(prev):
+                    ev.append((k, prev[-1]))
+    v = _vni_daily().reindex(index).ffill()
+    for d in _gap_starts((v / v.shift(10) - 1) <= -0.07, 60):
+        ev.append(("vni", d))
+    try:
+        fm = pd.read_parquet(data.cache("foreign_market.parquet"))
+        fm.index = pd.to_datetime(fm.index)
+        s120 = (fm["f_net_matched"] / 1e9).rolling(120).sum()
+        q20 = s120.expanding(250).quantile(0.2).shift(1)
+        wave = (s120 <= q20) & q20.notna()
+        start = wave & ~wave.shift(1, fill_value=False)
+        for d in _gap_starts(start, 120):
+            pos = index.searchsorted(d)
+            if pos < len(index):
+                ev.append(("fwave", index[pos]))
+    except Exception:                              # noqa: BLE001
+        pass
+    return sorted(ev, key=lambda e: e[1])
+
+
+def _h_before(F, day0: pd.Timestamp, index: pd.DatetimeIndex) -> pd.Series | None:
+    """H at the last month end at or before day 0."""
+    per = day0.to_period("M")
+    same = index[index.to_period("M") == per]
+    p = per if len(same) and day0 == same[-1] else per - 1
+    return F["combined"].loc[p] if p in F["combined"].index else None
+
+
+def _impact_paths(C: pd.DataFrame, v: pd.Series, i0: int) -> dict:
+    n = len(C)
+    if i0 + 60 >= n:
+        return {}
+    end = min(n, i0 + 121)
+    R = (C.iloc[i0:end] / C.iloc[i0]).div(v.iloc[i0:end] / v.iloc[i0], axis=0)
+    out = {"dd60": R.iloc[:61].min() - 1, "d20": R.iloc[20] - 1}
+    if i0 + 120 < n:
+        out["rec"] = (R.iloc[120] >= 1).astype(float).where(R.iloc[120].notna())
+    return out
+
+
+_IMP = None
+
+
+def stock_impact() -> dict:
+    global _IMP
+    if _IMP is not None:
+        return _IMP
+    from desk.equity.cycles import _panel
+    F = _stock_frames()
+    Cd, Vd = _panel()
+    Cd.index, Vd.index = pd.to_datetime(Cd.index), pd.to_datetime(Vd.index)
+    Cd, Vd = Cd[~Cd.index.duplicated()], Vd[~Vd.index.duplicated()]
+    adv = Vd.rolling(20, min_periods=15).mean()
+    v = _vni_daily().reindex(Cd.index).ffill()
+    names = {k: n for k, _, _, _, n, _ in SHOCKS} | {k: n for k, n, _ in IMPACT_EXTRA}
+    per_type: dict[str, list] = {k: [] for k in names}
+    for k, d0 in impact_events(Cd.index):
+        i0 = Cd.index.get_loc(d0)
+        h = _h_before(F, d0, Cd.index)
+        paths = _impact_paths(Cd, v, i0)
+        if h is None or not paths:
+            continue
+        live = (adv.iloc[i0] >= 1e9) & h.reindex(Cd.columns).notna() & Cd.iloc[i0].notna()
+        hh = h.reindex(Cd.columns)[live]
+        if len(hh) < 30:
+            continue
+        rk = hh.rank(pct=True)
+        row = {"d0": str(d0)[:10], "n": int(len(hh))}
+        for m, s in paths.items():
+            s = s[live]
+            ok = s.notna()
+            if ok.sum() < 30:
+                continue
+            row[f"ic_{m}"] = _f(hh[ok].rank().corr(s[ok].rank()), 3)
+            for tn, sel in (("hot", rk >= 2 / 3), ("cold", rk <= 1 / 3), ("mid", (rk > 1 / 3) & (rk < 2 / 3))):
+                row[f"{tn}_{m}"] = _f(s[ok & sel].mean() if m == "rec" else s[ok & sel].median())
+        per_type[k].append(row)
+
+    def summ(rows):
+        out = {"n": len(rows), "events": rows}
+        for m in ("dd60", "d20", "rec"):
+            ics = [r[f"ic_{m}"] for r in rows if r.get(f"ic_{m}") is not None]
+            if len(ics) >= 2:
+                a = np.array(ics)
+                out[f"ic_{m}"] = _f(a.mean(), 3)
+                out[f"t_{m}"] = _f(a.mean() / (a.std(ddof=1) / math.sqrt(len(a))), 2) if a.std(ddof=1) > 0 else None
+                h1 = [r[f"ic_{m}"] for r in rows if r.get(f"ic_{m}") is not None and r["d0"] < "2020-01-01"]
+                h2 = [r[f"ic_{m}"] for r in rows if r.get(f"ic_{m}") is not None and r["d0"] >= "2020-01-01"]
+                out[f"halves_{m}"] = [_f(np.mean(h1), 3) if h1 else None, _f(np.mean(h2), 3) if h2 else None]
+            for tn in ("hot", "mid", "cold"):
+                xs = [r[f"{tn}_{m}"] for r in rows if r.get(f"{tn}_{m}") is not None]
+                out[f"{tn}_{m}"] = _f(np.median(xs)) if xs else None
+        return out
+
+    out = {k: summ(rows) | {"name": names[k]} for k, rows in per_type.items()}
+    out["all"] = summ([r for rows in per_type.values() for r in rows]) | {"name": "All market needles"}
+    _IMP = {"types": out, "order": list(names) + ["all"],
+            "rule": "per event: rank corr across liquid HOSE names between H at the month end before the shock and the impact "
+                    "(max excess drawdown vs VNINDEX in 60 sessions; first 20 sessions; recovered vs VNINDEX by session 120); "
+                    "mean over events, t across events; terciles by H. A good signal: IC < 0 on drawdown (hotter = deeper), "
+                    "t <= -2, same sign both halves, >= 8 events. Market needles only; sector and company needles are gaps. "
+                    "Survivors only, exploratory.",
+            "gaps": ["sector / chain needles", "company needles", "delisted names (survivors only)"]}
+    return _IMP
+
+
+def stock_impact_record(sym: str) -> list[dict]:
+    """This stock's own impact at each market needle: its H before and its excess drawdown, 20-session move, recovery."""
+    from desk.equity.cycles import _panel
+    F = _stock_frames()
+    Cd, _ = _panel()
+    Cd.index = pd.to_datetime(Cd.index)
+    Cd = Cd[~Cd.index.duplicated()]
+    if sym not in Cd.columns:
+        return []
+    v = _vni_daily().reindex(Cd.index).ffill()
+    out = []
+    for k, d0 in impact_events(Cd.index):
+        i0 = Cd.index.get_loc(d0)
+        h = _h_before(F, d0, Cd.index)
+        p = _impact_paths(Cd[[sym]], v, i0)
+        if not p or pd.isna(Cd[sym].iloc[i0]):
+            continue
+        hv = None if h is None else h.get(sym)
+        out.append({"shock": k, "d0": str(d0)[:10], "h": _f(hv, 3), "dd60": _f(p["dd60"].iloc[0]), "d20": _f(p["d20"].iloc[0]),
+                    "rec": None if "rec" not in p or pd.isna(p["rec"].iloc[0]) else bool(p["rec"].iloc[0])})
+    return out
 
 
 if __name__ == "__main__":
