@@ -41,7 +41,7 @@ const ALL_AREAS: Area[] = [
     code: 'EQ',
     name: 'Company',
     group: 'data',
-    fns: f('DES:Overview;GP:Chart;FA:Financials;VAL:Valuation;CN:News;FIL:Filings;OWN:Holders;REL:Relations;CHN:Supply chain;RISK:Risk;DEAL:Thesis;NOTE:Notes'),
+    fns: f('DES:Overview;GP:Chart;FA:Financials;VAL:Valuation;CN:News;FIL:Filings;OWN:Holders;REL:Relations;CHN:Supply chain;RISK:Risk;HEAT:Heat;DEAL:Thesis;NOTE:Notes'),
   },
   { code: 'MKT', name: 'Market', group: 'data', fns: f('OVR:Overview;MAP:Heatmap;MOV:Movers;SEC:Sectors;BRD:Breadth;FUT:VN30 futures;SCR:Screener;RCP:Recap') },
   { code: 'SEC', name: 'Sectors', group: 'data', fns: f('BRD:Board;DES:Overview;CTX:Context and story;CYC:Cycle and chain;RISK:Risks and catalysts;LOG:Stocks and log') },

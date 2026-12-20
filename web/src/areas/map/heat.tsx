@@ -12,13 +12,13 @@ import { cn } from '@/lib/utils'
 import { Headline, LayerFrame, Stat, TipCard, pc, type Tip } from './kit'
 
 type Part = { key: string; col: string; sign: number; name: string; what: string; in_heat3: boolean }
-type Shock = { key: string; col: string; op: string; line: number; name: string; what: string }
+export type Shock = { key: string; col: string; op: string; line: number; name: string; what: string }
 type Month = { m: string; vni: number | null; heat: number | null; heat3: number | null; pct: Record<string, number | null>; raw: Record<string, number | null>; shocks: string[] }
 type Episode = { shock: string; m: string; value: number | null; heat_before: number | null; heat_full_before: number | null; state: 'hot' | 'cold' | null; during: number | null; after: number | null; path: (number | null)[] }
 type Summ = { n: number; n_after: number; during: number | null; after: number | null; fell10: number | null; path: (number | null)[] }
-type StockRow = { sym: string; sector: string; heat: number; mom: number; stretch: number; crowd: number; dd: number; adv_bn: number; d20: number; p: Record<string, number> }
+export type StockRow = { sym: string; sector: string; heat: number; mom: number; stretch: number; crowd: number; dd: number; adv_bn: number; d20: number; p: Record<string, number> }
 type SplitRow = { hot_after: number | null; cold_after: number | null; hot_during: number | null; cold_during: number | null; episodes: { m: string; n_stocks: number; hot_after: number | null; cold_after: number | null; hot_during: number | null; cold_during: number | null }[] }
-type HeatData = {
+export type HeatData = {
   months: Month[]; parts: Part[]; shocks: Shock[]; episodes: Episode[]; split: Record<string, { hot: Summ; cold: Summ }>
   baseline: { months: number; after: number | null; fell10: number | null; path: (number | null)[] }; lag: number; after: number
   lev_as_of: string | null; rules: Record<string, string>
@@ -29,8 +29,8 @@ type StockHist = { sym: string; sector: string; error?: string; rule: string
   months: { m: string; close: number | null; xs: number | null; own: number | null; pct: Record<string, number | null>; raw: Record<string, number | null> }[]
   episodes: { shock: string; m: string; xs_before: number | null; own_before: number | null; during: number | null; after: number | null }[] }
 
-const HOT = '#ef5350', COLD = '#4c8dff', BASE = '#8b919c'
-const SHOCK_GLYPH: Record<string, string> = { dxy: '$', eem: 'E', spx: 'S', chn: 'C' }
+export const HOT = '#ef5350', COLD = '#4c8dff', BASE = '#8b919c'
+export const SHOCK_GLYPH: Record<string, string> = { dxy: '$', eem: 'E', spx: 'S', chn: 'C' }
 // Earlier desk studies the operator lined up against the idea (2026-12-20); findings as their own studies state them.
 const EVIDENCE: [string, string, string][] = [
   ['invest crowd', 'punished names bought with the crowd away beat crowd-in by +4.5 pts over 6m (t 1.8, a lean)', 'yes'],
@@ -62,10 +62,10 @@ export function heatColor(p: number | null | undefined): string {
   const c = ca.map((v, j) => Math.round(v + (cb[j] - v) * k))
   return `rgb(${c[0]},${c[1]},${c[2]})`
 }
-const pp = (p: number | null | undefined) => (p == null ? '–' : `p${Math.round(p * 100)}`)
-const word = (p: number | null | undefined) => (p == null ? '–' : p >= 0.8 ? 'very hot' : p >= 0.5 ? 'warm' : p >= 0.2 ? 'cool' : 'cold')
+export const pp = (p: number | null | undefined) => (p == null ? '–' : `p${Math.round(p * 100)}`)
+export const word = (p: number | null | undefined) => (p == null ? '–' : p >= 0.8 ? 'very hot' : p >= 0.5 ? 'warm' : p >= 0.2 ? 'cool' : 'cold')
 
-function useHeat() {
+export function useHeat() {
   const q = useQuery({
     queryKey: ['heat'],
     queryFn: async () => { const r = await fetch('/api/heat'); if (!r.ok) throw new Error('heat unavailable'); return (await r.json()) as Envelope<HeatData> },
@@ -73,7 +73,7 @@ function useHeat() {
   })
   return { ...q, data: q.data?.data }
 }
-function useStockHeat(sym: string | null) {
+export function useStockHeat(sym: string | null) {
   const q = useQuery({
     queryKey: ['heat-stock', sym],
     enabled: !!sym,
@@ -478,7 +478,7 @@ function StockHeat({ d }: { d: HeatData }) {
   )
 }
 
-function StockPanel({ sym, shocks, now }: { sym: string; shocks: Shock[]; now?: StockRow }) {
+export function StockPanel({ sym, shocks, now, tall }: { sym: string; shocks: Shock[]; now?: StockRow; tall?: boolean }) {
   const s = useStockHeat(sym)
   const [ref, { w }] = useSize<HTMLDivElement>({ w: 300, h: 100 })
   const [hov, setHov] = useState<number | null>(null)
@@ -486,7 +486,7 @@ function StockPanel({ sym, shocks, now }: { sym: string; shocks: Shock[]; now?: 
   if (s.isLoading) return <div className='grid h-full place-items-center text-[12px] text-ink-3'>{t('loading')} {sym} …</div>
   if (!d || d.error) return <div className='p-3 text-[12px] text-ink-3'>{sym}: {d?.error ?? String(s.error ?? '')}</div>
   const ms = d.months.filter((m) => m.close != null)
-  const n = ms.length, L = 54, R = 8, H = 110
+  const n = ms.length, L = 54, R = 8, H = tall ? 230 : 110
   const x = (i: number) => L + (i / Math.max(1, n - 1)) * (w - L - R)
   const step = (w - L - R) / Math.max(1, n - 1)
   const cs = ms.map((m) => m.close!), lo = Math.min(...cs), hi = Math.max(...cs)

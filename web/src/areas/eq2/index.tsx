@@ -7,6 +7,7 @@ import { DealCatalysts, DealChart, DealDossier, DealFundamentals, DealLog, DealT
 import { NoteList, NoteLog, NotePage, NoteYours } from './note'
 import { OwnEtf, OwnHolders, OwnRoom, OwnStress } from './own'
 import { RelCascade, RelLinks, RelMap, RelReading } from './rel'
+import { HeatHistory, HeatToday } from './heat'
 import { RiskDims, RiskFlags, RiskMeasures, RiskReading } from './risk'
 
 // Company functions OWN REL CHN RISK DEAL NOTE (eq1 has DES GP FA VAL CN FIL). DESIGN_DASHBOARD_UI.md §4.1.
@@ -59,6 +60,8 @@ export const widgets: WidgetEntry[] = [
   w('eq.risk.measures', 'Risk measures', 'each metric vs peers and own history', 'invest risk stocks --sym', 'EQ RISK', RiskMeasures),
   w('eq.risk.flags', 'Risk flags', 'RED, AMBER, moving, radar', 'invest risk stocks --sym', 'EQ RISK', RiskFlags),
   w('eq.risk.reading', 'Risk reading', 'the dossier Risks page', 'vault SYM Risks', 'EQ RISK', RiskReading),
+  w('eq.heat.history', 'Heat history and shocks', 'the stock’s heat vs the market and vs itself by month, price with the market’s outside shocks, its record around each (exploratory)', 'scripts/heat_calc.py stock SYM (long HOSE panel, macro_matrix)', 'EQ HEAT', HeatHistory),
+  w('eq.heat.today', 'Heat today', 'momentum, stretch and crowd vs all liquid stocks, rank in its sector, the market’s heat', 'scripts/heat_calc.py market (price cache)', 'EQ HEAT', HeatToday),
   w('eq.deal2.chart', 'Deal chart', 'price with zone, targets, review line, fills', 'daily bars, invest thesis show, invest deals card', 'EQ DEAL', DealChart),
   w('eq.deal2.thesis', 'Thesis', 'EV, scenarios, pillars, kill, plans', 'invest thesis show', 'EQ DEAL', DealThesis),
   w('eq.deal2.catalysts', 'Catalysts', 'catalyst map or list', 'invest thesis show', 'EQ DEAL', DealCatalysts),
@@ -105,6 +108,13 @@ export const screens: Record<string, Screen> = {
       L('eq.risk.flags', '1 / 5', '4 / 7', p(s)),
       L('eq.risk.measures', '5 / 13', '1 / 4', p(s)),
       L('eq.risk.reading', '5 / 13', '4 / 7', p(s)),
+    ],
+  },
+  'EQ HEAT': {
+    src: 'scripts/heat_calc.py: price cache, long HOSE panel, macro_matrix (exploratory, inbox Q-20261220-07)',
+    cells: (s) => [
+      L('eq.heat.history', '1 / 9', '1 / 7', p(s)),
+      L('eq.heat.today', '9 / 13', '1 / 7', p(s)),
     ],
   },
   'EQ DEAL': {
