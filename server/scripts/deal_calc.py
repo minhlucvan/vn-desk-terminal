@@ -47,16 +47,6 @@ def _light(k: str, name: str, state: str, text: str) -> dict:
 WORST = {"red": 3, "amber": 2, "green": 1, "grey": 0}
 
 
-def _pace(t: dict, price: float | None, ev_now: dict) -> dict | None:
-    """milestones.pace needs scenarios[].price; EPS x PE scenarios carry it only in the EV rows, so pass the base target."""
-    from desk.equity import milestones
-    if not price:
-        return None
-    tgt = {r["name"]: r.get("target") for r in ev_now.get("rows") or []}
-    sc = [{**x, "price": x.get("price") or tgt.get(x.get("name"))} for x in t.get("scenarios") or []]
-    return milestones.pace({**t, "scenarios": sc}, price)
-
-
 def lights(t: dict, price: float | None, ev_now: dict, check: dict | None, held: bool, versions: list[dict]) -> list[dict]:
     from desk.equity import dealcase, milestones
     today = date.today()
@@ -114,7 +104,7 @@ def lights(t: dict, price: float | None, ev_now: dict, check: dict | None, held:
         else:
             out.append(_light("milestones", "Milestones", "green", f"next {nxt['date']}: {nxt['event']}" if nxt else "all marked"))
 
-    p = _pace(t, price, ev_now) if held else None
+    p = milestones.pace(t, price, today) if held and price else None
     if not p:
         out.append(_light("pace", "Pace", "grey", "held deals only" if not held else "needs a start, a price and a base target"))
     elif p["used"] >= 1:
@@ -283,7 +273,7 @@ def deal(tid: str) -> dict:
         "case": {"summary": dealcase.summary(t.get("case")) if t.get("case") else None,
                  "objections": (t.get("case") or {}).get("objections") or [], "mispricing": (t.get("case") or {}).get("mispricing")},
         "versions": _versions(tid), "fills": fills, "milestones": milestones.of(tid),
-        "pace": _pace(t, price, e.get("ev") or {}) if base["held"] else None,
+        "pace": milestones.pace(t, price) if base["held"] and price else None,
         "drivers": drivers, "check": chk, "pipeline": pipe.get(tid) or [], "other_deals": others,
         "series": series, "vni": vser,
     }
