@@ -51,6 +51,7 @@ const ALL_AREAS: Area[] = [
   { code: 'COM', name: 'Commodities', group: 'data', fns: [{ code: 'BRD', name: 'Landscape' }, ...COMMODITY_TABS.map((c) => ({ code: c.code, name: c.name }))] },
   { code: 'PORT', name: 'Portfolio', group: 'data', fns: f('BOOK:Book;DEALS:Deals;RISK:Risk;DEC:Decisions;PB:Playbooks;TSY:Treasury;FUT:Futures;SCORE:Scorecard') },
   { code: 'RES', name: 'Research', group: 'data', fns: f('PIPE:Pipeline;THS:Theses;PB:Playbooks;STUDY:Studies;HYP:Hypotheses;FACT:Facts;CASE:Cases;INBOX:Inbox') },
+  { code: 'WL', name: 'Watchlist', group: 'data', fns: f('LIST:Screener;PERF:Since added;TILES:Tiles') },
   { code: 'RPT', name: 'Reports', group: 'bottom', fns: f('BOOK:Book report;WDG:Widgets') },
 ]
 

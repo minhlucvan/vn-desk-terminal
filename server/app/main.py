@@ -446,11 +446,11 @@ _HEAT_TTL = 3600
 _HEAT_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "heat_calc.py"
 
 
-async def _heat(args: list[str], key: str, script: Path = _HEAT_SCRIPT, prefix: str = "heat") -> dict:
+async def _heat(args: list[str], key: str, script: Path = _HEAT_SCRIPT, prefix: str = "heat", ttl: int = _HEAT_TTL) -> dict:
     import asyncio
 
     f = runner.CACHE / f"{prefix}-{key}.json"
-    if f.exists() and time.time() - f.stat().st_mtime < _HEAT_TTL:
+    if f.exists() and time.time() - f.stat().st_mtime < ttl:
         data, stamp = json.loads(f.read_text()), f.stat().st_mtime
     else:
         py = runner.DESK_ROOT / ".venv" / "bin" / "python"
@@ -465,7 +465,7 @@ async def _heat(args: list[str], key: str, script: Path = _HEAT_SCRIPT, prefix: 
         runner.CACHE.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(data))
     return {"data": data, "meta": {"source": f"{prefix}-{key}", "cmd": f"scripts/{script.name} " + " ".join(args),
-                                   "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": _HEAT_TTL,
+                                   "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": ttl,
                                    "stale": False, "refreshing": False}}
 
 
@@ -489,6 +489,16 @@ async def breadth_at(date: str, span: str = "1m") -> dict:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or span not in ("1w", "1m", "3m", "6m", "1y"):
         raise HTTPException(400, "date YYYY-MM-DD, span 1w|1m|3m|6m|1y")
     return await _heat(["at", date, span], f"at-{date}-{span}", _BREADTH_SCRIPT, "breadth")
+
+
+# WL: every name the desk tracks (pipeline deal / bought / watching, theses, positions, watchlist) on one screen
+# (scripts/wl_calc.py). PRIVATE: reads the book and the deals; demo/policy.json denies /api/wl. Cached 5 minutes.
+_WL_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "wl_calc.py"
+
+
+@app.get("/api/wl")
+async def wl_board() -> dict:
+    return await _heat([], "board", _WL_SCRIPT, "wl", ttl=300)
 
 
 @app.get("/api/heat/stock/{sym}")

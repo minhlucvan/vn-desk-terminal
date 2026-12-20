@@ -13,7 +13,8 @@ import * as news from './news'
 import * as port from './port'
 import * as res from './res'
 import * as sec from './sec'
+import * as wl from './wl'
 
-const MODULES = [news, cal, eq1, eq2, mkt, sec, mac, liq, map, com, port, res]
+const MODULES = [news, cal, eq1, eq2, mkt, sec, mac, liq, map, com, port, res, wl]
 export const AREA_SCREENS: Record<string, Screen> = Object.assign({}, ...MODULES.map((m) => m.screens))
 export const AREA_WIDGETS: WidgetEntry[] = MODULES.flatMap((m) => m.widgets)
