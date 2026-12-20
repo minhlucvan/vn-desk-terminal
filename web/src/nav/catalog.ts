@@ -47,7 +47,7 @@ const ALL_AREAS: Area[] = [
   { code: 'SEC', name: 'Sectors', group: 'data', fns: f('BRD:Board;DES:Overview;CTX:Context and story;CYC:Cycle and chain;RISK:Risks and catalysts;LOG:Stocks and log') },
   { code: 'MAC', name: 'Macro', group: 'data', fns: f('OVR:Overview;HOUSE:House view;REG:Regime;SBV:SBV and rates;FX:Currency;WORLD:World;TRADE:China and US;POL:Policy, world to VN') },
   { code: 'LIQ', name: 'Liquidity', group: 'data', fns: f('MAP:Money map;CHAN:Asset channels;WORLD:World;SBV:SBV and FX;BANK:Banks;MRGN:Margin;FLOW:Foreign flow;FUND:Funds and ETFs') },
-  { code: 'MAP', name: 'Money-flow map', group: 'data', fns: f('OVR:Overview;RIVER:Money river;GLOBE:Trade map;CITY:Market city;CLOCK:Cycle clock;RADAR:Risk radar') },
+  { code: 'MAP', name: 'Flow map', group: 'data', fns: f('OVR:Overview;RIVER:Money river;GLOBE:Trade map;CITY:Market city;CLOCK:Cycle clock;RADAR:Risk radar') },
   { code: 'COM', name: 'Commodities', group: 'data', fns: [{ code: 'BRD', name: 'Landscape' }, ...COMMODITY_TABS.map((c) => ({ code: c.code, name: c.name }))] },
   { code: 'PORT', name: 'Portfolio', group: 'data', fns: f('BOOK:Book;DEALS:Deals;RISK:Risk;DEC:Decisions;PB:Playbooks;TSY:Treasury;FUT:Futures;SCORE:Scorecard') },
   { code: 'RES', name: 'Research', group: 'data', fns: f('PIPE:Pipeline;THS:Theses;PB:Playbooks;STUDY:Studies;HYP:Hypotheses;FACT:Facts;CASE:Cases;INBOX:Inbox') },
