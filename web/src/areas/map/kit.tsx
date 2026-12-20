@@ -11,16 +11,17 @@ export const LAYERS: [string, string][] = [
   ['GLOBE', 'Trade map'],
   ['CITY', 'Market city'],
   ['CLOCK', 'Cycle clock'],
+  ['HEAT', 'Heat × shock'],
   ['RADAR', 'Risk radar'],
 ]
 
-/** Zoom bar: the five layers of the map, the current one lit. */
+/** Zoom bar: the layers of the map, the current one lit. */
 export function LayerBar({ at, right }: { at: string; right?: ReactNode }) {
   useLang()
   return (
     <div className='flex min-w-0 flex-1 items-center gap-1 text-[11.5px]'>
       {LAYERS.map(([code, name], i) => code === at ? (
-        <b key={code} className='flex-none px-1 text-[12.5px] text-ink'><span className='font-mono text-[10px] font-normal text-ink-3'>{i + 1}/5</span> {t(name)}</b>
+        <b key={code} className='flex-none px-1 text-[12.5px] text-ink'><span className='font-mono text-[10px] font-normal text-ink-3'>{i + 1}/{LAYERS.length}</span> {t(name)}</b>
       ) : (
         <Link key={code} to='/$area/$fn' params={{ area: 'MAP', fn: code }} title={t(name)}
           className='flex-none rounded px-1 font-mono text-[10px] text-ink-3 hover:text-ink'>{i + 1}</Link>

@@ -6,6 +6,7 @@ import { MoneyRiver } from './river'
 import { CycleClock } from './clock'
 import { RiskRadar } from './radar'
 import { MapOverview } from './overview'
+import { HeatShock } from './heat'
 
 // The globe (globe.gl) and the city (three.js) load on first view: they are heavy and need a browser window.
 const LazyGlobe = lazy(() => import('./globe').then((m) => ({ default: m.SupplyGlobe })))
@@ -30,6 +31,9 @@ export const widgets: WidgetEntry[] = [
     'invest risk radar, risk chains, risk gauge', 'MAP RADAR', RiskRadar),
 ]
 
+widgets.push(w('map.heat', 'Heat × shock', 'the market thermometer by month since 2007 and the outside shocks on it; what VNINDEX did after a shock that came hot vs cold; stock heat today and one stock’s record',
+  'macro_matrix, house_legs.margin_quarterly, long HOSE panel, price cache (scripts/heat_calc.py; exploratory)', 'MAP HEAT', (_: WidgetProps) => <HeatShock />))
+
 const full = (id: string): Screen => ({ src: '', cells: () => [L(id, '1 / 13', '1 / 7')] })
 export const screens: Record<string, Screen> = {
   'MAP OVR': { ...full('map.ovr'), src: 'invest liquidity system · recap week · world board · risk chains · risk gauge' },
@@ -37,5 +41,6 @@ export const screens: Record<string, Screen> = {
   'MAP GLOBE': { ...full('map.globe'), src: 'invest chain watch · commodity board · oil board · risk chains · policy list · world board' },
   'MAP CITY': { ...full('map.city'), src: 'invest screen universe · market board · links graph' },
   'MAP CLOCK': { ...full('map.clock'), src: 'macro_matrix · invest world board · regimes now · transition board' },
+  'MAP HEAT': { ...full('map.heat'), src: 'macro_matrix · broker margin · HOSE panel · price cache (exploratory)' },
   'MAP RADAR': { ...full('map.radar'), src: 'invest risk radar · risk chains · risk gauge' },
 }

@@ -438,3 +438,45 @@ def flowmap_history() -> dict:
     return {"data": out, "meta": {"source": "flowmap-history", "cmd": "macro_matrix.parquet + CLI_USA + world_trade_results.json",
                                   "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": 3600, "stale": False,
                                   "refreshing": False}}
+
+
+# MAP HEAT: heat x shock (inbox idea Q-20261220-07, exploratory). scripts/heat_calc.py runs with the desk's Python
+# over its caches; results are cached here for an hour. Read-only.
+_HEAT_TTL = 3600
+_HEAT_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "heat_calc.py"
+
+
+async def _heat(args: list[str], key: str) -> dict:
+    import asyncio
+
+    f = runner.CACHE / f"heat-{key}.json"
+    if f.exists() and time.time() - f.stat().st_mtime < _HEAT_TTL:
+        data, stamp = json.loads(f.read_text()), f.stat().st_mtime
+    else:
+        py = runner.DESK_ROOT / ".venv" / "bin" / "python"
+        if not py.exists():
+            raise HTTPException(503, f"no desk Python at {py}")
+        p = await asyncio.create_subprocess_exec(str(py), str(_HEAT_SCRIPT), *args, cwd=str(runner.DESK_ROOT),
+                                                 stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        out, err = await asyncio.wait_for(p.communicate(), timeout=180)
+        if p.returncode != 0:
+            raise HTTPException(500, f"heat_calc failed: {err.decode()[-400:]}")
+        data, stamp = json.loads(out), time.time()
+        runner.CACHE.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(data))
+    return {"data": data, "meta": {"source": f"heat-{key}", "cmd": "scripts/heat_calc.py " + " ".join(args),
+                                   "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": _HEAT_TTL,
+                                   "stale": False, "refreshing": False}}
+
+
+@app.get("/api/heat")
+async def heat_market() -> dict:
+    return await _heat(["market"], "market")
+
+
+@app.get("/api/heat/stock/{sym}")
+async def heat_stock(sym: str) -> dict:
+    sym = sym.upper()
+    if not re.fullmatch(r"[A-Z0-9]{3,4}", sym):
+        raise HTTPException(400, "bad symbol")
+    return await _heat(["stock", sym], f"stock-{sym}")
