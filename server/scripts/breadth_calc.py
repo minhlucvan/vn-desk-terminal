@@ -92,6 +92,34 @@ def _agg(P: dict, cols, days) -> dict:
     }
 
 
+def _states(P: dict, cols, days) -> dict:
+    """Market breadth as four stacked states (% of names with both averages): above both, above the 200-day only
+    (a pullback in an uptrend), above the 50-day only (a bounce in a downtrend), below both; and % at highs / lows."""
+    a50, a200 = P["a50"].loc[days, cols], P["a200"].loc[days, cols]
+    ok = a50.notna() & a200.notna()
+    b50, b200 = a50.fillna(False).astype(bool), a200.fillna(False).astype(bool)
+    den = ok.sum(axis=1).replace(0, np.nan)
+    share = lambda m: (m & ok).sum(axis=1) / den * 100  # noqa: E731
+    return {"s_both": share(b50 & b200), "s_200": share(~b50 & b200), "s_50": share(b50 & ~b200), "s_none": share(~b50 & ~b200),
+            "hi": P["hi"].loc[days, cols].astype(float).mean(axis=1) * 100,
+            "lo": P["lo"].loc[days, cols].astype(float).mean(axis=1) * 100}
+
+
+def vnindex() -> pd.Series:
+    from desk.equity import data
+    from desk.equity.cycles import long_daily
+    v = long_daily("VNINDEX")["close"]
+    v.index = pd.to_datetime(v.index)
+    v = v[~v.index.duplicated()].sort_index()
+    p = data.cache("prices", "VNINDEX.parquet")
+    if p.exists():
+        d = pd.read_parquet(p)["close"]
+        d.index = pd.to_datetime(d.index)
+        d = d[~d.index.duplicated()].sort_index()
+        v = pd.concat([v, d[d.index > v.index[-1]]])
+    return v
+
+
 def _pct_now(s: pd.Series) -> float | None:
     s = s.dropna()
     if len(s) < 50:
@@ -101,7 +129,6 @@ def _pct_now(s: pd.Series) -> float | None:
 
 def history() -> dict:
     from desk.equity import data
-    from desk.equity.cycles import long_daily
     C, V = panel()
     P = _parts(C, V)
     days = C.index.to_series().groupby(C.index.to_period("W-FRI")).max()
@@ -110,6 +137,9 @@ def history() -> dict:
     sec = {c: data.sector_of(c) or "Other" for c in C.columns}
     rows = []
     mk = _agg(P, list(C.columns), days)
+    st = _states(P, list(C.columns), days)
+    vni = vnindex()
+    vw = vni.reindex(vni.index.union(days)).ffill().reindex(days)
     rows.append({"name": "Market", "market": True, **{k: [_f(x, 1 if k != "r4" else 4) for x in mk[k]] for k in mk},
                  "pct": {k: _pct_now(mk[k]) for k, _ in METRICS}})
     groups = pd.Series(sec).groupby(pd.Series(sec)).groups
@@ -127,9 +157,6 @@ def history() -> dict:
     ok = X.notna().sum(axis=1) >= 0.8 * X.shape[1]
     dist = ((X.sub(now, axis=1)) ** 2).mean(axis=1, skipna=True) ** 0.5
     dist = dist[ok & (X.index <= days[-1] - pd.Timedelta(weeks=26))]
-    vni = long_daily("VNINDEX")["close"]
-    vni.index = pd.to_datetime(vni.index)
-    vni = vni[~vni.index.duplicated()].sort_index()
     picks = []
     for d, v in dist.sort_values().items():
         if any(abs((d - p).days) < 120 for p, _ in picks):
@@ -145,6 +172,7 @@ def history() -> dict:
     analogues = [{"date": str(d)[:10], "dist": _f(v, 1), "a50_mkt": _f(mk["a50"].loc[d], 1),
                   "vni_1m": fwd(d, 21), "vni_3m": fwd(d, 63), "vni_6m": fwd(d, 126)} for d, v in picks]
     return {"weeks": [str(d)[:10] for d in days], "rows": rows,
+            "vni": [_f(x, 1) for x in vw], "states": {k: [_f(x, 1) for x in v] for k, v in st.items()},
             "metrics": [{"key": k, "name": n} for k, n in METRICS],
             "as_of": str(C.index[-1])[:10], "panel_from": str(C.index[0])[:10], "liq_bn": LIQ / 1e9,
             "analogues": analogues,
