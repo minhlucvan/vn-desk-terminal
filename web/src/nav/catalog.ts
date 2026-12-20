@@ -43,7 +43,7 @@ const ALL_AREAS: Area[] = [
     group: 'data',
     fns: f('DES:Overview;GP:Chart;FA:Financials;VAL:Valuation;CN:News;FIL:Filings;OWN:Holders;REL:Relations;CHN:Supply chain;RISK:Risk;HEAT:Heat;DEAL:Thesis;NOTE:Notes'),
   },
-  { code: 'MKT', name: 'Market', group: 'data', fns: f('OVR:Overview;MAP:Heatmap;MOV:Movers;SEC:Sectors;BRD:Breadth;FUT:VN30 futures;SCR:Screener;RCP:Recap') },
+  { code: 'MKT', name: 'Market', group: 'data', fns: f('OVR:Overview;MAP:Heatmap;HEAT:Heat × shock;MOV:Movers;SEC:Sectors;BRD:Breadth;FUT:VN30 futures;SCR:Screener;RCP:Recap') },
   { code: 'SEC', name: 'Sectors', group: 'data', fns: f('BRD:Board;DES:Overview;CTX:Context and story;CYC:Cycle and chain;RISK:Risks and catalysts;LOG:Stocks and log') },
   { code: 'MAC', name: 'Macro', group: 'data', fns: f('OVR:Overview;HOUSE:House view;REG:Regime;SBV:SBV and rates;FX:Currency;WORLD:World;TRADE:China and US;POL:Policy, world to VN') },
   { code: 'LIQ', name: 'Liquidity', group: 'data', fns: f('MAP:Money map;CHAN:Asset channels;WORLD:World;SBV:SBV and FX;BANK:Banks;MRGN:Margin;FLOW:Foreign flow;FUND:Funds and ETFs') },

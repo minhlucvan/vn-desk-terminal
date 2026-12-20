@@ -117,12 +117,18 @@ export function useFlowHistory() {
 }
 
 /** A full-panel layer: the zoom bar on top, the picture below, the source line at the foot. */
-export function LayerFrame(props: { at: string; right?: ReactNode; src: string; asOf?: string; children: ReactNode; foot?: ReactNode }) {
+/** `title` set: a plain header (the view shown outside MAP, e.g. MKT HEAT) instead of the MAP layer switcher. */
+export function LayerFrame(props: { at: string; title?: string; right?: ReactNode; src: string; asOf?: string; children: ReactNode; foot?: ReactNode }) {
   useLang()
   return (
     <section className='flex h-full min-h-0 min-w-0 flex-col rounded-md border border-desk-rule bg-desk-panel'>
       <header className='flex h-9 flex-none items-center gap-2 border-b border-desk-rule px-2'>
-        <LayerBar at={props.at} right={props.right} />
+        {props.title ? (
+          <div className='flex min-w-0 flex-1 items-center gap-1 text-[11.5px]'>
+            <b className='flex-none px-1 text-[12.5px] text-ink'>{t(props.title)}</b>
+            {props.right && <span className='ml-auto flex items-center gap-2'>{props.right}</span>}
+          </div>
+        ) : <LayerBar at={props.at} right={props.right} />}
       </header>
       <div className='relative min-h-0 flex-1'>{props.children}</div>
       <footer className='flex flex-none items-center gap-3 border-t border-desk-rule px-3 py-1 font-mono text-[10.5px] text-ink-3'>

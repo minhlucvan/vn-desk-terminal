@@ -446,25 +446,25 @@ _HEAT_TTL = 3600
 _HEAT_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "heat_calc.py"
 
 
-async def _heat(args: list[str], key: str) -> dict:
+async def _heat(args: list[str], key: str, script: Path = _HEAT_SCRIPT, prefix: str = "heat") -> dict:
     import asyncio
 
-    f = runner.CACHE / f"heat-{key}.json"
+    f = runner.CACHE / f"{prefix}-{key}.json"
     if f.exists() and time.time() - f.stat().st_mtime < _HEAT_TTL:
         data, stamp = json.loads(f.read_text()), f.stat().st_mtime
     else:
         py = runner.DESK_ROOT / ".venv" / "bin" / "python"
         if not py.exists():
             raise HTTPException(503, f"no desk Python at {py}")
-        p = await asyncio.create_subprocess_exec(str(py), str(_HEAT_SCRIPT), *args, cwd=str(runner.DESK_ROOT),
+        p = await asyncio.create_subprocess_exec(str(py), str(script), *args, cwd=str(runner.DESK_ROOT),
                                                  stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
         out, err = await asyncio.wait_for(p.communicate(), timeout=180)
         if p.returncode != 0:
-            raise HTTPException(500, f"heat_calc failed: {err.decode()[-400:]}")
+            raise HTTPException(500, f"{script.name} failed: {err.decode()[-400:]}")
         data, stamp = json.loads(out), time.time()
         runner.CACHE.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(data))
-    return {"data": data, "meta": {"source": f"heat-{key}", "cmd": "scripts/heat_calc.py " + " ".join(args),
+    return {"data": data, "meta": {"source": f"{prefix}-{key}", "cmd": f"scripts/{script.name} " + " ".join(args),
                                    "computed_at": stamp, "age_s": round(time.time() - stamp), "ttl": _HEAT_TTL,
                                    "stale": False, "refreshing": False}}
 
@@ -472,6 +472,23 @@ async def _heat(args: list[str], key: str) -> dict:
 @app.get("/api/heat")
 async def heat_market() -> dict:
     return await _heat(["market"], "market")
+
+
+# MKT MAP history: weekly market and sector breadth since 2013, and the heatmap as of a past date
+# (scripts/breadth_calc.py, long HOSE panel + price cache, survivors only). Read-only, cached an hour.
+_BREADTH_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "breadth_calc.py"
+
+
+@app.get("/api/breadth/history")
+async def breadth_history() -> dict:
+    return await _heat(["history"], "history", _BREADTH_SCRIPT, "breadth")
+
+
+@app.get("/api/breadth/at")
+async def breadth_at(date: str, span: str = "1m") -> dict:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or span not in ("1w", "1m", "3m", "6m", "1y"):
+        raise HTTPException(400, "date YYYY-MM-DD, span 1w|1m|3m|6m|1y")
+    return await _heat(["at", date, span], f"at-{date}-{span}", _BREADTH_SCRIPT, "breadth")
 
 
 @app.get("/api/heat/stock/{sym}")

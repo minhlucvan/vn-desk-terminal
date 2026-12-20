@@ -24,6 +24,7 @@ import {
   type SectorRow,
 } from './data'
 import { t } from '@/lib/i18n'
+import { BreadthHistory } from './breadth'
 
 type P = WidgetProps
 
@@ -303,7 +304,25 @@ function SpanToggle({ span, set, spans = SPANS }: { span: Span; set: (s: Span) =
 }
 
 // ---------- mkt.heatmap: sector → stock, size = 20-day traded value, colour = change over the chosen span
+type HMode = 'today' | 'history'
+function ModeToggle({ mode, set }: { mode: HMode; set: (m: HMode) => void }) {
+  return (
+    <span className='flex gap-0.5 rounded border border-desk-rule p-px'>
+      {(['today', 'history'] as HMode[]).map((m) => (
+        <button key={m} onClick={() => set(m)} title={m === 'history' ? t('breadth by sector since 2013, and the heatmap on any past week next to today') : undefined}
+          className={cn('rounded px-1.5 text-[11px]', m === mode ? 'bg-[#e8a33d]/20 text-[#e8a33d]' : 'text-ink-3 hover:text-ink-2')}>{t(m === 'today' ? 'Today' : 'History')}</button>
+      ))}
+    </span>
+  )
+}
+
 export function MktHeatmap({ size, params }: P) {
+  const [mode, setMode] = useState<HMode>(params?.mode === 'history' ? 'history' : 'today')
+  if (mode === 'history') return <BreadthHistory size={size} modeToggle={<ModeToggle mode={mode} set={setMode} />} />
+  return <HeatmapToday size={size} params={params} modeToggle={<ModeToggle mode={mode} set={setMode} />} />
+}
+
+function HeatmapToday({ size, params, modeToggle }: P & { modeToggle: ReactNode }) {
   const [span, setSpan] = useState<Span>((params?.span as Span) ?? '1d')
   const { rows, board, asOf, loading, error, meta, uMeta } = useUniverseBoard()
   const nav = useNavigate()
@@ -352,6 +371,7 @@ export function MktHeatmap({ size, params }: P) {
   const src = span === '3m' ? 'invest screen --top 400' : 'invest screen --top 400 + market board'
   const head = (
     <>
+      {modeToggle}
       <SpanToggle span={span} set={setSpan} />
       <span className='whitespace-nowrap text-[11px] text-ink-3'>size: value/day</span>
     </>

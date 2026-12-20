@@ -120,7 +120,7 @@ export function HeatToday({ size, params }: WidgetProps) {
             <span className='font-semibold' style={{ color: heatColor(mkt.heat3) }}>{t(word(mkt.heat3))} {pp(mkt.heat3)}</span>
             {mkt.shocks.length > 0 && <span className='ml-auto text-[#e8a33d]'>{mkt.shocks.length}/4 {t('shock lines crossed')}</span>}</div>
           <div className='text-[10.5px] text-ink-2'>{t('Across liquid stocks, the hottest third normally beat the coldest by')} <span style={{ color: HOT }}>{pc(d.stock_split.baseline_spread)}</span> {t('over 6 months; around shocks the gap was mixed.')}</div>
-          <Link to='/$area/$fn' params={{ area: 'MAP', fn: 'HEAT' }} className='text-[10.5px] text-[#4c8dff] hover:underline'>{t('MAP HEAT: the market thermometer and shocks')} →</Link>
+          <Link to='/$area/$fn' params={{ area: 'MKT', fn: 'HEAT' }} className='text-[10.5px] text-[#4c8dff] hover:underline'>{t('MKT HEAT: the market thermometer and shocks')} →</Link>
         </div>
       </div>
     </Frame>

@@ -104,20 +104,27 @@ export function useStockHeat(sym: string | null) {
   return { ...q, data: q.data?.data }
 }
 
+/** Size of an element, re-observed whenever the element mounts (a callback ref that also keeps `.current`), so a
+ * panel that first renders a loading state still measures its chart once the chart appears. */
 function useSize<T extends HTMLElement>(min = { w: 320, h: 200 }) {
-  const ref = useRef<T>(null)
+  const [el, setEl] = useState<T | null>(null)
+  const ref = useMemo(() => {
+    const f = ((node: T | null) => { f.current = node; setEl(node) }) as ((node: T | null) => void) & { current: T | null }
+    f.current = null
+    return f
+  }, [])
   const [sz, setSz] = useState({ w: 700, h: 400 })
   useEffect(() => {
-    const el = ref.current
     if (!el) return
     const ro = new ResizeObserver(() => setSz({ w: Math.max(min.w, el.clientWidth), h: Math.max(min.h, el.clientHeight) }))
     ro.observe(el)
     return () => ro.disconnect()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [el]) // eslint-disable-line react-hooks/exhaustive-deps
   return [ref, sz] as const
 }
 
-export function HeatShock() {
+/** `title`: shown outside MAP (MKT HEAT) with a plain header, no MAP layer switcher. */
+export function HeatShock({ title }: { title?: string } = {}) {
   useLang()
   const h = useHeat()
   const [mode, setMode] = useState<'market' | 'stocks'>('market')
@@ -128,7 +135,7 @@ export function HeatShock() {
   )
   const d = h.data
   return (
-    <LayerFrame at='HEAT' right={right} src={SRC} asOf={mode === 'market' ? d?.months.at(-1)?.m : d?.stocks.as_of}
+    <LayerFrame at='HEAT' title={title} right={right} src={SRC} asOf={mode === 'market' ? d?.months.at(-1)?.m : d?.stocks.as_of}
       foot={<span className='text-[#e8a33d]'>{t('exploratory: not pre-registered (inbox Q-20261220-07), context only')}</span>}>
       {h.isLoading && <div className='grid h-full place-items-center text-[12px] text-ink-3'>{t('measuring the heat …')}</div>}
       {h.error && <div className='grid h-full place-items-center text-[12px] text-[#ef5350]'>{String(h.error)}</div>}

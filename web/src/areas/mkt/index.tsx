@@ -20,6 +20,7 @@ import {
   MktWatchlist,
 } from './widgets'
 import { RecapGroups, RecapNames, RecapSignals, RecapTop, RecapWindowView } from './recap'
+import { HeatShock } from '@/areas/map/heat'
 
 const W = (id: string, name: string, shows: string, params: string, fedBy: string, home: string, C: WidgetEntry['C']): WidgetEntry => ({ id, name, shows, params, fedBy, home, C })
 
@@ -39,6 +40,7 @@ export const widgets: WidgetEntry[] = [
   W('mkt.tails', 'What followed each mode', 'VNINDEX 20/60-session tails by risk mode since 2007', '–', 'invest risk gauge', 'MKT BRD', MktTails),
   W('mkt.dist', '3-month returns', 'every stock\'s 3-month return, best to worst', '–', 'invest screen --top 400', 'MKT BRD', MktDist),
   W('mkt.futrules', 'Futures rules', 'each VN30F1M playbook rule as text', '–', 'invest playbook list', 'MKT FUT', MktFutRules),
+  W('mkt.heat', 'Heat × shock', 'the market thermometer by month since 2007 and the outside shocks on it; how VNINDEX did after a shock that came hot vs cold; stock heat today and one stock’s record (same view as MAP HEAT)', '–', 'macro_matrix, broker margin, long HOSE panel, price cache (scripts/heat_calc.py; exploratory)', 'MKT HEAT', () => <HeatShock title='Heat × shock' />),
   W('mkt.screen', 'Screener', 'factor screen by sector, subsector, liquidity', 'sector, subsector, min_adv, top', 'invest screen', 'MKT SCR', MktScreen),
   W('mkt.recap.top', 'Recap: what mattered', 'a session ranked by surprise x relevance, with tape and breadth', 'date', 'invest recap day', 'MKT RCP', RecapTop),
   W('mkt.recap.groups', 'Recap: groups', 'groups by move and share of traded value vs 60 sessions', 'date', 'invest recap day', 'MKT RCP', RecapGroups),
@@ -64,6 +66,10 @@ export const screens: Record<string, Screen> = {
   'MKT MAP': {
     src: 'invest screen --top 400, market board',
     cells: () => [L('mkt.heatmap', '1 / 13', '1 / 7')],
+  },
+  'MKT HEAT': {
+    src: 'macro_matrix · broker margin · HOSE panel · price cache (exploratory)',
+    cells: () => [L('mkt.heat', '1 / 13', '1 / 7')],
   },
   'MKT MOV': {
     src: 'market board, invest screen --top 400, data flows',
