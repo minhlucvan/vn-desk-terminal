@@ -3,7 +3,7 @@
 // study, research/equity/world_trade_results.json). Middle ring: the Merrill Lynch investment clock phase the desk's
 // monthly matrix records. Outer ring: the world-trade baskets, coloured by their measured excess return in today's
 // quadrant. Side: the AI transition's Perez phase and two clocks (invest transition board), and the rate regimes.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSource } from '@/data/api'
 import { t, useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -34,10 +34,24 @@ export function CycleClock() {
     const y = -Math.max(-S, Math.min(S, r.cli_CHN_3m!)) / S * R0
     return [400 + x, 400 + y]
   }
-  const trail = rows.slice(-span)
-  const last = rows.at(-1)
-  const phaseNow = (fh.data?.months ?? []).at(-1)?.clock ?? undefined
-  const quad = world.data?.quadrant
+  // timeline mode: the clock shrinks to the left and shows the month under the playhead
+  const [tl, setTl] = useState(false)
+  const [at, setAt] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const n = rows.length
+  useEffect(() => { if (n) setAt(n - 1) }, [n])
+  useEffect(() => {
+    if (!playing) return
+    const id = setInterval(() => setAt((i) => { if (i >= n - 1) { setPlaying(false); return i } return i + 1 }), 110)
+    return () => clearInterval(id)
+  }, [playing, n])
+  const play = () => { if (!playing && at >= n - 1) setAt(0); setPlaying((p) => !p) }
+  const idx = tl ? Math.min(at, n - 1) : n - 1
+  const trail = rows.slice(Math.max(0, idx - span + 1), idx + 1)
+  const last = rows[idx]
+  const nowPhase = (fh.data?.months ?? []).at(-1)?.clock ?? undefined
+  const phaseNow = tl ? last?.clock ?? undefined : nowPhase
+  const quad = tl ? (last ? scatterQuad(last) : undefined) : world.data?.quadrant
   const bk = Object.entries(fh.data?.baskets ?? {})
   const qs = quad ? fh.data?.clock_stats[quad] : undefined
   const tipAt = (e: React.MouseEvent, tp: Omit<Tip, 'x' | 'y'>) => {
@@ -51,6 +65,11 @@ export function CycleClock() {
   }
   const right = (
     <>
+      <span className='flex overflow-hidden rounded border border-desk-rule'>
+        <button className={cn('px-2', !tl ? 'bg-desk-chip text-ink' : 'text-ink-3 hover:text-ink')} onClick={() => { setTl(false); setPlaying(false) }}>{t('Clock')}</button>
+        <button className={cn('px-2', tl ? 'bg-desk-chip text-ink' : 'text-ink-3 hover:text-ink')} onClick={() => setTl(true)}>{t('Timeline')}</button>
+      </span>
+      {tl && <button className='rounded bg-desk-chip px-2 text-ink hover:text-white' onClick={play}>{playing ? '❚❚' : '▶'} {t(playing ? 'pause' : 'play')}</button>}
       <span className='text-ink-3'>{t('trail')}</span>
       {[12, 36, 120, 240].map((n) => <button key={n} className={cn('rounded px-1.5', span === n ? 'bg-desk-chip text-ink' : 'text-ink-3 hover:text-ink')} onClick={() => setSpan(n)}>{n === 240 ? t('since 2007') : `${n}m`}</button>)}
     </>
@@ -60,14 +79,16 @@ export function CycleClock() {
       foot={<span>{t('inside: US (x) and China (y) leading indicators, 3-month change; the desk’s quadrant uses a wider score')}</span>}>
       <div className='grid h-full grid-cols-[minmax(0,1fr)_330px]'>
         <div className='flex min-h-0 flex-col'>
-          <Headline q='Where are we in the cycle?' a={<>{t(quad ?? '–')} <span className='text-[12px] font-normal text-ink-2'>· {world.data?.months_in_quadrant ?? '–'} {t('months')}</span></>}
-            sub={t('The gold dot is this month; the trail is where we came from. Hover anything for its record.')}>
+          <Headline q={tl ? 'Where were we in the cycle?' : 'Where are we in the cycle?'}
+            a={tl ? <><span className='font-mono text-[15px] text-[#e8a33d]'>{last?.m}</span> {t(quad ?? '–')}</> : <>{t(quad ?? '–')} <span className='text-[12px] font-normal text-ink-2'>· {world.data?.months_in_quadrant ?? '–'} {t('months')}</span></>}
+            sub={t(tl ? 'Drag across the timeline or press play: the clock on the left shows that month. Quadrant here = the dot’s position, not the desk’s wider score.' : 'The gold dot is this month; the trail is where we came from. Hover anything for its record.')}>
             <Stat v={<span style={{ color: PHASE_COLOR[phaseNow ?? ''] }}>{t(phaseNow ?? '–')}</span>} k='Merrill Lynch phase' />
             {qs && <Stat v={pc(qs['6m'])} k='VNINDEX 6m after such months' color={qs['6m'] > 0 ? '#26a69a' : '#ef5350'} />}
             {qs && <Stat v={`${Math.round(qs['6m_up'] * 100)}%`} k='of them rose' />}
             {qs && <Stat v={qs.months} k='months on record' />}
           </Headline>
-          <div className='relative min-h-0 flex-1'>
+          <div className='flex min-h-0 flex-1'>
+          <div className='relative min-h-0 flex-none transition-[width] duration-700 ease-in-out' style={{ width: tl ? 'min(38%, 420px)' : '100%' }}>
           <svg viewBox='0 0 800 800' className='h-full w-full' onMouseLeave={() => setTip(null)}>
             <Glow />
             <circle cx='400' cy='400' r='390' fill='url(#vignette)' />
@@ -104,7 +125,7 @@ export function CycleClock() {
                   <rect x={d.x > 0 ? 400 : 400 - R0} y={d.y > 0 ? 400 - R0 : 400} width={R0} height={R0} fill={retColor(s?.['6m'] ?? null, 0.12)} opacity={on ? 0.42 : 0.16} stroke={on ? '#e6e8ec' : 'none'} strokeOpacity='0.5' />
                   <text x={400 + d.x * R0 * 0.55} y={400 - d.y * R0 * 0.84} fontSize='11.5' fill='#e6e8ec' textAnchor='middle'>{t(k)}</text>
                   <text x={400 + d.x * R0 * 0.55} y={400 - d.y * R0 * 0.84 + 14} fontSize='10.5' fill='#8b919c' textAnchor='middle'>{s ? `${t('6m after')} ${pc(s['6m'])}` : ''}</text>
-                  {on && <text x={400 + d.x * R0 * 0.55} y={400 - d.y * R0 * 0.84 + 30} fontSize='10.5' fill='#e8a33d' textAnchor='middle'>★ {t('the desk’s quadrant')} ({world.data?.months_in_quadrant} {t('months')})</text>}
+                  {on && !tl && <text x={400 + d.x * R0 * 0.55} y={400 - d.y * R0 * 0.84 + 30} fontSize='10.5' fill='#e8a33d' textAnchor='middle'>★ {t('the desk’s quadrant')} ({world.data?.months_in_quadrant} {t('months')})</text>}
                 </g>
               )
             })}
@@ -127,12 +148,16 @@ export function CycleClock() {
           </svg>
           <TipCard tip={tip} />
           </div>
+          <div className={cn('min-h-0 min-w-0 flex-1 overflow-hidden border-l border-desk-rule transition-opacity duration-700', tl ? 'opacity-100' : 'pointer-events-none opacity-0')}>
+            {tl && <Timeline rows={rows} at={idx} setAt={(i) => { setPlaying(false); setAt(i) }} />}
+          </div>
+          </div>
         </div>
         <aside className='flex min-h-0 flex-col gap-1 overflow-auto border-l border-desk-rule px-3 py-2 text-[11.5px]'>
           <b className='text-[12px]'>{t('Where we are')}</b>
-          <Row k='World trade quadrant' v={`${quad ?? '–'} (${world.data?.months_in_quadrant ?? '–'} ${t('months')})`} a='invest world board' />
+          <Row k='World trade quadrant' v={`${world.data?.quadrant ?? '–'} (${world.data?.months_in_quadrant ?? '–'} ${t('months')})`} a='invest world board' />
           <Row k='China / US score' v={`${sg(world.data?.china_score, 2)} / ${sg(world.data?.us_score, 2)}`} />
-          <Row k='Merrill Lynch clock' v={phaseNow ?? '–'} a={last?.m} />
+          <Row k='Merrill Lynch clock' v={nowPhase ?? '–'} a={rows.at(-1)?.m} />
           {reg.data && <>
             <Row k='US rates' v={`${reg.data.us} (${reg.data.us_curve} curve)`} a={reg.data.month?.slice(0, 7)} />
             <Row k='VN rates' v={reg.data.vn} />
@@ -157,6 +182,99 @@ export function CycleClock() {
         </aside>
       </div>
     </LayerFrame>
+  )
+}
+
+const usOf = (r: HistRow) => r.cli_USA_3m ?? r.cli_G20_3m ?? 0
+/** The quadrant a month's dot sits in (sign of the two 3-month changes): a position, not the desk's wider score. */
+function scatterQuad(r: HistRow): string {
+  const c = (r.cli_CHN_3m ?? 0) >= 0, u = usOf(r) >= 0
+  return c && u ? 'both up' : c ? 'China up, US down' : u ? 'China down, US up' : 'both down'
+}
+const QUAD_COLOR: Record<string, string> = { 'both up': '#26a69a', 'China up, US down': '#4c8dff', 'China down, US up': '#b48ead', 'both down': '#ef5350' }
+
+/** The clock unrolled: every month since 2007 left to right, with a playhead and a filmstrip of year-end clocks. */
+function Timeline({ rows, at, setAt }: { rows: HistRow[]; at: number; setAt: (i: number) => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [sz, setSz] = useState({ w: 700, h: 420 })
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setSz({ w: Math.max(320, el.clientWidth), h: Math.max(300, el.clientHeight) }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const { w, h } = sz
+  const n = rows.length, L = 118, R = 18
+  const x = (i: number) => L + (i / Math.max(1, n - 1)) * (w - L - R)
+  const step = (w - L - R) / Math.max(1, n - 1)
+  const cliH = Math.min(120, h * 0.24), top = 84, vH = Math.max(60, h - top - cliH - 58)
+  const vn = rows.map((r) => r.vni).filter((v): v is number => v != null)
+  const vMin = Math.min(...vn), vMax = Math.max(...vn)
+  const vy = (v: number) => top + vH - ((v - vMin) / Math.max(1, vMax - vMin)) * vH
+  const c0 = top + vH + 30, cy = (v: number) => c0 + cliH / 2 - (Math.max(-S, Math.min(S, v)) / S) * (cliH / 2)
+  const line = (f: (r: HistRow) => number | null | undefined, y: (v: number) => number) => rows.map((r, i) => (f(r) == null ? null : `${x(i)},${y(f(r)!)}`)).filter(Boolean).join(' ')
+  const cur = rows[at]
+  const seek = (e: React.MouseEvent) => {
+    const r = ref.current!.getBoundingClientRect()
+    setAt(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - L) / (w - L - R)) * (n - 1)))))
+  }
+  const years = useMemo(() => {
+    const out: { y: string; i: number }[] = []
+    rows.forEach((r, i) => { const y = r.m.slice(0, 4); if (out.at(-1)?.y === y) out[out.length - 1].i = i; else out.push({ y, i }) })
+    return out
+  }, [rows])
+  const px = x(at)
+  if (!n) return null
+  return (
+    <div className='flex h-full min-h-0 flex-col'>
+      <div ref={ref} className='relative min-h-0 flex-1 cursor-ew-resize select-none' onMouseDown={seek} onMouseMove={(e) => { if (e.buttons === 1) seek(e) }}>
+        <svg width={w} height={h} className='block'>
+          {years.filter((_, k) => k % 2 === 0).map(({ y, i }) => { const first = rows.findIndex((r) => r.m.startsWith(y)); return <g key={y}><line x1={x(first)} x2={x(first)} y1='22' y2={h - 8} stroke='#1f2430' /><text x={x(first) + 3} y={h - 10} fontSize='10' fill='#666c78'>{y}</text><title>{i}</title></g> })}
+          <text x='8' y='41' fontSize='10.5' fill='#8b919c'>{t('Merrill Lynch')}</text>
+          {rows.map((r, i) => <rect key={r.m} x={x(i) - step / 2} y='30' width={step + 0.6} height='16' fill={PHASE_COLOR[r.clock ?? ''] ?? '#2a2f3a'} opacity={i <= at ? 1 : 0.35} />)}
+          <text x='8' y='67' fontSize='10.5' fill='#8b919c'>{t('China × US')}</text>
+          {rows.map((r, i) => <rect key={r.m} x={x(i) - step / 2} y='56' width={step + 0.6} height='16' fill={QUAD_COLOR[scatterQuad(r)]} opacity={i <= at ? 1 : 0.35} />)}
+          <text x='8' y={top + 12} fontSize='10.5' fill='#8b919c'>VNINDEX</text>
+          <polygon points={`${x(0)},${top + vH} ${line((r) => r.vni, vy)} ${x(n - 1)},${top + vH}`} fill='#c9ced8' opacity='0.07' />
+          <polyline points={line((r) => r.vni, vy)} fill='none' stroke='#c9ced8' strokeWidth='1.4' />
+          <text x='8' y={c0 + 12} fontSize='10.5' fill='#8b919c'>{t('leading indicators')}</text>
+          <text x='8' y={c0 + 25} fontSize='9.5' fill='#666c78'>{t('3-month change')}</text>
+          <line x1={L} x2={w - R} y1={c0 + cliH / 2} y2={c0 + cliH / 2} stroke='#3a4150' />
+          <polyline points={line((r) => r.cli_CHN_3m, cy)} fill='none' stroke='#ef8a4c' strokeWidth='1.3' />
+          <polyline points={line(usOf, cy)} fill='none' stroke='#4c8dff' strokeWidth='1.3' />
+          <text x={w - R} y={c0 + 10} fontSize='10' textAnchor='end'><tspan fill='#ef8a4c'>■ {t('China')}</tspan><tspan fill='#4c8dff'>  ■ {t('US')}</tspan></text>
+          {/* playhead */}
+          <line x1={px} x2={px} y1='22' y2={h - 22} stroke='#e8a33d' strokeWidth='1.5' />
+          {cur?.vni != null && <circle cx={px} cy={vy(cur.vni)} r='4.5' fill='#e8a33d' stroke='#13161b' strokeWidth='1.5' />}
+          <g transform={`translate(${Math.max(L, Math.min(w - R - 150, px - 75))},2)`}>
+            <rect width='150' height='19' rx='4' fill='#e8a33d' />
+            <text x='75' y='13.5' fontSize='11' fontWeight='700' textAnchor='middle' fill='#13161b'>{cur?.m}{cur?.vni != null ? ` · VNINDEX ${Math.round(cur.vni)}` : ''}</text>
+          </g>
+        </svg>
+      </div>
+      <div className='flex flex-none items-end gap-1 overflow-x-auto border-t border-desk-rule px-2 py-1.5'>
+        {years.map(({ y, i }) => {
+          const r = rows[i], on = rows[at]?.m.startsWith(y)
+          const dx = Math.max(-S, Math.min(S, usOf(r))) / S * 15, dy = -Math.max(-S, Math.min(S, r.cli_CHN_3m ?? 0)) / S * 15
+          return (
+            <button key={y} onClick={() => setAt(i)} title={`${r.m} · ${r.clock ?? ''} · ${scatterQuad(r)}`} className={cn('flex-none rounded px-0.5 pb-0.5 text-center', on ? 'bg-desk-chip' : 'hover:bg-desk-chip/50')}>
+              <svg width='44' height='44' viewBox='-22 -22 44 44'>
+                <circle r='19' fill='none' stroke={PHASE_COLOR[r.clock ?? ''] ?? '#3a4150'} strokeWidth='3.5' />
+                <line x1='-15' x2='15' stroke='#3a4150' /><line y1='-15' y2='15' stroke='#3a4150' />
+                <circle cx={dx} cy={dy} r='3.2' fill={on ? '#e8a33d' : '#e6e8ec'} />
+              </svg>
+              <div className={cn('font-mono text-[9.5px]', on ? 'text-[#e8a33d]' : 'text-ink-3')}>{y}</div>
+            </button>
+          )
+        })}
+      </div>
+      <div className='flex flex-none flex-wrap gap-x-3 px-3 pb-1 text-[10px] text-ink-3'>
+        {PHASES.map((p) => <span key={p}><i className='mr-1 inline-block h-2 w-2 rounded-sm' style={{ background: PHASE_COLOR[p] }} />{t(p)}</span>)}
+        <span>·</span>
+        {Object.entries(QUAD_COLOR).map(([k, c]) => <span key={k}><i className='mr-1 inline-block h-2 w-2 rounded-sm' style={{ background: c }} />{t(k)}</span>)}
+      </div>
+    </div>
   )
 }
 
