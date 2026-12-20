@@ -501,6 +501,23 @@ async def wl_board() -> dict:
     return await _heat([], "board", _WL_SCRIPT, "wl", ttl=300)
 
 
+# Deals: a list to scan and one page per deal (thesis ID) with health lights (scripts/deal_calc.py).
+# PRIVATE: reads the book and the deals; demo/policy.json denies /api/deals. Cached 5 minutes.
+_DEAL_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "deal_calc.py"
+
+
+@app.get("/api/deals")
+async def deals_list() -> dict:
+    return await _heat(["list"], "list", _DEAL_SCRIPT, "dealpage", ttl=300)
+
+
+@app.get("/api/deals/{tid}")
+async def deal_one(tid: str) -> dict:
+    if not re.fullmatch(r"T-\d{8}-[A-Z0-9]{2,5}(-[A-Z0-9]+)?", tid):
+        raise HTTPException(400, "bad deal id")
+    return await _heat(["deal", tid], f"deal-{tid}", _DEAL_SCRIPT, "dealpage", ttl=300)
+
+
 @app.get("/api/heat/stock/{sym}")
 async def heat_stock(sym: str) -> dict:
     sym = sym.upper()

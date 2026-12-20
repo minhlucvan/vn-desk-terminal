@@ -188,7 +188,9 @@ export function WlList({ size }: WidgetProps) {
                       <Link to='/EQ/$fn/$sym' params={{ fn: 'DES', sym: r.sym }} onClick={(e) => e.stopPropagation()} className='font-mono font-semibold text-ink hover:text-[#4c8dff]'>{r.sym}</Link>
                       {r.on_watchlist && r.stage !== 'watchlist' && <span className='ml-1 text-[9px] text-ink-3' title={t('also on the watchlist')}>★</span>}
                     </td>
-                    <td className='px-1.5'><Chip s={r.stage} /></td>
+                    <td className='px-1.5'>{r.thesis?.id
+                      ? <Link to='/WL/DEALS/$id' params={{ id: r.thesis.id }} onClick={(e) => e.stopPropagation()} title={`${t('Deal page')} ${r.thesis.id}`} className='hover:opacity-80'><Chip s={r.stage} /> <span className='text-[10px] text-[#4c8dff]'>↗</span></Link>
+                      : <Chip s={r.stage} />}</td>
                     <td className='max-w-[120px] truncate px-1.5 text-ink-3'>{t(r.sector ?? '')}</td>
                     <td className='px-1.5 text-right font-mono'>{px(r.close)}</td>
                     {(['r1d', 'r1w', 'r1m', 'r3m'] as const).map((k) => <td key={k} className='px-1.5 text-right font-mono' style={{ color: col(r[k]) }}>{fp(r[k])}</td>)}
@@ -217,7 +219,8 @@ export function WlList({ size }: WidgetProps) {
                                 <div><span className='text-ink-3'>{t('Thesis')}</span> <span className='font-mono'>{r.thesis.id}</span> · {r.thesis.playbook} · {t(r.thesis.tier ?? '')}{r.thesis.status && r.thesis.status !== 'active' && <span className='ml-1 text-[#e8a33d]'>({t(r.thesis.status)})</span>}</div>
                                 <div><span className='text-ink-3'>{t('zone')}</span> <span className='font-mono'>{px(r.thesis.zone?.[0])}–{px(r.thesis.zone?.[1])}</span> · <span className='text-ink-3'>{t('review line')}</span> <span className='font-mono'>{px(r.thesis.review_line)}</span> · <span className='text-ink-3'>{t('fair')}</span> <span className='font-mono'>{px(r.thesis.fair)}</span></div>
                                 <div><span className='text-ink-3'>EV</span> <span className='font-mono'>{fp(r.thesis.ev)}</span> ({fp(r.thesis.ev_annual)}/{t('yr')}) · <span className='text-ink-3'>p loss</span> <span className='font-mono'>{r.thesis.p_loss == null ? '—' : `${Math.round(r.thesis.p_loss * 100)}%`}</span> · {r.thesis.verdict} · <span className='text-ink-3'>{t('review by')}</span> {r.thesis.review_by}</div>
-                                <Link to='/EQ/$fn/$sym' params={{ fn: 'DEAL', sym: r.sym }} className='text-[#4c8dff] hover:underline'>{t('EQ DEAL: the thesis')} →</Link>
+                                <span className='flex gap-3'><Link to='/WL/DEALS/$id' params={{ id: r.thesis.id }} className='font-semibold text-[#4c8dff] hover:underline'>{t('Deal page')} →</Link>
+                                  <Link to='/EQ/$fn/$sym' params={{ fn: 'DEAL', sym: r.sym }} className='text-ink-3 hover:underline'>EQ DEAL {r.sym}</Link></span>
                               </div>
                             )}
                             {r.held && <div className='mt-1'><span className='text-ink-3'>{t('Book')}</span> <span className='font-mono'>{r.held.qty} @ {px(r.held.avg)}</span></div>}
@@ -367,7 +370,7 @@ export function WlTiles({ size }: WidgetProps) {
                 {rs.map((r) => {
                   const flag = r.watch && r.watch.status !== 'OK'
                   return (
-                    <Link key={r.sym} to='/EQ/$fn/$sym' params={{ fn: 'DES', sym: r.sym }}
+                    <Link key={r.sym} {...(r.thesis?.id ? { to: '/WL/DEALS/$id' as const, params: { id: r.thesis.id } } : { to: '/EQ/$fn/$sym' as const, params: { fn: 'DES', sym: r.sym } })}
                       title={`${r.sym} · ${t(r.sector ?? '')}${r.thesis?.dist === 0 ? ` · ${t('in zone')}` : ''}${flag ? ` · ${r.watch!.status}` : ''}`}
                       className='relative flex h-[54px] w-[86px] flex-col items-center justify-center rounded text-white/90 hover:outline hover:outline-1 hover:outline-white/50'
                       style={{ background: tint(r[span], TFULL[span]) }}>

@@ -10,6 +10,7 @@ import { pct, price, signClass } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { gate, Md, NA, num, pick, sections, symOf, useNote, useThesisId } from './common'
 import { t as tr } from '@/lib/i18n'
+import { DealLinks } from '@/areas/wl/deal'
 
 type EvRow = { name: string; p: number; target: number; return: number; note?: string }
 type Ev = {
@@ -112,6 +113,7 @@ export function DealThesis({ size, params }: WidgetProps) {
     return (
       <Frame title='Thesis' size={size} src={src} meta={t.meta}>
         {g ?? <NoThesis sym={sym} />}
+        <div className='mt-2 text-[11px]'><DealLinks sym={sym} /></div>
       </Frame>
     )
   const ev = at.ev
@@ -137,6 +139,7 @@ export function DealThesis({ size, params }: WidgetProps) {
           <span className='rounded bg-desk-chip px-1.5'>{d.status}</span>
           {row && <span className='rounded bg-desk-chip px-1.5'>watch {row.status}</span>}
           {d.playbook && <span className='rounded bg-desk-chip px-1.5 text-fn'>{d.playbook}</span>}
+          <DealLinks sym={sym} />
         </span>
       }
     >

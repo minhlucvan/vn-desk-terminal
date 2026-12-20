@@ -5,6 +5,7 @@ import { createRootRoute, createRoute, createRouter, Outlet, redirect, RouterPro
 import { AREA, DEFAULT_TICKER, HOME } from '@/nav/catalog'
 import { Shell } from '@/shell/Shell'
 import { PipePage } from '@/areas/res/pipeitem'
+import { DealPage } from '@/areas/wl/deal'
 import '@/styles/index.css'
 import { DEMO, installDemoFetch } from '@/demo/demo'
 
@@ -66,7 +67,20 @@ const pipeItem = createRoute({
   },
 })
 
-const router = createRouter({ routeTree: rootRoute.addChildren([index, areaHome, areaFn, company, pipeItem]) })
+// One deal (thesis ID) as its own page: health lights, price against the plan, pillars, milestones, case, versions.
+const dealPage = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/WL/DEALS/$id',
+  beforeLoad: () => {
+    if (!AREA.WL) throw redirect({ to: `/${HOME.area}/${HOME.fn}` })
+  },
+  component: function DealScreen() {
+    const { id } = dealPage.useParams()
+    return <Shell area='WL' fn='DEALS' page={<DealPage id={id} />} />
+  },
+})
+
+const router = createRouter({ routeTree: rootRoute.addChildren([index, areaHome, areaFn, company, pipeItem, dealPage]) })
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } })
 
 createRoot(document.getElementById('root')!).render(
