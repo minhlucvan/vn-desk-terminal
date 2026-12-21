@@ -11,3 +11,5 @@ sources:
   map.chains: {args: risk chains, ttl: 3600, timeout: 300}
   # transition.board(): framework.yml, marks and points jsonl, the METR file and cached FRED series; no record.
   map.ai:     {args: transition board, ttl: 3600, timeout: 300}
+  # trademap.board(): reads the IMF IMTS / UN Comtrade cache (state/equity/cache/macro/trade/); `trade fetch` (network) is not passed.
+  map.trade:  {args: trade map, ttl: 21600, timeout: 120}
