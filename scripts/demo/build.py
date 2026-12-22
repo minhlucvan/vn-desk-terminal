@@ -78,7 +78,8 @@ for f in sorted(CHATS.glob("*.json")):
     c = {k: c.get(k) for k in ("id", "title", "engine", "created", "updated", "turns")}
     c["turns"] = [{**t, "parts": [p for p in t.get("parts", []) if p.get("kind") != "error"]} for t in c["turns"]]
     (OUT / "demo" / f"chats_{c['id']}.json").parent.mkdir(parents=True, exist_ok=True)
-    (OUT / "demo" / f"chats_{c['id']}.json").write_text(json.dumps(c, ensure_ascii=False, separators=(",", ":")))
+    txt = re.sub(r"(/Users|/home)/[^/\"]+/(?:[^/\"]+/)*?(vn30f-desk|vn-desk-terminal)/", "", json.dumps(c, ensure_ascii=False, separators=(",", ":")))
+    (OUT / "demo" / f"chats_{c['id']}.json").write_text(txt)   # tool steps name repo files, not this machine's paths
     listing.append({"id": c["id"], "title": c["title"], "engine": c.get("engine"), "created": c.get("created"),
                     "updated": c.get("updated"), "questions": sum(1 for t in c["turns"] if t.get("role") == "user"),
                     "q": next((p.get("text") for t in c["turns"] if t.get("role") == "user" for p in t.get("parts", []) if p.get("text")), c["title"])})

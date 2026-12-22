@@ -68,7 +68,7 @@ const loadChat = (real: typeof fetch, id: string) => {
 }
 
 const words = (s: string) => new Set(s.toLowerCase().normalize('NFC').split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1))
-/** The recorded answer closest to the question: exact first, then word overlap (Jaccard). */
+/** The recorded answer closest to the question: exact first, then the share of the question's words it covers (Jaccard breaks ties). */
 async function match(real: typeof fetch, q: string, prefer: string | null): Promise<{ chat: DemoChat; turn: number } | null> {
   const rows = await loadList(real)
   const chats = (await Promise.all(rows.map((r) => loadChat(real, r.id)))).filter((c): c is DemoChat => !!c)
@@ -80,7 +80,7 @@ async function match(real: typeof fetch, q: string, prefer: string | null): Prom
       const tx = t.parts.map((p) => p.text ?? '').join(' ')
       const tw = words(tx)
       const inter = [...qw].filter((w) => tw.has(w)).length
-      let score = tx.trim() === q.trim() ? 10 : inter / Math.max(1, new Set([...qw, ...tw]).size)
+      let score = tx.trim() === q.trim() ? 10 : inter / Math.max(1, qw.size) + 0.2 * (inter / Math.max(1, new Set([...qw, ...tw]).size))
       if (prefer && c.id === prefer) score += 0.05
       if (!best || score > best.score) best = { chat: c, turn: i + 1, score }
     })
