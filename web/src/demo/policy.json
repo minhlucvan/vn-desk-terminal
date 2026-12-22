@@ -1,9 +1,9 @@
 {
-  "_comment": "Public demo (vite --mode demo). What is hidden and which API calls are never recorded or served. The book, deals, theses, research workflow and anything that marks a holding stay out. Read by server/app/demo_record.py and web/src/demo/demo.ts.",
-  "hide_areas": ["PORT", "RES", "RPT", "MAP", "WL"],
-  "hide_fns": ["NEWS MY", "EQ DEAL", "EQ NOTE"],
-  "deny_sources": ["book", "deals", "health", "agenda", "rank", "eq.des.theses", "eq.val.thesis", "eq.deal2.card", "eq.deal2.thesis",
-                   "eq.fil.rank", "news.rank", "cal.treasury", "mac.alloc", "mac.plan"],
-  "deny_source_prefixes": ["port.", "res.", "wl."],
-  "deny_paths": ["/api/health", "/api/wl", "/api/deals", "/api/sources", "/api/vault", "/api/vault-list", "/api/addons", "/api/chats", "/api/ask", "/api/reports", "/api/genui", "/api/docs", "/api/openapi.json"]
+  "_comment": "Public demo (vite --mode demo). What is hidden and which API calls are never recorded or served. open_book (operator 2026-12-22: open everything): the paper book, deals, theses and research workflow are shown; the build keeps them and its leak scan checks only for local paths, emails and secrets. Chats are served from an exported set and replayed (demo.ts); the live ask endpoints, server internals and API docs stay out. Read by server/app/demo_record.py, web/src/demo/demo.ts and scripts/demo/.",
+  "open_book": true,
+  "hide_areas": [],
+  "hide_fns": [],
+  "deny_sources": [],
+  "deny_source_prefixes": [],
+  "deny_paths": ["/api/health", "/api/sources", "/api/chats", "/api/ask", "/api/genui", "/api/docs", "/api/openapi.json"]
 }

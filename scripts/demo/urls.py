@@ -22,4 +22,22 @@ for sym in TICKERS:
         if f"EQ {fn}" not in POLICY["hide_fns"]:
             urls.append(f"/EQ/{fn}/{sym}")
 urls += [f"/COM/{c}" for c in COM]
+
+# Open book (policy open_book): every deal's own page and its EQ pages, and the recorded chats (so the widgets inside
+# their answers are recorded too).
+if POLICY.get("open_book"):
+    import subprocess
+    desk = ROOT.parent / "vn30f-desk"
+    try:
+        out = subprocess.run([str(desk / ".venv/bin/python"), str(ROOT / "server/scripts/deal_calc.py"), "list"], cwd=desk,
+                             capture_output=True, text=True, check=True, timeout=300).stdout
+        deals = json.loads(out)["rows"]
+    except Exception:  # noqa: BLE001
+        deals = []
+    urls += [f"/WL/DEALS/{d['id']}" for d in deals]
+    for sym in sorted({d["sym"] for d in deals} - set(TICKERS)):
+        urls += [f"/EQ/{fn}/{sym}" for fn in [p.split(":")[0] for p in eq.split(";")] if f"EQ {fn}" not in POLICY["hide_fns"]]
+    for f in sorted((ROOT / "server/data/chats").glob("*.json")):
+        urls.append(f"/ASK/CHAT?c={f.stem}")
+    urls.append("/ASK/CHAT")
 print("\n".join(urls))

@@ -6,7 +6,7 @@ const DATE = import.meta.env.VITE_DEMO_DATE ?? ''
 
 const TEXT = {
   en: {
-    banner: `Public demo · a snapshot of ${DATE} · the book, deals and research workflow are left out · read-only, paper only`,
+    banner: `Public demo · a snapshot of ${DATE} · the desk's paper book, deals and research as they stood · ASK replays recorded chats · read-only, paper only`,
     repo: 'Get it on GitHub',
     askTitle: 'ASK needs a desk behind it',
     askBody:
@@ -26,7 +26,7 @@ const TEXT = {
     anchor: '#ask-the-desk-nine-real-conversations',
   },
   vi: {
-    banner: `Bản demo công khai · dữ liệu chụp ngày ${DATE} · không gồm danh mục, thương vụ và quy trình nghiên cứu · chỉ đọc, giao dịch giấy`,
+    banner: `Bản demo công khai · dữ liệu chụp ngày ${DATE} · danh mục giấy, thương vụ và nghiên cứu của desk tại thời điểm đó · ASK phát lại các cuộc trò chuyện đã ghi · chỉ đọc, giao dịch giấy`,
     repo: 'Xem trên GitHub',
     askTitle: 'ASK cần một desk phía sau',
     askBody: 'Trợ lý phân tích chạy trên Claude với một desk đang hoạt động, nên tắt trong bản demo. Đây là chín cuộc trò chuyện thật, đầy đủ:',

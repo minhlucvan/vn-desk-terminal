@@ -65,6 +65,27 @@ shutil.copytree(snap, OUT / "demo", dirs_exist_ok=True)
     "headers": [{"source": "/demo/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]}],
 }, indent=2))
 
+# 3a. Chats for ASK: the recorded conversations, replayed by web/src/demo/demo.ts as a live stream. Errored ones and
+# chats with no answer stay out. Files: chats.json (the list) and chats_ID.json, the demoKey() names of /api/chats[/ID].
+CHATS = ROOT / "server" / "data" / "chats"
+policy0 = json.loads((WEB / "src/demo/policy.json").read_text())
+listing = []
+for f in sorted(CHATS.glob("*.json")):
+    c = json.loads(f.read_text())
+    ans = [p for t in c.get("turns", []) if t.get("role") == "assistant" for p in t.get("parts", [])]
+    if any(p.get("kind") == "error" for p in ans) or not any(p.get("kind") == "text" and p.get("text") for p in ans):
+        continue
+    c = {k: c.get(k) for k in ("id", "title", "engine", "created", "updated", "turns")}
+    c["turns"] = [{**t, "parts": [p for p in t.get("parts", []) if p.get("kind") != "error"]} for t in c["turns"]]
+    (OUT / "demo" / f"chats_{c['id']}.json").parent.mkdir(parents=True, exist_ok=True)
+    (OUT / "demo" / f"chats_{c['id']}.json").write_text(json.dumps(c, ensure_ascii=False, separators=(",", ":")))
+    listing.append({"id": c["id"], "title": c["title"], "engine": c.get("engine"), "created": c.get("created"),
+                    "updated": c.get("updated"), "questions": sum(1 for t in c["turns"] if t.get("role") == "user"),
+                    "q": next((p.get("text") for t in c["turns"] if t.get("role") == "user" for p in t.get("parts", []) if p.get("text")), c["title"])})
+(OUT / "demo" / "chats.json").write_text(json.dumps(sorted(listing, key=lambda r: r.get("updated") or "", reverse=True),
+                                                   ensure_ascii=False, separators=(",", ":")))
+print(f"chats: {len(listing)} exported for the ASK replay")
+
 # 3b. Sanitize the snapshot: strip whatever marks the desk's own book or deals (held flags, deal roles, thesis ids,
 # deal catalysts) and local file paths. Market data and study verdicts stay.
 TID = re.compile(r"\bT-\d{8}-[A-Z0-9]+\b")
@@ -96,20 +117,36 @@ def clean(x):
     return x
 
 
+OPEN = bool(policy0.get("open_book"))   # operator 2026-12-22: the paper book is shown; only paths, emails, secrets go
+
+
+def clean_open(x):
+    if isinstance(x, dict):
+        return {k: clean_open(v) for k, v in x.items()
+                if not (isinstance(v, str) and (v.startswith("/Users/") or v.startswith("/home/")))}
+    if isinstance(x, list):
+        return [clean_open(v) for v in x]
+    return x
+
+
 for f in (OUT / "demo").glob("*.json"):
-    f.write_text(json.dumps(clean(json.loads(f.read_text())), ensure_ascii=False, separators=(",", ":")))
+    f.write_text(json.dumps((clean_open if OPEN else clean)(json.loads(f.read_text())), ensure_ascii=False, separators=(",", ":")))
 
 # 4. Leak scan: policy-denied files, the book's words, held names next to holding words, local paths, emails.
 policy = json.loads((WEB / "src/demo/policy.json").read_text())
 held: set[str] = set()
 ids: set[str] = set()
 try:
+    if OPEN:
+        raise StopIteration
     inv = [str(DESK / ".venv/bin/invest"), "--json"]
     book = json.loads(subprocess.run(inv + ["book"], cwd=DESK, capture_output=True, text=True, check=True).stdout)
     held = {p.get("symbol") for p in (book.get("positions") or book.get("holdings") or []) if p.get("symbol")}
     th = json.loads(subprocess.run(inv + ["thesis", "list"], cwd=DESK, capture_output=True, text=True, check=True).stdout)
     rows = th if isinstance(th, list) else th.get("theses", [])
     ids = {r.get("id") for r in rows if r.get("id")}
+except StopIteration:
+    pass
 except Exception as e:  # noqa: BLE001
     sys.exit(f"leak scan needs the desk's book and thesis list: {e}")
 print(f"leak scan: {len(held)} held names, {len(ids)} thesis ids")
@@ -119,9 +156,15 @@ bad_words = re.compile(r'"(nav|nav_raw|free_cash|qty|avg_cost|cost_basis|unreali
 patterns = [(re.compile(r"/Users/|/home/|\\\\Users\\\\"), "local path"), (re.compile(r"[\w.+-]+@(gmail|yahoo|outlook)\.\w+"), "email"),
             (re.compile(r'"tier"\s*:\s*"held"'), "held tier"), (re.compile(r'"role"\s*:\s*"(held|deal)"'), "deal role"),
             (re.compile(r'"held"\s*:\s*(true|false)'), "held flag"), (re.compile(r'"status"\s*:\s*"(executed|watching)"'), "deal status")]
-if ids:
+secrets = [(re.compile(r"sk-ant-[A-Za-z0-9_-]{10,}|ANTHROPIC_API_KEY\s*[=:]\s*\S+|\b(api[_-]?key|token|password)\"?\s*[:=]\s*\"[^\"]{8,}"), "secret"),
+           (re.compile(r"luk\.mink|minhlucvan@"), "operator identity")]
+if OPEN:
+    patterns = patterns[:2] + secrets
+    bad_words = re.compile(r"$^")
+if ids and not OPEN:
     patterns.append((re.compile("|".join(re.escape(i) for i in sorted(ids))), "thesis id"))
-patterns.append((re.compile(r"\bT-\d{8}-[A-Z0-9]+\b"), "thesis-like id"))
+if not OPEN:
+    patterns.append((re.compile(r"\bT-\d{8}-[A-Z0-9]+\b"), "thesis-like id"))
 hits = []
 for f in sorted(OUT.rglob("*")):
     if not f.is_file() or f.suffix not in (".json", ".js", ".html", ".txt"):

@@ -37,6 +37,7 @@ import { cn } from '@/lib/utils'
 import { UiView, type UiSpec } from './genui'
 import { addToReport } from './reportStore'
 import { getLang, t as tr, useLang } from '@/lib/i18n'
+import { DEMO } from '@/demo/demo'
 
 type Part =
   | { kind: 'text'; text: string }
@@ -377,7 +378,7 @@ export function Chat() {
             <div className='mt-1 flex gap-3 px-1 text-[10.5px] text-ink-3'>
               <span className='hidden truncate md:inline'>{tr('Enter to send · Shift+Enter new line · ⌘⇧O new chat')}</span>
               <span className='flex-1' />
-              <span className='whitespace-nowrap'>{ENGINE_LABEL[engine]} · {tr('read-only · paper desk')}</span>
+              <span className='whitespace-nowrap'>{DEMO ? (getLang() === 'vi' ? 'demo · phát lại câu trả lời đã ghi' : 'demo · replaying recorded answers') : ENGINE_LABEL[engine]} · {tr('read-only · paper desk')}</span>
             </div>
           </div>
         </form>
@@ -386,9 +387,25 @@ export function Chat() {
   )
 }
 
+// The demo suggests the questions it has recorded answers for (demo.ts replays them).
+const DEMO_ICONS = [BriefcaseBusiness, TrendingUp, Landmark, LayoutDashboard, Scale, CalendarClock]
+function useDemoSuggest() {
+  const q = useQuery({
+    queryKey: ['demo-suggest'],
+    queryFn: async () => (await (await fetch('/api/chats')).json()) as (ChatRow & { q?: string })[],
+    enabled: DEMO,
+    staleTime: Infinity,
+  })
+  return (q.data ?? []).slice(0, 9).map((c, i) => {
+    const text = c.q ?? c.title
+    return { icon: DEMO_ICONS[i % DEMO_ICONS.length], title: text.split(/[?:.,]/)[0].slice(0, 40), q: text }
+  })
+}
+
 function Empty({ onAsk }: { onAsk: (q: string) => void }) {
   const lang = useLang()
-  const suggest = lang === 'vi' ? SUGGEST_VI : SUGGEST
+  const demo = useDemoSuggest()
+  const suggest = DEMO ? demo : lang === 'vi' ? SUGGEST_VI : SUGGEST
   return (
     <div className='mx-auto flex min-h-full max-w-[760px] flex-col justify-center gap-5 px-5 py-8'>
       <div>
@@ -398,6 +415,13 @@ function Empty({ onAsk }: { onAsk: (q: string) => void }) {
         <p className='mt-1 max-w-[600px] text-ink-2'>
           {tr("Answers come from the desk's read-only sources and the vault. Tables, charts and figures render live from those sources, so the model never types a number. No orders, ever.")}
         </p>
+        {DEMO && (
+          <p className='mt-2 max-w-[600px] rounded border border-fn/40 bg-fn/5 px-2 py-1 text-[11.5px] text-ink-2'>
+            {lang === 'vi'
+              ? 'Bản demo: không có Claude phía sau. Câu hỏi của bạn được ghép với câu gần nhất trong các cuộc trò chuyện thật đã ghi lại, và câu trả lời được phát lại đúng như desk đã trả lời.'
+              : 'Demo: no Claude behind it. Your question is matched to the closest of the recorded real conversations, and that answer is replayed as the desk gave it.'}
+          </p>
+        )}
       </div>
       <div className='grid grid-cols-2 gap-2 lg:grid-cols-3'>
         {suggest.map((s) => (

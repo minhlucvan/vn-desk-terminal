@@ -52,8 +52,11 @@ cd web && npm install && npm run dev     # http://127.0.0.1:5181 (proxies /api t
 ## The public demo
 
 `https://vn-desk-terminal.vercel.app` is a static build of the terminal over a recorded snapshot, with no server and
-no desk. `web/src/demo/policy.json` says what it hides and which API calls are never recorded (the book, deals,
-theses, the research workflow, chats, the vault). To refresh it:
+no desk. `web/src/demo/policy.json` says what it hides and which API calls are never recorded. Since 2026-12-22 it
+has `open_book: true`: the paper book, deals, theses and research are shown, and the build's leak scan checks only for
+local paths, emails and secrets. ASK replays the recorded chats in `server/data/chats/` (exported by `build.py`,
+streamed by `web/src/demo/demo.ts`: the question is matched to the closest recorded one). README screenshots:
+`node scripts/demo/shots.mjs` (English UI, 2000x1250, from the live app on 5181). To refresh it:
 
 ```bash
 cd server && DEMO_RECORD_DIR=/tmp/demo-rec uv run uvicorn app.main:app --port 8766        # recording API

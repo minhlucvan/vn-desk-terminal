@@ -33,7 +33,7 @@ không phải một mã "phím hàng".
 
 <p align="center">
   <a href="https://vn-desk-terminal.vercel.app"><img src="https://img.shields.io/badge/D%C3%B9ng%20th%E1%BB%AD%20b%E1%BA%A3n%20demo-kh%C3%B4ng%20c%E1%BA%A7n%20c%C3%A0i-2ea44f?style=for-the-badge" alt="Dùng thử bản demo, không cần cài" /></a><br/>
-  <sub>Bản chụp tĩnh của terminal: thị trường, vĩ mô, thanh khoản, hàng hóa, ngành và doanh nghiệp. Không gồm danh mục và trợ lý AI.</sub>
+  <sub>Bản chụp tĩnh của terminal: thị trường, vĩ mô, thanh khoản, hàng hóa, ngành và doanh nghiệp, cùng danh mục giấy và các thương vụ của desk tại thời điểm chụp. ASK phát lại các cuộc trò chuyện thật đã ghi.</sub>
 </p>
 
 <p align="center">
@@ -156,6 +156,21 @@ Các màn hình còn lại. Bấm vào ảnh để xem kích thước đầy đ�
 <tr>
 <td width="33%" valign="top"><a href="docs/screens/cal-pol.jpg"><img src="docs/screens/cal-pol.jpg" alt="CAL POL · Lịch chính sách"></a><br><sub><b>CAL POL · Lịch chính sách</b></sub></td>
 <td width="33%" valign="top"><a href="docs/screens/rpt-wdg.jpg"><img src="docs/screens/rpt-wdg.jpg" alt="RPT WDG · Danh mục widget"></a><br><sub><b>RPT WDG · Danh mục widget</b></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/screens/map-ovr.jpg"><img src="docs/screens/map-ovr.jpg" alt="MAP OVR · Tiền đang đi đâu"></a><br><sub><b>MAP OVR · Tiền đang đi đâu</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/map-river.jpg"><img src="docs/screens/map-river.jpg" alt="MAP RIVER · Dòng sông tiền"></a><br><sub><b>MAP RIVER · Dòng sông tiền</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/map-globe.jpg"><img src="docs/screens/map-globe.jpg" alt="MAP GLOBE · Bản đồ thương mại"></a><br><sub><b>MAP GLOBE · Bản đồ thương mại</b></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/screens/map-city.jpg"><img src="docs/screens/map-city.jpg" alt="MAP CITY · Thành phố thị trường (3D)"></a><br><sub><b>MAP CITY · Thành phố thị trường (3D)</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/map-clock.jpg"><img src="docs/screens/map-clock.jpg" alt="MAP CLOCK · Đồng hồ chu kỳ"></a><br><sub><b>MAP CLOCK · Đồng hồ chu kỳ</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/mkt-heat.jpg"><img src="docs/screens/mkt-heat.jpg" alt="MKT HEAT · Độ nóng × cú sốc"></a><br><sub><b>MKT HEAT · Độ nóng × cú sốc</b></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/screens/port-book.jpg"><img src="docs/screens/port-book.jpg" alt="PORT BOOK · Danh mục giấy"></a><br><sub><b>PORT BOOK · Danh mục giấy</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/wl-deals.jpg"><img src="docs/screens/wl-deals.jpg" alt="WL DEALS · Mọi thương vụ theo sức khỏe"></a><br><sub><b>WL DEALS · Mọi thương vụ theo sức khỏe</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/deal-page.jpg"><img src="docs/screens/deal-page.jpg" alt="WL DEALS · Trang riêng của một thương vụ"></a><br><sub><b>WL DEALS · Trang riêng của một thương vụ</b></sub></td>
 </tr>
 </table>
 

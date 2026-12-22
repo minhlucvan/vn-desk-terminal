@@ -32,7 +32,7 @@ date. It is for investors, analysts and portfolio managers who want the reasonin
 
 <p align="center">
   <a href="https://vn-desk-terminal.vercel.app"><img src="https://img.shields.io/badge/Try%20the%20live%20demo-no%20install-2ea44f?style=for-the-badge" alt="Try the live demo, no install" /></a><br/>
-  <sub>A static snapshot of the terminal: market, macro, liquidity, commodities, sectors and companies. The book and the AI analyst are left out.</sub>
+  <sub>A static snapshot of the terminal: market, macro, liquidity, commodities, sectors and companies, plus the desk's paper book and deals as they stood. ASK replays recorded real conversations.</sub>
 </p>
 
 <p align="center">
@@ -155,6 +155,21 @@ Every other screen, at a glance. Click an image for full size; details in [docs/
 <tr>
 <td width="33%" valign="top"><a href="docs/screens/cal-pol.jpg"><img src="docs/screens/cal-pol.jpg" alt="CAL POL · Policy calendar"></a><br><sub><b>CAL POL · Policy calendar</b></sub></td>
 <td width="33%" valign="top"><a href="docs/screens/rpt-wdg.jpg"><img src="docs/screens/rpt-wdg.jpg" alt="RPT WDG · Widget catalogue"></a><br><sub><b>RPT WDG · Widget catalogue</b></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/screens/map-ovr.jpg"><img src="docs/screens/map-ovr.jpg" alt="MAP OVR · Where the money is going"></a><br><sub><b>MAP OVR · Where the money is going</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/map-river.jpg"><img src="docs/screens/map-river.jpg" alt="MAP RIVER · Money river"></a><br><sub><b>MAP RIVER · Money river</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/map-globe.jpg"><img src="docs/screens/map-globe.jpg" alt="MAP GLOBE · Trade map"></a><br><sub><b>MAP GLOBE · Trade map</b></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/screens/map-city.jpg"><img src="docs/screens/map-city.jpg" alt="MAP CITY · Market city (3D)"></a><br><sub><b>MAP CITY · Market city (3D)</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/map-clock.jpg"><img src="docs/screens/map-clock.jpg" alt="MAP CLOCK · Cycle clock"></a><br><sub><b>MAP CLOCK · Cycle clock</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/mkt-heat.jpg"><img src="docs/screens/mkt-heat.jpg" alt="MKT HEAT · Heat × shock"></a><br><sub><b>MKT HEAT · Heat × shock</b></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/screens/port-book.jpg"><img src="docs/screens/port-book.jpg" alt="PORT BOOK · The paper book"></a><br><sub><b>PORT BOOK · The paper book</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/wl-deals.jpg"><img src="docs/screens/wl-deals.jpg" alt="WL DEALS · Every deal by health"></a><br><sub><b>WL DEALS · Every deal by health</b></sub></td>
+<td width="33%" valign="top"><a href="docs/screens/deal-page.jpg"><img src="docs/screens/deal-page.jpg" alt="WL DEALS · One deal’s own page"></a><br><sub><b>WL DEALS · One deal’s own page</b></sub></td>
 </tr>
 </table>
 
